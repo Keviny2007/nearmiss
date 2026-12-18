@@ -7,9 +7,9 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](results/LICENSE.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3EAA3E.svg)](#reproducing-the-paper-without-a-gpu)
 
-Kevin Yang<sup>1,2,\*</sup>, Kanpat Vesessook<sup>1,\*</sup> and Aaron Zhang<sup>1</sup>
+Kevin Yang<sup>1,2</sup>, Kanpat Vesessook<sup>1</sup> and Aaron Zhang<sup>1</sup>
 
-<sup>1</sup>Brown University · <sup>2</sup>AI<sup>2</sup> Robotics · <sup>\*</sup>Equal contribution
+<sup>1</sup>Brown University · <sup>2</sup>AI<sup>2</sup> Robotics
 
 **International Conference on Learning Representations (ICLR) 2027**
 
