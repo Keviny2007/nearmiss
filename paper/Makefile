@@ -1,4 +1,4 @@
-# Build the paper. `make` produces main.pdf; `make check` guards the camera-ready.
+# Build the paper. `make` produces main.pdf; `make check` checks the camera-ready (final copy, no placeholders).
 MAIN = main
 PYTHON ?= $(if $(wildcard ../.venv/bin/python),.venv/bin/python,python3)
 
@@ -27,12 +27,19 @@ figures:
 # Refuse a submission that still contains placeholders or is not anonymous.
 # Every \pending{} marks either a running experiment or a missing citation.
 check: $(MAIN).pdf
-	@n=$$(grep -v '^%' $(MAIN).tex | grep -c '\\pending{'); \
+	@fail=0; \
+	n=$$(cat $(MAIN).tex revision_appendix.tex | grep -v '^%' | grep -c '\\pending{'); \
 	if [ "$$n" -gt 0 ]; then \
-		echo "FAIL: $$n \\pending{} markers remain:"; grep -v '^%' $(MAIN).tex | grep -n '\\pending{'; exit 1; \
+		echo "FAIL: $$n \\pending{} markers remain:"; grep -n '\\pending{' $(MAIN).tex revision_appendix.tex | grep -v ':%'; fail=1; \
 	fi; \
-	if grep -q '^\\iclrfinalcopy' $(MAIN).tex; then echo "FAIL: \\iclrfinalcopy is enabled; the submission is double-blind"; exit 1; fi; \
-	echo "OK: no placeholders, anonymous"
+	if ! grep -q '^\\iclrfinalcopy' $(MAIN).tex; then echo "FAIL: \\iclrfinalcopy is off; the camera-ready must be de-anonymized"; fail=1; fi; \
+	if grep -q '^\\author{Anonymous' $(MAIN).tex; then echo "FAIL: author block is still anonymous"; fail=1; fi; \
+	if ! grep -q '^\\newcommand{\\rev}\[1\]{#1}' $(MAIN).tex; then echo "FAIL: \\rev still colors revision text"; fail=1; fi; \
+	if ! grep -q '^\\definecolor{revblue}{rgb}{0,0,0}' $(MAIN).tex; then echo "FAIL: revblue is not black, so the revision appendix prints in color"; fail=1; fi; \
+	if grep -q 'Float too large' $(MAIN).log; then echo "FAIL: a float runs off its page (see $(MAIN).log)"; fail=1; fi; \
+	if grep -q 'undefined' $(MAIN).log; then echo "FAIL: undefined references or citations in $(MAIN).log"; fail=1; fi; \
+	if [ "$$fail" -ne 0 ]; then exit 1; fi; \
+	echo "OK: camera-ready (final copy, no placeholders, plain revision text, all refs resolved)"
 
 clean:
 	latexmk -C
