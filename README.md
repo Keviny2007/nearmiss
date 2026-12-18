@@ -1,14 +1,84 @@
 # Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation
 
-Code, per-clip judge scores and analysis for the ICLR 2027 paper by Kevin Yang,
-Kanpat Vesessook and Aaron Zhang.
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4B6FE8.svg)](https://iclr.cc/)
+[![Paper](https://img.shields.io/badge/paper-PDF-B31B1B.svg)](paper/main.pdf)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](results/LICENSE.md)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-3EAA3E.svg)](#reproducing-the-paper-without-a-gpu)
 
-VLM reward models are usually tested on failures that are easy to spot, and
-then used on competent policies whose failures are small. This repository
-builds failures at a known distance past each task's own success limit
-(near-misses and gross failures), scores them with thirteen judges, and
-measures how much worse the judges are on near-misses and what that costs when
-a judge picks the best of several rollouts.
+Kevin Yang<sup>1,2,\*</sup>, Kanpat Vesessook<sup>1,\*</sup> and Aaron Zhang<sup>1</sup>
+
+<sup>1</sup>Brown University · <sup>2</sup>AI<sup>2</sup> Robotics · <sup>\*</sup>Equal contribution
+
+**International Conference on Learning Representations (ICLR) 2027**
+
+[`paper/main.pdf`](paper/main.pdf) · [`paper/numbers.json`](paper/numbers.json) (every in-text number, machine-readable) · [`results/`](results/) (per-clip judge scores)
+
+<p align="center">
+  <img src="paper/figures/overview.png" width="90%" alt="One task rendered four ways: an untouched success, a displaced rollout that still succeeds, a near-miss just past the success boundary and a gross failure far past it">
+</p>
+
+## TL;DR
+
+VLM reward models are usually tested on failures that are easy to spot, such as
+a dropped object. They are then used on competent policies whose failures are
+small. We measure that setting directly. For each task we find in simulation
+how far the object can be moved before the task stops counting as complete (the
+boundary), and we build failures just past it (near-misses) and far past it
+(gross failures). We score them with thirteen judges on four LIBERO suites.
+
+1. **Judges miss near-misses.** Every functional judge is worse at telling
+   successes from near-misses than from gross failures. The same holds for
+   failures that OpenVLA makes on its own.
+2. **It costs real selection accuracy.** When a judge picks the best of three
+   rollouts, near-misses erase 30–61% of its advantage over picking at random,
+   depending on the suite.
+3. **People see what judges miss.** Shown the judges' own frames, people reach
+   AUROC 0.99 and 0.98 on LIBERO-Object and LIBERO-Goal, where the judges reach
+   0.64 and 0.66. On LIBERO-Spatial near-misses are close to the limit of what
+   the images show.
+4. **Tasks matter more than judges.** Near-miss accuracy varies more from task
+   to task than from judge to judge, so a benchmark's score depends heavily on
+   which tasks it includes.
+5. **Fine-tuning helps only close to home.** Training on our near-misses helps
+   on new tasks from the training suites and does not transfer reliably to an
+   unseen suite.
+
+**Reporting recommendation.** Reward-model benchmarks should report near-miss
+accuracy separately and show how it varies with task difficulty.
+
+## Key results
+
+Mean best-of-3 selection accuracy over the functional open-weight judges (one
+success and two failures, random is 0.333). "Erased" is the share of the
+judge's advantage over random that is lost when the two failures are
+near-misses.
+
+| Suite | Gross distractors | Near-miss distractors | Advantage erased |
+|:---|---:|---:|---:|
+| LIBERO-Spatial | 0.823 | 0.598 | 46% |
+| LIBERO-Object | 0.854 | 0.538 | 61% |
+| LIBERO-Goal | 0.837 | 0.686 | 30% |
+
+AUROC against successes on LIBERO-Object, for a selection of judges (Table 28
+of the paper has all judges and suites):
+
+| Judge | Near-miss | Gross failure |
+|:---|---:|---:|
+| RoboReward-8B (as released) | 0.624 | 0.787 |
+| TOPReward | 0.563 | 0.811 |
+| Qwen3-VL-8B | 0.599 | 0.834 |
+| Qwen2.5-VL-7B | 0.506 | 0.761 |
+| GPT-5.5 (graded) | 0.655 | 0.905 |
+| Claude Opus 5.5 (graded) | 0.779 | 0.980 |
+| Gemini 4 Argon (graded) | 0.770 | 0.974 |
+| DINOv2 goal-distance | 0.799 | 0.955 |
+
+<p align="center">
+  <img src="paper/figures/h1_gap.png" width="90%" alt="Near-miss and gross-failure AUROC for each judge on each suite, as submitted">
+</p>
+
+<p align="center"><em>Near-miss and gross-failure AUROC by judge and suite, on the submitted tasks and labels.</em></p>
 
 ## Reproducing the paper without a GPU
 
@@ -102,7 +172,7 @@ curves from noise. And failures are sampled relative to each instance's own
 predicate boundary rather than on an absolute distance grid, because a fixed
 grid starves exactly the near-miss band the experiment exists to measure.
 
-## Corrected labels, added tasks and the human study
+## Corrected labels, added tasks, and a human comparison
 
 The accepted paper adds analyses on all ten tasks of LIBERO-Spatial and
 LIBERO-Object, twelve demonstrations per LIBERO-Goal task, and success labels
@@ -128,6 +198,12 @@ code only. `labeling/` has the protocol and the rating page.
 during the review period by code that is not in this repository. They are the
 share of rollouts whose replay reproduces the stored one (75%, 87% and 93%) and
 the repeat-call agreement for Claude and GPT-5.5 (88 of 100 and 36 of 39).
+
+## Acknowledgments
+
+The benchmark is built on [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)
+and [Meta-World](https://github.com/Farama-Foundation/Metaworld). Natural
+failures come from [OpenVLA](https://github.com/openvla/openvla) rollouts.
 
 ## Licence and citation
 
