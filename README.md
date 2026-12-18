@@ -2,6 +2,7 @@
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4B6FE8.svg)](https://iclr.cc/)
 [![Paper](https://img.shields.io/badge/paper-PDF-B31B1B.svg)](paper/main.pdf)
+[![Project page](https://img.shields.io/badge/project-page-2563EB.svg)](https://nearmiss-eval.github.io/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](results/LICENSE.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3EAA3E.svg)](#reproducing-the-paper-without-a-gpu)
@@ -12,7 +13,7 @@ Kevin Yang<sup>1,2,\*</sup>, Kanpat Vesessook<sup>1,\*</sup> and Aaron Zhang<sup
 
 **International Conference on Learning Representations (ICLR) 2027**
 
-[`paper/main.pdf`](paper/main.pdf) · [`paper/numbers.json`](paper/numbers.json) (every in-text number, machine-readable) · [`results/`](results/) (per-clip judge scores)
+[Project page](https://nearmiss-eval.github.io/) · [`paper/main.pdf`](paper/main.pdf) · [`paper/numbers.json`](paper/numbers.json) (every in-text number, machine-readable) · [`results/`](results/) (per-clip judge scores)
 
 <p align="center">
   <img src="paper/figures/overview.png" width="90%" alt="One task rendered four ways: an untouched success, a displaced rollout that still succeeds, a near-miss just past the success boundary and a gross failure far past it">
