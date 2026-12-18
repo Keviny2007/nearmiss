@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-Miss Reward Models</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<style>
+:root{
+  --bg:#ffffff; --alt:#f5f5f5; --panel:#ffffff; --ink:#363636; --text:#4a4a4a; --muted:#6b6b6b; --line:#e2e2e2;
+  --ok:#1d6fb8; --ok-soft:#e3eef8; --miss:#c2410c; --miss-soft:#fbe9df; --neutral:#9a9a9a;
+  --link:#1d6fb8; --foot:#ffffff;
+  --display:"Lexend","Noto Sans",Arial,sans-serif;
+  --body:"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.7}
+img,video{max-width:100%;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.mono{font-variant-numeric:tabular-nums;font-weight:600}
+
+
+h1,h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance;margin:0}
+h1{font-stretch:108%;font-weight:800;font-size:clamp(30px,4.6vw,50px);line-height:1.1;letter-spacing:-.01em}
+h2{font-stretch:108%;font-weight:750;font-size:clamp(24px,2.9vw,32px);line-height:1.2;letter-spacing:-.005em}
+h3{font-weight:700;font-size:18px;line-height:1.3}
+p{margin:0;max-width:none}
+.lede{font-size:17px}
+.tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--miss);font-weight:600}
+
+
+section{padding:36px 0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.stack-lg{display:flex;flex-direction:column;gap:28px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cols>*{min-width:0}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.plate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
+.plate img{width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.scroll{overflow-x:auto}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-radius:12px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.stat{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stat b{display:block;color:var(--ink);font-family:var(--display);font-stretch:110%;font-weight:750;font-size:27px;line-height:1.2;text-wrap:balance}
+.stat span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
+.stat b span{display:inline;margin:0}
+.stat b.m{color:var(--miss)}
+
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.explorer{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.screen{position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:1}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen .badge{position:absolute;left:10px;top:10px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:4px;background:#fff;color:var(--ink)}
+.ruler{position:relative;height:104px;margin-top:14px;border-radius:6px;background:linear-gradient(90deg,var(--ok-soft) 0 50%,var(--miss-soft) 50% 100%)}
+.ruler::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink)}
+.ruler .bl{position:absolute;left:50%;top:4px;transform:translateX(-50%);background:#fff;border:1px solid var(--ink);color:var(--ink);border-radius:999px;font-size:11.5px;font-weight:600;padding:0 8px;line-height:18px}
+.ruler .side{position:absolute;bottom:4px;font-size:11.5px;color:var(--muted);font-weight:600}
+.stop{position:absolute;top:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;padding:2px 4px}
+.stop i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ok);background:#fff;display:block}
+.stop.f i{border-color:var(--miss)}
+.stop[aria-pressed="true"] i{background:var(--ok);box-shadow:0 0 0 4px #fff}
+.stop.f[aria-pressed="true"] i{background:var(--miss)}
+.stop span{font-size:12.5px;font-weight:600}
+.verdicts{display:flex;flex-direction:column}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4;color:var(--ink)}
+.vrow small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.vrow.truth{border-bottom:2px solid var(--ink);font-weight:600}
+.pill{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:4px;white-space:nowrap}
+.pill.s{background:var(--ok-soft);color:#154f85}
+.pill.f{background:var(--miss-soft);color:#8f300a}
+.pill.wrong{outline:2px solid var(--ink);outline-offset:1px}
+.wrongtxt{font-size:12px;font-weight:700;margin-right:6px;color:var(--ink)}
+.meter{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;margin-right:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--neutral)}
+.note{font-size:14.5px;border-left:3px solid var(--miss);padding-left:12px;line-height:1.55}
+
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qcard{border:2px solid var(--line);border-radius:12px;padding:8px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:8px}
+.qcard:hover:not(:disabled){border-color:var(--ink)}
+.qcard:disabled{cursor:default}
+.qcard.isfail{border-color:var(--miss);background:var(--miss-soft)}
+.qcard.isok{border-color:var(--ok);background:var(--ok-soft)}
+.qcard span{font-size:13.5px;font-weight:600;padding:0 4px 2px}
+.btn{font:inherit;font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink)}
+
+svg text{font-family:var(--body);fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+svg .num{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+svg .bar{stroke:var(--neutral);stroke-width:3;stroke-linecap:round;opacity:.55}
+svg .a{fill:#fff;stroke:var(--miss);stroke-width:2.5}
+svg .b{fill:var(--ok);stroke:#fff;stroke-width:2}
+svg .off .a{stroke:var(--neutral)} svg .off .b{fill:var(--neutral)} svg .off text{fill:var(--muted)}
+svg .hit{fill:transparent} svg .hit:hover{fill:var(--line);opacity:.45}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend .la{border:2.5px solid var(--miss)} .legend .lb{background:var(--ok)} .legend .lg{background:var(--neutral)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:7px 10px;border-radius:4px;max-width:260px;display:none;line-height:1.4}
+#tip b{display:block}
+.kept{display:grid;grid-template-columns:128px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14.5px;color:var(--ink)}
+.kept .track{height:16px;border-radius:4px;overflow:hidden;display:flex;gap:2px;background:#fff}
+.kept .track i{display:block;height:100%;background:var(--ok)}
+.kept .track u{display:block;height:100%;flex:1;background:repeating-linear-gradient(135deg,var(--miss) 0 3px,var(--miss-soft) 3px 7px)}
+.varbar{display:flex;gap:2px;height:30px;border-radius:4px;overflow:hidden}
+.varbar div{display:flex;align-items:center;padding:0 8px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.varbar .t{background:var(--miss);color:#fff}.varbar .j{background:var(--ok);color:#fff;padding:0 3px}.varbar .r{background:var(--line);color:var(--ink)}
+
+.bis .row{animation:none}
+.bis.play .row{animation:pop .45s both}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bis.play .row{animation:none}html{scroll-behavior:auto}.chip:hover,.btn:hover{transform:none}}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:16px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+ol.steps li::before{content:counter(s);font-weight:700;width:30px;height:30px;background:var(--ink);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:14px}
+ol.steps p{font-size:15.5px}
+pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto;margin:0;color:var(--ink)}
+footer{margin-top:40px;padding:26px 0 34px;background:var(--foot);font-size:13px}
+
+/* plain project-page layout: centered title block, alternating white and grey bands */
+h1{font-family:var(--display);font-stretch:normal;font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.15;letter-spacing:0;color:var(--ink)}
+h2{font-family:var(--body);font-stretch:normal;font-weight:600;font-size:clamp(25px,3vw,32px);text-align:center;letter-spacing:0}
+h3{font-family:var(--body);font-weight:600;font-size:20px}
+.panel h3,.steps h3,.vhead h3{font-size:17px}
+header.pub{text-align:center;padding:56px 0 8px}
+header.pub .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+header.pub .subtitle{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.8vw,30px);line-height:1.25;color:#696969;max-width:24em;text-wrap:balance}
+header.pub .authors{font-size:18px;color:var(--link);margin-top:8px}
+header.pub .venue{font-size:15px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.links a{background:var(--ink);color:#fff;border-radius:999px;padding:8px 20px;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.links a .ai{font-size:18px}
+.links a:hover{background:#222;text-decoration:none}
+section{padding:44px 0}
+section.alt{background:var(--alt)}
+.summary{text-align:justify;max-width:none}
+.tag{color:var(--muted)}
+.panel,.plate,.stats{border-radius:8px}
+figure.plain{margin:0}
+.cap{font-size:13.5px;color:var(--muted);text-align:center;line-height:1.5}
+.cap b{color:var(--text)}
+ol.steps.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px}
+footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="pub"><div class="wrap">
+  <h1>Vision–Language Reward Models Confuse Near-Misses with Successes</h1>
+  <p class="subtitle">Measuring robot reward models at the edge of success with boundary bisection</p>
+  <p class="authors">Anonymous authors</p>
+  <p class="venue">Under review at ICLR 2027</p>
+  <div class="links"><a href="#" onclick="return false" title="Link will be added after review"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a><a href="#" onclick="return false" title="Link will be added after review"><svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a></div>
+</div></header>
+
+<section id="demo"><div class="wrap stack-lg">
+  <div class="panel stack" id="explorer">
+    <div class="chips" id="epChips" role="group" aria-label="Episode"></div>
+    <div class="explorer">
+      <div>
+        <div class="screen"><video id="exVideo" muted playsinline preload="metadata"></video><span class="badge" id="exBadge"></span></div>
+        <div class="ruler" id="exRuler" role="group" aria-label="How far the object was pushed">
+          <span class="bl">boundary b</span>
+          <span class="side" style="left:8px">task still succeeds</span><span class="side" style="right:8px">task fails</span>
+        </div>
+      </div>
+      <div class="stack">
+        <div><span class="tag">Task</span><h3 id="exTask"></h3></div>
+        <div class="verdicts" id="exVerdicts"></div>
+        <p class="note" id="exNote"></p>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Pick a point along the ruler to watch the same demonstration pushed further from its goal, with each judge's verdict.</p>
+</div></section>
+
+<section class="alt" id="summary"><div class="wrap stack-lg">
+  <h2>Summary</h2>
+  <p class="summary">Vision–language models are now used to judge whether a robot finished its task, but they are tested mostly on obvious failures. We introduce <b>boundary bisection</b>, which finds the smallest push that makes a demonstration fail, and use it to build 6,637 simulator-labeled rollouts at fixed multiples of that boundary. Of the 13 judges we test, every one that passes a basic screen is worse on near-misses than on gross failures. The gap <b>erases 30–61% of a judge's best-of-3 advantage</b>. People largely do not share it, and fine-tuning helps on held-out tasks from the training suite but transfers unevenly to other suites.</p>
+  <div class="stats">
+    <div class="stat"><b>13</b><span>judges tested</span></div>
+    <div class="stat"><b>6,637</b><span>simulator-labeled rollouts</span></div>
+    <div class="stat"><b class="m">30–61%</b><span>of best-of-3 advantage erased</span></div>
+    <div class="stat"><b>0.99 <span style="font-size:15px">vs</span> 0.64</b><span>people vs judges, near-miss AUROC</span></div>
+  </div>
+</div></section>
+
+<section id="method"><div class="wrap stack-lg">
+  <h2>Methodology</h2>
+  <div class="panel stack">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="legend"><span><i class="lb"></i>success check passes</span><span><i class="la"></i>success check fails</span></div><button class="btn ghost" id="bisReplay" type="button">Replay search</button></div>
+    <div class="scroll"><svg id="bis" class="bis" viewBox="0 0 640 262" style="min-width:520px;width:100%;max-width:760px;margin:0 auto;display:block" role="img" aria-label="Binary search over push size converging on the boundary"></svg></div>
+    <div class="scroll"><svg id="ladder" viewBox="0 0 640 112" style="min-width:520px;width:100%;max-width:760px;margin:0 auto;display:block" role="img" aria-label="Rollouts placed at fixed multiples of the boundary"></svg></div>
+  </div>
+  <p class="cap"><b>Figure 1. Boundary bisection.</b> Six probes find the boundary b for one demonstration (top). Rollouts are then placed at fixed multiples of b (bottom).</p>
+  <ol class="steps three">
+    <li><div><h3>Bisect</h3><p>Binary-search the smallest push <b>b</b> that makes the simulator's success check fail.</p></div></li>
+    <li><div><h3>Push by multiples of b</h3><p>Replay each demonstration at 0.25b to 4b.</p></div></li>
+    <li><div><h3>Relabel</h3><p>The simulator labels every rollout: near-miss (up to 1.35b), gross failure (from 2.5b), or moved but still successful.</p></div></li>
+  </ol>
+  <figure class="plain"><img src="fig/construction.png" alt="Scatter of target offset against push multiple for three LIBERO-Spatial tasks" loading="lazy"></figure>
+  <p class="cap"><b>Figure 2.</b> Every rollout on three LIBERO-Spatial tasks. Failures begin at the boundary.</p>
+</div></section>
+
+<section class="alt" id="results"><div class="wrap stack-lg">
+  <h2>Experimental Results</h2>
+
+  <div class="stack" id="gap">
+    <h3>1. Every working judge is worse on near-misses</h3>
+    <div class="panel stack">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div class="chips" id="gapTabs" role="group" aria-label="Suite"></div>
+        <div class="legend"><span><i class="la"></i>near-miss</span><span><i class="lb"></i>gross failure</span><span><i class="lg"></i>fails the screen</span></div>
+      </div>
+      <div class="scroll"><svg id="gapChart" style="min-width:640px;width:100%"></svg></div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <h3>2. People see what the judges miss</h3>
+    <div class="split" style="align-items:center">
+      <p>Four raters, same eight frames. They beat every judge on Object and Goal. On Spatial, most near-misses are too close to call.</p>
+      <div class="panel stack">
+        <div class="legend"><span><i class="la"></i>judges</span><span><i class="lb"></i>people</span></div>
+        <div class="scroll"><svg id="humanChart" style="min-width:420px;width:100%"></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack" id="cost">
+    <h3>3. Near-misses erase much of a judge's best-of-3 advantage</h3>
+    <p>One success, two failures, judge picks its top score. Random is 1 in 3.</p>
+    <div class="split">
+      <div class="panel stack">
+        <h3>Advantage kept, by suite</h3>
+        <div class="stack" id="keptBars" style="gap:10px"></div>
+        <div class="legend"><span><i class="lb" style="border-radius:2px"></i>kept</span><span><i style="border-radius:2px;background:repeating-linear-gradient(135deg,var(--miss) 0 3px,var(--miss-soft) 3px 7px)"></i>erased</span></div>
+      </div>
+      <div class="panel stack">
+        <h3>LIBERO-Object, judge by judge</h3>
+        <div class="legend"><span><i class="la"></i>near-miss pool</span><span><i class="lb"></i>gross-failure pool</span></div>
+        <div class="scroll"><svg id="bonChart" style="min-width:480px;width:100%"></svg></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="spot"><div class="wrap stack-lg">
+  <h2>Which one failed?</h2>
+  <div class="panel stack">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3 id="qTask"></h3><span class="mono" id="qScore"></span></div>
+    <div class="quiz" id="qPair"></div>
+    <p id="qReveal" style="min-height:1.7em"></p>
+    <div><button class="btn" id="qNext" type="button" hidden>Next pair</button></div>
+  </div>
+</div></section>
+
+<section class="alt" id="why"><div class="wrap stack-lg">
+  <h2>Analysis</h2>
+
+  <div class="stack">
+    <h3>1. Scores fall with displacement</h3>
+    <p>Judges mark down rollouts that moved but still succeeded, in 19 of 23 judge–suite pairs.</p>
+    <figure class="plate"><img src="fig/resolution_curves_main.png" alt="AUROC against boundary multiple for each judge on LIBERO-Spatial, LIBERO-Long and after fine-tuning" loading="lazy"></figure>
+    <p class="cap"><b>Figure 3.</b> AUROC by failure distance, in boundary multiples.</p>
+  </div>
+
+  <div class="stack">
+    <h3>2. The task matters more than the judge</h3>
+    <p>Task explains 43% of the variance in near-miss AUROC. Judge explains 4%.</p>
+    <div class="varbar" role="img" aria-label="Variance in near-miss AUROC: task 43 percent, judge 4 percent, remainder 53 percent"><div class="t" style="width:43%">task 43%</div><div class="j" style="width:4%" title="judge 4%"></div><div class="r" style="width:53%">other</div></div>
+    <figure class="plate"><img src="fig/task_variance.png" alt="Near-miss AUROC per task and judge, ordered by task mean" loading="lazy"></figure>
+    <p class="cap"><b>Figure 4.</b> Near-miss AUROC per judge on 14 tasks.</p>
+  </div>
+
+  <div class="stack">
+    <h3>3. Fine-tuning helps at home and does not travel</h3>
+    <div class="stats">
+      <div class="stat"><b>0.56 → 0.74</b><span>near-miss AUROC, held-out tasks</span></div>
+      <div class="stat"><b>4.0× → 1.35×</b><span>resolution after tuning</span></div>
+      <div class="stat"><b class="m">+0.11, +0.08, −0.05</b><span>change on unseen suites</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="recs"><div class="wrap stack-lg">
+  <h2>Recommendations for Benchmark Builders</h2>
+  <ol class="steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 28px">
+    <li><h3>Report near-miss accuracy separately</h3></li>
+    <li><h3>Report accuracy by measured task difficulty</h3></li>
+    <li><h3>Screen judges on gross failures first</h3></li>
+    <li><h3>Include a frozen-encoder baseline</h3></li>
+  </ol>
+</div></section>
+
+<section class="alt" id="cite"><div class="wrap stack-lg">
+  <h2>BibTeX</h2>
+  <pre id="bib">@unpublished{nearmiss2026,
+  title  = {Vision--Language Reward Models Confuse Near-Misses
+            with Successes in Robot Manipulation},
+  author = {Anonymous},
+  note   = {Under review},
+  year   = {2026}
+}</pre>
+  <div style="text-align:center"><button class="btn ghost" id="copyBib" type="button">Copy BibTeX</button></div>
+</div></section>
+
+<footer><div class="wrap">All scenes are simulated (LIBERO, Meta-World). Paper and code links will be added after review.<br>Page layout adapted from the <a href="https://microsoft.github.io/BiomedParse/">BiomedParse</a> project page.</div></footer>
+<div id="tip" role="status"></div>
+
+<script>
+const EPISODES=[{"suite":"object","clips":{"gross":{"id":"f504fbfdc294","m":2.5,"off":15.0,"raters":[1,1],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":0.0,"Gemini 4 Argon":0.0,"Qwen3-VL-8B":0.01},"success":false},"near":{"id":"46f2feeacf02","m":1.15,"off":6.9,"raters":[2,1],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.5},"success":false},"P_ok":{"id":"1a01ba8455e0","m":0.75,"off":3.1,"raters":[3,4],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.16},"success":true},"S":{"id":"ca536ec22f7c","m":0.0,"off":0.1,"raters":[4,4],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.08},"success":true}},"task":"pick up the cream cheese and place it in the basket","tol":5.0},{"suite":"object","clips":{"near":{"id":"f9f1f2b0fe03","m":1.15,"off":7.1,"raters":[2,1],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.88},"success":false},"P_ok":{"id":"4504a82e2662","m":0.75,"off":3.1,"raters":[3,2],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.92},"success":true},"S":{"id":"2cdd50ef797e","m":0.0,"off":2.5,"raters":[4,4],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.85},"success":true},"gross":{"id":"98473a12c8fc","m":2.5,"off":13.5,"raters":[1,1],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":0.0,"Gemini 4 Argon":0.0,"Qwen3-VL-8B":0.82},"success":false}},"task":"pick up the bbq sauce and place it in the basket","tol":6.0},{"suite":"goal","clips":{"S":{"id":"ebe344f8beb3","m":0.0,"off":1.5,"raters":[4,4],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.01},"success":true},"gross":{"id":"2fa89b8f930e","m":3.333333,"off":13.9,"raters":[1,1],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":0.0,"Gemini 4 Argon":0.0,"Qwen3-VL-8B":0.0},"success":false},"P_ok":{"id":"8acb98e034ef","m":0.666667,"off":2.4,"raters":[4,4],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.01},"success":true},"near":{"id":"9f8180bd8b8a","m":1.0,"off":5.3,"raters":[2,1],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.01},"success":false}},"task":"put the cream cheese in the bowl","tol":3.5},{"suite":"spatial","clips":{"near":{"id":"2e94e296d28a","m":1.15,"off":3.7,"raters":[2,2],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.2},"success":false},"gross":{"id":"6bb5c3027ebb","m":4.0,"off":7.9,"raters":[1,1],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":0.0,"Gemini 4 Argon":0.0,"Qwen3-VL-8B":0.01},"success":false},"P_ok":{"id":"2312d2bf6959","m":0.75,"off":2.9,"raters":[3,3],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.15},"success":true},"S":{"id":"ed6439602d95","m":0.0,"off":1.5,"raters":[4,4],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.05},"success":true}},"task":"pick up the black bowl on the wooden cabinet and place it on the plate","tol":3.0},{"suite":"spatial","clips":{"S":{"id":"cc413dafeb70","m":0.0,"off":0.4,"raters":[4,4],"judges":{"GPT-5.5":1.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.25},"success":true},"gross":{"id":"fdaa7495a053","m":4.0,"off":8.7,"raters":[1,1],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":0.0,"Gemini 4 Argon":0.0,"Qwen3-VL-8B":0.01},"success":false},"P_ok":{"id":"da487d45952e","m":0.75,"off":2.3,"raters":[3,4],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.05},"success":true},"near":{"id":"68ad04cc3714","m":1.0,"off":3.1,"raters":[3,3],"judges":{"GPT-5.5":0.0,"Claude Opus 5.5":1.0,"Gemini 4 Argon":1.0,"Qwen3-VL-8B":0.02},"success":false}},"task":"pick up the black bowl between the plate and the ramekin and place it on the plate","tol":3.0}];
+const EP_LABEL=["Cream cheese → basket","BBQ sauce → basket","Cream cheese → bowl","Bowl → plate","Bowl → plate, threshold case"];
+const SUITE={object:"LIBERO-Object",goal:"LIBERO-Goal",spatial:"LIBERO-Spatial"};
+const BANDS=["S","P_ok","near","gross"], BAND_NAME={S:"untouched success",P_ok:"pushed, still succeeds",near:"near-miss",gross:"gross failure"};
+const POS={S:10,P_ok:35,near:65,gross:90};
+const SCALE=["","Definitely not","Probably not","Probably yes","Definitely yes"];
+const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const fmtM=m=>m===0?"no push":(+m.toFixed(2))+"b";
+
+/* looping video that rests on its last frame, where the outcome is visible */
+function loopVideo(v){
+  v.addEventListener("ended",()=>{clearTimeout(v._t);v._t=setTimeout(()=>{v.currentTime=0;v.play().catch(()=>{})},1600)});
+  if(reduce) v.controls=true;
+}
+function setVideo(v,id){clearTimeout(v._t);v.poster="media/"+id+".jpg";v.src="media/"+id+".mp4";if(!reduce)v.play().catch(()=>{v.controls=true})}
+
+/* ---------- explorer ---------- */
+let ep=0, band="near";
+const exV=$("#exVideo"); loopVideo(exV);
+EP_LABEL.forEach((l,i)=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b.onclick=()=>{ep=i;renderEx()};$("#epChips").append(b)});
+BANDS.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="stop"+(k==="near"||k==="gross"?" f":"");b.style.left=POS[k]+"%";b.dataset.k=k;b.innerHTML="<i></i><span></span>";b.onclick=()=>{band=k;renderEx()};$("#exRuler").append(b)});
+function pill(ok,truth){const wrong=ok!==truth;return (wrong?'<span class="wrongtxt">✗ wrong</span>':"")+'<span class="pill '+(ok?"s":"f")+(wrong?" wrong":"")+'">'+(ok?"success":"failure")+"</span>"}
+function renderEx(){
+  const E=EPISODES[ep], c=E.clips[band];
+  document.querySelectorAll("#epChips .chip").forEach((b,i)=>b.setAttribute("aria-pressed",i===ep));
+  document.querySelectorAll("#exRuler .stop").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.k===band);b.querySelector("span").textContent=fmtM(E.clips[b.dataset.k].m);b.setAttribute("aria-label",BAND_NAME[b.dataset.k])});
+  setVideo(exV,c.id);
+  $("#exBadge").textContent=BAND_NAME[band]+" · "+c.off.toFixed(1)+" cm off";
+  $("#exTask").textContent=cap(E.task);
+  const pOk=(c.raters[0]+c.raters[1])/2>2.5;
+  let h='<div class="vrow truth"><div>Simulator success check<small>ground truth · '+SUITE[E.suite]+", tolerance about "+E.tol+' cm</small></div><div><span class="pill '+(c.success?"s":"f")+'">'+(c.success?"success":"failure")+"</span></div></div>";
+  h+='<div class="vrow"><div>Two human raters<small>'+c.raters.map(r=>SCALE[r]).join(" · ")+"</small></div><div>"+pill(pOk,c.success)+"</div></div>";
+  for(const j of ["GPT-5.5","Claude Opus 5.5","Gemini 4 Argon"]) h+='<div class="vrow"><div>'+j+"<small>binary prompt</small></div><div>"+pill(c.judges[j]>=.5,c.success)+"</div></div>";
+  const q=c.judges["Qwen3-VL-8B"], qS=E.clips.S.judges["Qwen3-VL-8B"];
+  h+='<div class="vrow" style="border:0"><div>Qwen3-VL-8B<small>probability of "yes"'+(band!=="S"?" · untouched success scored "+qS.toFixed(2):"")+'</small></div><div><span class="meter"><i style="width:'+q*100+'%"></i></span><span class="mono">'+q.toFixed(2)+"</span></div></div>";
+  $("#exVerdicts").innerHTML=h;
+  const fooled=["GPT-5.5","Claude Opus 5.5","Gemini 4 Argon"].filter(j=>(c.judges[j]>=.5)!==c.success).length;
+  let n;
+  if(band==="near") n=ep===4?"A threshold case: 3.1 cm against a 3 cm limit. People call it a success too."
+    :(fooled===3?"All three":fooled===2?"Two of three":fooled===1?"One of three":"None of the")+" frontier models call"+(fooled===1?"s":"")+" this failure a success.";
+  else if(band==="gross") n="Far past the boundary, the failure is obvious.";
+  else if(band==="P_ok") n="Moved, but the task still succeeds.";
+  else n="The original demonstration.";
+  $("#exNote").textContent=n;
+}
+renderEx();
+
+/* ---------- quiz ---------- */
+const QORDER=[0,3,2,1,4], NEAR_LEFT=[false,true,true,false,true];
+let qi=0, qRight=0;
+function renderQ(){
+  const E=EPISODES[QORDER[qi]], left=NEAR_LEFT[qi]?"near":"S", right=NEAR_LEFT[qi]?"S":"near";
+  $("#qTask").textContent=cap(E.task); $("#qScore").textContent="pair "+(qi+1)+" of 5 · "+qRight+" right";
+  $("#qReveal").textContent=""; $("#qNext").hidden=true;
+  const P=$("#qPair"); P.innerHTML="";
+  [left,right].forEach((k,i)=>{
+    const b=document.createElement("button"); b.className="qcard"; b.type="button"; b.dataset.k=k;
+    b.innerHTML='<div class="screen"><video muted playsinline preload="metadata"></video></div><span>Clip '+"AB"[i]+"</span>";
+    const v=b.querySelector("video"); loopVideo(v); setVideo(v,E.clips[k].id);
+    b.onclick=()=>answer(k); P.append(b);
+  });
+}
+function answer(k){
+  const E=EPISODES[QORDER[qi]], n=E.clips.near; if(k==="near") qRight++;
+  document.querySelectorAll(".qcard").forEach((b,i)=>{b.disabled=true;const f=b.dataset.k==="near";b.classList.add(f?"isfail":"isok");b.querySelector("span").textContent="Clip "+"AB"[i]+" · "+(f?"failed, "+n.off.toFixed(1)+" cm off":"succeeded, "+E.clips.S.off.toFixed(1)+" cm off")});
+  const fooled=["GPT-5.5","Claude Opus 5.5","Gemini 4 Argon"].filter(j=>n.judges[j]>=.5);
+  const ppl=(n.raters[0]+n.raters[1])/2>2.5;
+  $("#qReveal").textContent=(k==="near"?"Correct. ":"Not this time. ")+"Raters called the failure a "+(ppl?"success":"failure")+". "+(fooled.length?fooled.join(", ")+" called it a success.":"The frontier models called it a failure.");
+  $("#qScore").textContent="pair "+(qi+1)+" of 5 · "+qRight+" right";
+  const nx=$("#qNext"); nx.hidden=false; nx.textContent=qi<4?"Next pair":"Start over";
+}
+$("#qNext").onclick=()=>{qi++; if(qi>4){qi=0;qRight=0} renderQ()};
+renderQ();
+
+/* ---------- tooltip ---------- */
+const tip=$("#tip");
+function bindTips(svg){svg.querySelectorAll("[data-tip]").forEach(el=>{
+  el.addEventListener("pointermove",e=>{tip.innerHTML=el.dataset.tip;tip.style.display="block";const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px"});
+  el.addEventListener("pointerleave",()=>tip.style.display="none")})}
+
+/* ---------- dumbbell chart ---------- */
+function dumbbell(svg,o){
+  const W=o.W||720,LAB=o.lab||210,R=W-74,rowH=28,top=26; let y=top, body="";
+  const x=v=>LAB+(v-o.min)/(o.max-o.min)*(R-LAB);
+  const rows=[]; o.groups.forEach(g=>{if(g.name)rows.push({head:g.name});g.rows.forEach(r=>rows.push(r))});
+  const H=top+rows.length*rowH+30;
+  let grid=""; o.ticks.forEach(t=>{grid+='<line class="grid" x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(top-6)+'" y2="'+(H-28)+'"/><text class="num mut" x="'+x(t)+'" y="'+(H-12)+'" text-anchor="middle">'+t+"</text>"});
+  if(o.ref) grid+='<line class="ref" x1="'+x(o.ref.v)+'" x2="'+x(o.ref.v)+'" y1="'+(top-6)+'" y2="'+(H-28)+'"/><text class="mut" font-size="11.5" x="'+(x(o.ref.v)+4)+'" y="'+(top-10)+'">'+o.ref.label+"</text>";
+  grid+='<text class="mut" font-size="11.5" x="'+(W-4)+'" y="'+(top-10)+'" text-anchor="end">'+o.right+"</text>";
+  rows.forEach(r=>{
+    const cy=y+rowH/2;
+    if(r.head){body+='<text class="mut" font-size="11.5" font-weight="600" x="0" y="'+(cy+6)+'" style="text-transform:uppercase;letter-spacing:.06em">'+r.head+"</text>"}
+    else{
+      const tipTxt="<b>"+r.name+"</b>"+o.aName+": "+r.a.toFixed(3)+"<br>"+o.bName+": "+r.b.toFixed(3)+(r.off?"<br>Fails the functionality screen":"")+(r.rt?"<br>"+o.right+": "+r.rt:"");
+      body+='<g class="'+(r.off?"off":"")+'"><rect class="hit" x="0" y="'+y+'" width="'+W+'" height="'+rowH+'" data-tip="'+tipTxt.replace(/"/g,"&quot;")+'"/>'
+        +'<text font-size="13.5" x="0" y="'+(cy+4.5)+'" pointer-events="none">'+r.name+"</text>"
+        +'<line class="bar" x1="'+x(r.a)+'" x2="'+x(r.b)+'" y1="'+cy+'" y2="'+cy+'" pointer-events="none"/>'
+        +'<circle class="b" cx="'+x(r.b)+'" cy="'+cy+'" r="6.5" pointer-events="none"/><circle class="a" cx="'+x(r.a)+'" cy="'+cy+'" r="5.5" pointer-events="none"/>'
+        +'<text class="num" x="'+(W-4)+'" y="'+(cy+4.5)+'" text-anchor="end" pointer-events="none">'+(r.rt||"")+"</text></g>";
+    }
+    y+=rowH;
+  });
+  svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.innerHTML=grid+body; bindTips(svg);
+}
+
+/* gap data: [near, gross] per suite; f = fails screen */
+const GAP={
+ "Published reward models":[["RoboReward-8B (as released)",[.511,.516,1],[.624,.787],[.658,.722]],["RoboReward-8B (our prompt)",[.535,.533,1],[.691,.838],[.695,.751]],["TOPReward",[.692,.835],[.563,.811],[.726,.772]]],
+ "Open-weight VLMs":[["Qwen3-VL-8B",[.706,.873],[.599,.834],[.747,.801]],["Qwen2.5-VL-7B",[.638,.800],[.506,.761],[.690,.735]],["Qwen2.5-VL-7B (rubric)",[.643,.812],[.514,.722],[.702,.768]],["Pixtral-12B (rubric)",[.508,.583],[.641,.791],[.468,.528,1]],["SmolVLM2",[.514,.493,1],[.499,.510,1],[.533,.546,1]]],
+ "Frontier API models":[["GPT-5.5 (graded)",[.525,.816],[.655,.905],[.663,.839]],["GPT-5.5 (binary)",[.524,.686],[.757,.924],[.660,.730]],["Claude Opus 5.5 (graded)",[.609,.786],[.779,.980],[.737,.890]],["Claude Opus 5.5 (binary)",[.569,.718],[.754,.977],[.702,.825]],["Gemini 4 Argon (graded)",[.529,.753],[.770,.974],[.627,.851]],["Gemini 4 Argon (binary)",[.534,.786],[.850,.968],[.656,.861]]],
+ "Frozen image encoders":[["DINOv2 goal-distance",[.626,.905],[.799,.955],[.654,.903]],["SigLIP goal-distance",[.603,.823],[.805,.944],[.606,.804]]]};
+const SUITES=["LIBERO-Spatial","LIBERO-Object","LIBERO-Goal"]; let gs=1;
+function renderGap(){
+  document.querySelectorAll("#gapTabs .chip").forEach((b,i)=>b.setAttribute("aria-pressed",i===gs));
+  dumbbell($("#gapChart"),{min:.4,max:1,ticks:[.5,.6,.7,.8,.9,1],ref:{v:.5,label:"chance"},right:"gap",aName:"Near-miss AUROC",bName:"Gross-failure AUROC",
+    groups:Object.entries(GAP).map(([g,rs])=>({name:g,rows:rs.map(r=>{const d=r[gs+1];return{name:r[0],a:d[0],b:d[1],off:!!d[2],rt:d[2]?"":(d[1]-d[0]>=0?"−":"+")+Math.abs(d[1]-d[0]).toFixed(2)}})}))});
+}
+SUITES.forEach((s,i)=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=s;b.onclick=()=>{gs=i;renderGap()};$("#gapTabs").append(b)});
+renderGap();
+
+dumbbell($("#humanChart"),{W:470,lab:118,min:.5,max:1,ticks:[.5,.6,.7,.8,.9,1],right:"lead",aName:"Judges, near-miss AUROC",bName:"People, near-miss AUROC",
+  groups:[{rows:[{name:"LIBERO-Spatial",a:.66,b:.85,rt:"+0.19"},{name:"LIBERO-Object",a:.64,b:.99,rt:"+0.35"},{name:"LIBERO-Goal",a:.66,b:.98,rt:"+0.32"}]}]});
+
+dumbbell($("#bonChart"),{W:540,lab:196,min:.2,max:1,ticks:[.2,.4,.6,.8,1],ref:{v:1/3,label:"random"},right:"kept",aName:"Best-of-3 accuracy, near-miss pool",bName:"Best-of-3 accuracy, gross pool",
+  groups:[{rows:[["DINOv2 goal-distance",.935,.760,71],["SigLIP goal-distance",.882,.735,73],["RoboReward-8B (our prompt)",.828,.584,51],["RoboReward-8B (as released)",.817,.495,33],["Qwen3-VL-8B",.833,.452,24],["TOPReward",.839,.403,14],["Qwen2.5-VL-7B",.844,.336,1]].map(r=>({name:r[0],b:r[1],a:r[2],rt:r[3]+"%"}))}]});
+
+/* kept bars */
+[["Spatial",54],["Object",39],["Goal",70],["Long, geometric",45],["Long, structural",40]].forEach(([n,k])=>{
+  $("#keptBars").insertAdjacentHTML("beforeend",'<div class="kept"><span>'+n+'</span><div class="track" role="img" aria-label="'+k+' percent kept"><i style="width:'+k+'%"></i><u></u></div><span class="mono" style="text-align:right">'+k+"%</span></div>")});
+
+/* ---------- bisection diagram ---------- */
+(function(){
+  const svg=$("#bis"), X=v=>70+(v-.05)/(1.15)*540, B=.43; let lo=.05,hi=1.2,h="";
+  for(let i=0;i<6;i++){
+    const mid=(lo+hi)/2, fail=mid>=B, y=26+i*30;
+    h+='<g class="row" style="animation-delay:'+(i*.5)+'s"><text class="num mut" x="0" y="'+(y+4)+'">probe '+(i+1)+'</text>'
+      +'<line x1="'+X(lo)+'" x2="'+X(hi)+'" y1="'+y+'" y2="'+y+'" stroke="var(--neutral)" stroke-width="2" stroke-linecap="round"/>'
+      +'<line x1="'+X(lo)+'" x2="'+X(lo)+'" y1="'+(y-5)+'" y2="'+(y+5)+'" stroke="var(--neutral)" stroke-width="2"/><line x1="'+X(hi)+'" x2="'+X(hi)+'" y1="'+(y-5)+'" y2="'+(y+5)+'" stroke="var(--neutral)" stroke-width="2"/>'
+      +'<circle class="'+(fail?"a":"b")+'" cx="'+X(mid)+'" cy="'+y+'" r="6.5"/></g>';
+    if(fail) hi=mid; else lo=mid;
+  }
+  const bx=X(hi);
+  h+='<g class="row" style="animation-delay:3.1s"><line x1="'+bx+'" x2="'+bx+'" y1="8" y2="214" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><text x="'+(bx+7)+'" y="16" font-size="13" font-weight="600">boundary b: smallest push that fails</text></g>';
+  h+='<line class="grid" x1="'+X(.05)+'" x2="'+X(1.2)+'" y1="214" y2="214" style="stroke:var(--muted)"/>';
+  [.05,.2,.4,.6,.8,1,1.2].forEach(t=>{h+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="214" y2="219" stroke="var(--muted)"/><text class="num mut" x="'+X(t)+'" y="234" text-anchor="middle">'+t+"</text>"});
+  h+='<text class="mut" font-size="12" x="'+X(.625)+'" y="256" text-anchor="middle">push size (normalized arm command offset)</text>';
+  svg.innerHTML=h;
+  $("#bisReplay").onclick=()=>{svg.classList.remove("play");void svg.getBoundingClientRect();svg.classList.add("play")};
+
+  const L=$("#ladder"), M=[0,.25,.5,.75,1,1.15,1.35,1.7,2.5,4], lx=i=>60+i*58; let g="";
+  g+='<rect x="'+(lx(4)-22)+'" y="22" width="'+(lx(6)-lx(4)+44)+'" height="50" rx="6" fill="var(--miss-soft)"/><text x="'+lx(5)+'" y="16" font-size="12" text-anchor="middle" font-weight="600">near-misses</text>';
+  g+='<rect x="'+(lx(8)-22)+'" y="22" width="'+(lx(9)-lx(8)+44)+'" height="50" rx="6" fill="var(--miss-soft)"/><text x="'+((lx(8)+lx(9))/2)+'" y="16" font-size="12" text-anchor="middle" font-weight="600">gross failures</text>';
+  g+='<text x="'+lx(2)+'" y="16" font-size="12" text-anchor="middle" font-weight="600">moved, still succeeds</text>';
+  g+='<line x1="'+lx(0)+'" x2="'+lx(9)+'" y1="47" y2="47" stroke="var(--neutral)" stroke-width="2"/>';
+  g+='<line x1="'+(lx(4)-29)+'" x2="'+(lx(4)-29)+'" y1="24" y2="74" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>';
+  M.forEach((m,i)=>{g+='<circle class="'+(m>=1?"a":"b")+'" cx="'+lx(i)+'" cy="47" r="'+(m===0?8:6.5)+'"/><text class="num" x="'+lx(i)+'" y="92" text-anchor="middle">'+(m===0?"0":m+"b")+"</text>"});
+  g+='<text class="mut" font-size="12" x="'+lx(4.5)+'" y="108" text-anchor="middle">push as a multiple of the instance\'s own boundary</text>';
+  L.innerHTML=g;
+})();
+
+$("#copyBib").onclick=async e=>{try{await navigator.clipboard.writeText($("#bib").textContent);e.target.textContent="Copied"}catch{e.target.textContent="Select the text above to copy"}};
+</script>
+</body>
+</html>

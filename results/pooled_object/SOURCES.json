@@ -1,0 +1,42 @@
+{
+ "roboreward8b": {
+  "results/rescore_object": "f9402897a9ee6ae7febe70c2804932f95053294896aa89f0bb5924bff4f113e2",
+  "results/ladder_object_ext": "2dbfe9557d1b7ab1abb26ab0907c943bc707a0071143046a0aecd011ab6270c0"
+ },
+ "roboreward8b_ours": {
+  "results/rescore_object": "366373c1e096a012e3b333b9204540e2db39c386d5e4900577d13aad1f1bedc9",
+  "results/ladder_object_ext": "87af699686f8ac40c86323f31467a0bc16c246ae06967b195a45b2077c49e789"
+ },
+ "topreward_q3vl8": {
+  "results/rescore_object": "eb5d7b38fdfe42b731bf26387de9c3c64b4006f3b3dba551d41ebd6caec3d0a7",
+  "results/ladder_object_ext": "d6097776698f82622f0778b907ae3b69750cb2eeb1d1d4c83b3cfcc8b214a6a2"
+ },
+ "q3vl8_binary": {
+  "results/rescore_object": "3c2b37a930b9cd3c93ff5159f5a028af4d04821ee2a40ef15a306190a71bfa01",
+  "results/ladder_object_ext": "f58109fca5a6a1751b28c3f1632598514cca8a64da45e2e3c8503e20dad29748"
+ },
+ "7b_binary": {
+  "results/rescore_object": "1a52e1e085f453cea296cda0c84df379fd3f5d1f030ba5717ae7785251e6608f",
+  "results/ladder_object_ext": "c655a0c822d978511f45fa5e52e2b8f08664c1b0ff9a8309bf38674a211a6b8c"
+ },
+ "7b_rubric": {
+  "results/rescore_object": "f0aeac1821b802b2dbc799eb108b5935bc532fa4cd603c717d60dcfe7fc3ca4a",
+  "results/ladder_object_ext": "d36be412448708e0583c3221842055300a0cf3a8cff1217910814dc8ed58b27f"
+ },
+ "dinov2_crop50": {
+  "results/rescore_object": "eaf83a895ca35c3d0f3b91333a3eb13498b9b0245174c757d2a33ada0784dddd",
+  "results/ladder_object_ext": "4b5de0bc0bc90ba93c049f75f7aa3f764bcef37da50dee1144481a47ccc4ad39"
+ },
+ "siglip_goal": {
+  "results/rescore_object": "f802bac05dea684d01e7907c09d7b790377ff4d166b87f598a5615641ddbc243",
+  "results/ladder_object_ext": "fec61542d45955824356fc4ee402427e28ad84474635348d3be29467fabe5d94"
+ },
+ "pixtral_rubric": {
+  "results/rescore_object": "2af5ac9118934db4e4f88c00ce8083748189921a8bd9c588398e6b41365eec8b",
+  "results/ladder_object_ext": "f190c3a4ef0810f1e9d78a42ab9e0277280cbc441f5efb0f11a5d3510ef3ffb8"
+ },
+ "smolvlm2_graded": {
+  "results/rescore_object": "70d534111b51897776f084d5f63760b16349d7041b5e36ff19dfc01675287cf3",
+  "results/ladder_object_ext": "4c5c9e6b9a10215233886cd8ee96de359d2e8665983568d2917889e0a31db95c"
+ }
+}

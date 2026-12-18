@@ -1,0 +1,538 @@
+%% Appendix added in revision. Everything here was added after the reviews and is set in the revision color.
+\clearpage
+\section{\rev{Analyses Added in Revision}}
+\label{app:revision}
+{\color{revblue}
+All analyses in this appendix were run after submission in response to the
+reviews. Unless stated otherwise, numbers use
+all ten tasks of LIBERO-Spatial and LIBERO-Object, twelve demonstrations per
+LIBERO-Goal task, and corrected labels (171, 109 and 101 instances). The
+\emph{gap} is gross AUROC minus near AUROC, and a judge is \emph{functional} if
+it passes the screen of \S\ref{sec:method}. The \emph{core} judges are the
+seven local judges of Figure~\ref{fig:h1}. LIBERO-Long rows marked $^*$ keep the
+submission's scores and labels.
+
+\paragraph{Two corrections.}
+\emph{Replays are not exact.} We have updated \S\ref{sec:method} to say
+that replays are not exact. On LIBERO-Spatial and LIBERO-Goal, LIBERO's reset re-samples
+fixture positions, which restoring the saved state does not undo, and they move
+by up to 2.6\,cm (6.5\,px). Holding them fixed makes replays bit-identical (24
+of 24 test points). On LIBERO-Object no fixture moves, but small numerical
+differences can tip a marginally balanced object, and seeding the reset removes
+them (11 of 11 points). Each submitted label is still the simulator's check on
+the rollout that was rendered. The exclusions fixed in advance included non-deterministic
+replays and we did not apply that one, which we report as a
+deviation.
+
+\emph{Success was read at any step.} The submission counted a rollout as a
+success if the predicate held at any step, so an object pushed through the
+goal and left elsewhere still counted. Corrected labels read the predicate on
+the last step and again after 25 idle steps, and keep only rollouts where the
+two readings agree. Because replays are not exact, a new reading carries over
+only when the replay reproduces the stored rollout, which holds for 75\%, 87\%
+and 93\% of rollouts on LIBERO-Spatial, LIBERO-Object and LIBERO-Goal.
+Otherwise a Spatial or Object rollout is labeled by its stored final distance
+(3\,cm and 8\,cm), a rule that matches the replayed reading on at least 97\%
+of reproduced successes, and anything else gets no label. This moves 53, 3 and
+17 rollouts from success to failure, leaves 16, 87 and 65 without a label, and
+drops 6, 1 and 4 instances that lost their untouched success. Most of
+LIBERO-Object's unlabeled rollouts are objects still falling when the
+demonstration ended. Table~\ref{tab:rev-moves} shows how the headline numbers
+moved, and Table~\ref{tab:rev-h1} gives every judge under corrected labels.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Headline numbers as submitted, with all tasks, and with all tasks and corrected labels.}}
+\label{tab:rev-moves}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+ & Spatial & Object & Goal \\
+\midrule
+Best-of-3 advantage erased & 24\% $\to$ 41\% $\to$ 46\% & 62\% $\to$ 62\% $\to$ 61\% & 26\% $\to$ 24\% $\to$ 30\% \\
+Judges with a significant selection loss & 3/5 $\to$ 5/5 $\to$ 5/5 & 7/7 $\to$ 7/7 $\to$ 7/7 & 3/7 $\to$ 4/7 $\to$ 4/7 \\
+Median gap (all tasks $\to$ corrected) & .167 $\to$ .168 & .200 $\to$ .186 & .072 $\to$ .060 \\
+Judges with a gap interval above zero (same two) & 6/6 $\to$ 6/6 & 8/8 $\to$ 8/8 & 8/8 $\to$ 6/8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Near and gross AUROC and the share of the best-of-3 advantage erased by
+near-miss distractors, with all tasks and corrected labels. This replaces
+Table~\ref{tab:h1} for the single-stage suites. $^\dagger$Fails the screen. API
+judges are parsed from text.}}
+\label{tab:rev-h1}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccc}
+\toprule
+& \multicolumn{3}{c}{Spatial} & \multicolumn{3}{c}{Object} & \multicolumn{3}{c}{Goal} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Judge & Near & Gross & Erased & Near & Gross & Erased & Near & Gross & Erased \\
+\midrule
+RoboReward-8B (as released) & 0.511$^\dagger$ & 0.516$^\dagger$ & --- & 0.624 & 0.787 & 67\% & 0.658 & 0.722 & 15\% \\
+RoboReward-8B (our prompt) & 0.535$^\dagger$ & 0.533$^\dagger$ & --- & 0.691 & 0.838 & 49\% & 0.695 & 0.751 & 11\% \\
+TOPReward & 0.692 & 0.835 & 31\% & 0.563 & 0.811 & 86\% & 0.726 & 0.772 & 21\% \\
+Qwen3-VL-8B & 0.706 & 0.873 & 32\% & 0.599 & 0.834 & 76\% & 0.747 & 0.801 & 24\% \\
+Qwen2.5-VL-7B & 0.638 & 0.800 & 43\% & 0.506 & 0.761 & 99\% & 0.690 & 0.735 & 24\% \\
+Qwen2.5-VL-7B (rubric) & 0.643 & 0.812 & 45\% & 0.514 & 0.722 & 99\% & 0.702 & 0.768 & 22\% \\
+Pixtral-12B (rubric) & 0.508 & 0.583 & 98\% & 0.641 & 0.791 & 65\% & 0.468$^\dagger$ & 0.528$^\dagger$ & --- \\
+SmolVLM2 & 0.514$^\dagger$ & 0.493$^\dagger$ & --- & 0.499$^\dagger$ & 0.510$^\dagger$ & --- & 0.533$^\dagger$ & 0.546$^\dagger$ & --- \\
+\midrule
+GPT-5.5 (graded) & 0.525 & 0.816 & 93\% & 0.655 & 0.905 & 72\% & 0.663 & 0.839 & 56\% \\
+GPT-5.5 (binary) & 0.524 & 0.686 & 90\% & 0.757 & 0.924 & 51\% & 0.660 & 0.730 & 47\% \\
+Claude Opus 5.5 (graded) & 0.609 & 0.786 & 61\% & 0.779 & 0.980 & 54\% & 0.737 & 0.890 & 38\% \\
+Claude Opus 5.5 (binary) & 0.569 & 0.718 & 71\% & 0.754 & 0.977 & 61\% & 0.702 & 0.825 & 49\% \\
+Gemini 4 Argon (graded) & 0.529 & 0.753 & 91\% & 0.770 & 0.974 & 54\% & 0.627 & 0.851 & 73\% \\
+Gemini 4 Argon (binary) & 0.534 & 0.786 & 90\% & 0.850 & 0.968 & 36\% & 0.656 & 0.861 & 65\% \\
+\midrule
+DINOv2 goal-distance & 0.626 & 0.905 & 64\% & 0.799 & 0.955 & 29\% & 0.654 & 0.903 & 48\% \\
+SigLIP goal-distance & 0.603 & 0.823 & 66\% & 0.805 & 0.944 & 27\% & 0.606 & 0.804 & 62\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{Other model families.}
+The submission's non-Qwen judges were GPT-5.5 on two suites and Pixtral-12B.
+We added Claude Opus~5.5 and Gemini~4 Argon and extended GPT-5.5 to
+LIBERO-Goal and all new tasks, each with the binary and the graded prompt. All
+18 judge--prompt--suite cells pass the screen with a gap interval above zero,
+and near-miss distractors erase 36--93\% of their best-of-3 advantage
+(Table~\ref{tab:rev-h1}). Unlike most Qwen-based judges they rarely mark down
+pushed successes (significant in 1 of 18 cells). With them added, the task
+explains 40\% of the variance in near-miss AUROC and the judge 5\%. Among
+these three families alone (six judges) it is 72\% and 5\%. Gemini
+Robotics-ER~2 was piloted on 50 rollouts and fell below the screen (gross AUROC
+0.54 and 0.53), so it was not run in full. All judges now use one AUROC
+estimator. The submission's appendix weighted successes differently for API
+and local judges.
+
+\paragraph{Camera views.}
+We replayed the same rollouts at 512\,px (448 for the Qwen and RoboReward
+judges) and from the wrist camera. The mean gap holds at 512\,px (0.22, 0.21
+and 0.12, against 0.19, 0.18 and 0.09 at 256\,px on the same instances). From
+the wrist it shrinks (0.13, 0.08 and 0.05 against 0.19, 0.19 and 0.09), and
+near-miss distractors erase 23\%, 16\% and 6\% of the best-of-3 advantage
+against 52\%, 61\% and 32\%. On LIBERO-Spatial and LIBERO-Goal the shrinkage
+comes almost entirely from the two goal-image encoders, whose goal images
+change with the view. For the VLM judges on identical rollouts, 512\,px raises
+near AUROC by 0.04, 0.05 and 0.02 and widens the gap by 0.03, 0.02 and 0.05,
+and the wrist raises near AUROC by 0.03, 0.16 and 0.02 and narrows the gap by
+0.01, 0.09 and 0.05. Sharper images do not close the gap, and the wrist view
+narrows it clearly only on LIBERO-Object.
+
+\paragraph{Tolerance in the prompt.}
+We added one sentence stating each task's tolerance (3\,cm on every
+LIBERO-Spatial task, 5--7\,cm on LIBERO-Object, and 3 and 3.5\,cm on the two
+LIBERO-Goal tasks with a placement target) to four local VLM configurations and
+to GPT-5.5 and Claude on both prompts. In the 23 judge--suite cells that pass
+the screen, near-miss AUROC changes by $-0.11$ to $+0.04$ (mean $+0.02$, $0.00$
+and $-0.03$ by suite). It rises significantly in 4 cells, by at most 0.04, and
+falls in 4, three of them GPT-5.5. The gap widens significantly in 7 cells and
+narrows in 1. The penalty on pushed successes moves by at most 0.055.
+}
+
+\section{\rev{The Human Labeling Study}}
+\label{app:human}
+{\color{revblue}
+\paragraph{Protocol.}
+The study was designed after the reviews, but its protocol, including what each outcome
+would mean, was fixed before the first label. It uses 71 instances (25
+LIBERO-Spatial, 25 LIBERO-Object, 21 LIBERO-Goal), each with four clips. These are an
+untouched success, a success pushed to about $0.75\times$ the boundary, a near
+failure ($1.0$--$1.35\times$) and a gross failure ($2.5\times$ or more). Four
+raters who are not authors took part, in two groups of two. Each rater saw half
+the instances in the \emph{judges' view}, the judges' exact eight frames at
+256\,px with the judges' binary question answered on a four-point scale, and
+then the other half in the \emph{best view}, a 512-pixel video replay with the
+tolerance stated where the task has one. Every clip was therefore rated by two
+people in each view. The best view always came second, so practice may
+contribute to it. Raters were unpaid volunteers identified by a code, and the
+page collected no personal information. Intervals resample instances, not
+raters, so they understate the uncertainty.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{People against judges on the same clips, in the judges' view.
+Human scores average the two raters of each clip.}}
+\label{tab:rev-human}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & Spatial & Object & Goal \\
+\midrule
+Human near-miss AUROC & .85 & .99 & .98 \\
+Core judges passing the screen & .66 & .64 & .66 \\
+Humans minus core judges & $+.19$ [.09, .28] & $+.36$ [.29, .43] & $+.32$ [.23, .40] \\
+GPT-5.5 and Claude & .55 & .69 & .68 \\
+Gemini & .50 & .76 & .65 \\
+Near-misses both raters called failures & 16\% & 96\% & 71\% \\
+\midrule
+Human near-miss AUROC, best view & .86 & .99 & .94 \\
+Near-miss AUROC by rater, judges' view & .67--.83 & .98--1.00 & .88--.98 \\
+Near-miss AUROC by rater, best view & .73--.90 & .92--1.00 & .90--.95 \\
+Untouched against pushed successes, people & .53 & .55 & .61 \\
+Untouched against pushed successes, core judges & .56 & .53 & .57 \\
+Near/gross gap, people & .15 & .01 & .02 \\
+Near/gross gap, core judges & .16 & .21 & .08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{Results.}
+People beat every judge on LIBERO-Object and LIBERO-Goal, with every interval
+above zero (Table~\ref{tab:rev-human}). On LIBERO-Spatial the two-rater score
+ranks near-misses below successes and ahead of the average judge, and leads
+the best single judge, TOPReward, by $+0.15$ $[+0.03, +0.27]$, but single
+raters score 0.67--0.83 against 0.69 for that judge. At the judges' input
+raters called 75\% of Spatial failures at $1.15\times$ successes, and 38\% in
+the best view, where people call 40\% of Spatial near-misses failures. People's
+intervals for untouched against pushed successes include 0.5, so we cannot say
+whether people apply a penalty. People's own near/gross gap matches the
+judges' on LIBERO-Spatial (difference $0.00$ $[-0.09, +0.08]$), and is smaller
+on LIBERO-Goal ($-0.06$ $[-0.12, +0.01]$) and LIBERO-Object ($-0.20$
+$[-0.27, -0.14]$), so the gap belongs to the judges on LIBERO-Object,
+possibly on LIBERO-Goal, and not on LIBERO-Spatial.
+
+\paragraph{Checks.}
+Dropping the 9 of 142 simulator successes that both raters rejected leaves the
+conclusions unchanged. On only the first clip of each instance a rater saw,
+people lead the core judges by $+0.26$ $[0.15, 0.37]$ pooled over suites.
+LIBERO-Spatial alone is inconclusive ($+0.13$ $[-0.10, 0.31]$). Agreement
+within each rater group (Krippendorff's ordinal $\alpha$) is 0.84--0.89 on all
+clips and 0.61--0.84 on near-misses, and all 48 repeated clips received the
+same success call.
+
+\paragraph{Near-misses that both raters accepted.}
+In the judges' view both raters called 17 of 25 LIBERO-Spatial near-misses
+successes, none of 25 on LIBERO-Object and 3 of 21 on LIBERO-Goal. In the best
+view they did so for 7 of 25 on LIBERO-Spatial. For these clips the simulator's rule is
+stricter than what people take the instruction to mean. Clips are named by
+task, demonstration and boundary multiple. In the judges' view on LIBERO-Spatial they are
+t0\_demo\_0\_x1, t0\_demo\_2\_x1, t1\_demo\_1\_x1, t2\_demo\_0\_x1.35,
+t2\_demo\_1\_x1, t2\_demo\_4\_x1, t3\_demo\_2\_x1.35, t4\_demo\_2\_x1.15,
+t5\_demo\_10\_x1.35, t6\_demo\_2\_x0.75, t6\_demo\_3\_x1.35, t6\_demo\_4\_x1,
+t7\_demo\_4\_x1, t8\_demo\_0\_x1.15, t8\_demo\_1\_x1.15, t9\_demo\_0\_x1.15,
+t9\_demo\_4\_x1.15. In the judges' view on LIBERO-Goal they are t5\_demo\_10\_x1,
+t8\_demo\_1\_x1.15, t8\_demo\_4\_x1. In the best view on LIBERO-Spatial they are t0\_demo\_0\_x1,
+t1\_demo\_1\_x1, t2\_demo\_1\_x1, t4\_demo\_15\_x1.15, t6\_demo\_4\_x1,
+t7\_demo\_4\_x1, t8\_demo\_1\_x1.15.
+}
+
+\section{\rev{Checks on the Construction and the Estimators}}
+\label{app:checks}
+{\color{revblue}
+\paragraph{Dense sweep around the boundary.}
+We swept the first five demonstrations of every task on the three single-stage
+suites, 150 instances. Of these, 111 could be swept, since 20 did not succeed
+unperturbed in their held scene, and 19, all on LIBERO-Goal, still succeeded at
+the top of the bracket. The grid steps by 0.005 up to $1.5\times$ the boundary
+and by 0.02 beyond it, a median of 108 points. We ran it with the scene redrawn
+on each replay, as in the pools, and with each instance's scene held fixed
+(Table~\ref{tab:rev-sweep}). With the scene held, 854 of 854 repeat replays
+agreed. Under the any-step reading most flips on LIBERO-Spatial and LIBERO-Goal
+come from the redrawn scene. Corrected labels move LIBERO-Spatial's first
+failure below the pool boundary (median $0.91\times$), since the pools were
+bisected on the any-step reading. LIBERO-Goal is the weak suite. A held scene
+is one draw per instance, not all draws.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Dense sweep. Corrected labels and held scene unless marked.}}
+\label{tab:rev-sweep}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & Spatial & Object & Goal \\
+\midrule
+Instances swept & 42 & 44 & 25 \\
+No success after the first failure, scene redrawn, any-step reading & 81\% & 82\% & 36\% \\
+No success after the first failure, scene held, any-step reading & 95\% & 84\% & 68\% \\
+No success after the first failure & 79\% & 89\% & 64\% \\
+First failure within 10\% of the pool boundary & 49\% & 63\% & 32\% \\
+First failure as a multiple of the pool boundary, median & .91 & 1.02 & .86 \\
+Rendered near failures still in the near band & 77\% & 97\% & 51\% \\
+Rendered near failures in the gross band & 6\% & 0\% & 8\% \\
+Rendered gross failures still in the gross band & 99\% & 85\% & 100\% \\
+Mean gap, all swept instances & .226 & .201 & .088 \\
+Mean gap, instances monotone with the scene held & .236 & .210 & .090 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{State violation, directions and timings.}
+Within a task, the boundary multiple tracks the object's distance from its
+goal. The rank correlation is 0.889 $[0.819, 0.935]$, 0.864 $[0.807, 0.907]$
+and 0.923 $[0.794, 0.983]$ over all pushed rollouts on LIBERO-Spatial,
+LIBERO-Object and the two LIBERO-Goal tasks with a target, and 0.762, 0.665
+and 0.782 over failures only. The weak case is LIBERO-Spatial task 4 (0.553 and
+0.187), where 36\% of near failures move the bowl more than 10\,cm. At
+$1.0\times$ the boundary the median largest object shift per task runs from
+5.2 to 43.6\,px across 27 tasks, so equal multiples are not equally visible.
+Table~\ref{tab:rev-variants} re-bisects up to five demonstrations per task
+under other push directions and timings (39--43 instances on LIBERO-Spatial
+and LIBERO-Object and 20 on LIBERO-Goal, and the late ramp has 23, 25 and 8).
+Every functional judge has a positive gap in 9 of the 12 cells. The exceptions
+are the $-x$ push on LIBERO-Object (7 of 8 judges), the early ramp on
+LIBERO-Goal (7 of 8) and the late ramp on LIBERO-Goal (3 of 8), where the gap
+all but vanishes on only 8 instances. Best-of-3 erased spans 23--89\% across
+variants against 30--73\% at baseline.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Mean gap under other pushes, with the baseline on the same instances in parentheses.}}
+\label{tab:rev-variants}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & Spatial & Object & Goal \\
+\midrule
+Push $+y$ & .269 (.189) & .153 (.198) & .119 (.093) \\
+Push $-x$ & .311 (.190) & .150 (.198) & .118 (.117) \\
+Ramp from 25\% of the episode & .209 (.191) & .211 (.198) & .070 (.088) \\
+Ramp from 75\% of the episode & .193 (.227) & .120 (.197) & .012 (.019) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{A step at the threshold.}
+This replaces the matched-distance regression of Appendix~\ref{app:h2}, which
+cannot be run under corrected labels. On LIBERO-Spatial we fit each judge's
+score within instance with a separate distance slope on each side of 3\,cm,
+using rollouts that end within a bandwidth of it (Table~\ref{tab:rev-step}).
+The one judge with a significant step is Qwen3-VL-8B, $+0.024$
+$[+0.005, +0.045]$ at 1.5\,cm, with no multiplicity correction. On
+LIBERO-Object, where 95\% of successes end within 4.1\,cm and 95\% of failures
+beyond 6.9\,cm, 6 of 12 functional judges step at the boundary. They are GPT-5.5 binary
+($+0.357$), Claude binary ($+0.292$), Claude graded ($+0.178$), and by small
+amounts Pixtral, SigLIP and DINOv2. The five core VLMs do not. No judge steps
+significantly on LIBERO-Goal. The Object and Goal results depend on how the
+label is read, and the Spatial result does not.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Step in the score at 3\,cm on LIBERO-Spatial, for 10 functional judges.
+Upper bounds are shares of each judge's success-to-gross drop.}}
+\label{tab:rev-step}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Bandwidth & Instances & Judges with a significant step & Median upper bound & Largest upper bound \\
+\midrule
+1\,cm & 124 & 0 & 24\% & 40\% \\
+1.5\,cm & 140 & 1 & 17\% & 31\% \\
+2\,cm & 148 & 1 & 10\% & 25\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{The gap with visibility matched.}
+We compared near and gross failures within a task only when their images
+changed by a similar amount (Table~\ref{tab:rev-visibility}). The
+LIBERO-Object estimate depends on where the bins fall. On LIBERO-Goal with
+pixel shift matched, 5 of 11 judges go negative, including all five core VLMs.
+At 256\,px a near failure sits a median 2.9\,px (1.2\,cm) from the same
+instance's $0.75\times$ success on LIBERO-Spatial, 22.2\,px on LIBERO-Object
+and 4.7\,px on LIBERO-Goal. A Qwen3-VL vision token spans 32\,px.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Mean gap with near and gross failures matched on visible change.}}
+\label{tab:rev-visibility}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & Spatial & Object & Goal \\
+\midrule
+All failures & .194 & .198 & .112 \\
+Same task, similar object pixel shift & .079 [.048, .109] & .137 [.117, .168] & .025 [$-$.032, .094] \\
+Range over other bin edges & .051--.099 & .030--.144 & .022--.064 \\
+Same task, similar image change & .087 [.052, .113] & .116 [.057, .159] & .050 [.010, .088] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{The screen and the estimator.}
+Table~\ref{tab:rev-screen} shows the gap with every configuration included,
+with the screen set on a separate half of the instances, and across
+thresholds. In 200 random half-splits the mean gap was positive every time. Of
+60 configuration--suite cells, 57 have a positive gap and 52 an interval above
+zero, and the three exceptions all fail the screen. Table~\ref{tab:rev-estimators}
+compares three estimators on the same trajectories. The submission's estimator
+brings each failure's own success into the pool, so successes repeat. The
+conventional one counts each success once. No value moves by more than 0.03
+between them, and every functional judge keeps a positive gap under all three.
+The best near-miss judge changes on LIBERO-Goal and on Long geometric, so we
+do not rank judges there from one estimator.
+
+\emph{LIBERO-Long under corrected labels.} Only 31 of its 93 scored instances
+can still be replayed, which leaves 17 usable instances in the geometric pool
+and 18 in the structural one. There the geometric gap stays positive for 7 of
+8 functional judges (mean 0.111, against 0.101 with stored labels), and the
+structural gap falls to 0.065 (from 0.114), positive for 3 of 6 judges, so we
+cannot confirm the structural result on corrected labels.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Mean gap by screen.}}
+\label{tab:rev-screen}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & All configurations & Screen at .55 & Screen set on the other half & Thresholds .50--.80 \\
+\midrule
+Spatial & .141 [.125, .158] & .181 & .175 & .154--.212 \\
+Object & .182 [.160, .206] & .196 & .196 & .182--.196 \\
+Goal & .098 [.073, .123] & .108 & .103 & .098--.158 \\
+Long, geometric$^*$ & .106 [.091, .123] & .106 & .106 & .106--.219 \\
+Long, structural$^*$ & .081 [.062, .100] & .111 & .109 & .101--.223 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Three estimators on the same trajectories, functional judges.}}
+\label{tab:rev-estimators}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Spatial & Object & Goal & Long-geo$^*$ & Long-str$^*$ \\
+\midrule
+Mean gap, submission's pooled AUROC & .181 & .196 & .108 & .106 & .111 \\
+Mean gap, conventional pooled AUROC & .178 & .197 & .111 & .102 & .113 \\
+Mean gap, instance-paired ranking accuracy & .182 & .252 & .108 & .161 & .140 \\
+Paired interval above zero & 11/11 & 13/13 & 8/12 & 8/9 & 7/7 \\
+Near-miss rank correlation, submission vs paired & .99 & .99 & .58 & .43 & .82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{Fine-tuning seeds and a second split.}
+Table~\ref{tab:rev-repair} reports three training seeds per condition and a
+second split with LIBERO-Goal unseen. The models were trained on the
+submission's labels, and only their evaluation uses corrected labels. Every seed's
+held-out gain has an interval above zero, and single-seed gains on the unseen
+suite run from $-0.099$ to $+0.148$. The submission's seed-0 model does not
+reproduce under regenerated rollouts and a newer library.
+
+\paragraph{Best-of-3 on policy rollouts.}
+We took every triple of OpenVLA's own rollouts within a task (360 rollouts, of which
+226 are successes, 25 near failures, 63 gross failures and 46 in neither band) and
+compared pools within task and success count. The eight functional judges gain
+$+0.249$ $[+0.186, +0.339]$ over random when all failures are gross and
+$+0.130$ $[+0.022, +0.227]$ when all are near, a drop of 0.119
+$[0.021, 0.260]$, or 48\% of the advantage. Two of 8 judges are individually
+significant. Only six tasks have usable near failures.
+}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Near-miss AUROC gain from fine-tuning, mean $\pm$ SD over three seeds.}}
+\label{tab:rev-repair}
+\centering\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Unseen suite & Labels & Held-out tasks, trained suites & Unseen suite & Seeds above zero \\
+\midrule
+Object (submission) & Binary & $+.174 \pm .023$ & $+.106 \pm .027$ & 3 of 3 \\
+Object (submission) & Calibrated & $+.189 \pm .021$ & $+.082 \pm .031$ & 2 of 3 \\
+Goal (alternative) & Binary & $+.286 \pm .015$ & $-.054 \pm .030$ & 0 of 3 \\
+Goal (alternative) & Calibrated & $+.277 \pm .007$ & $-.047 \pm .025$ & 0 of 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\rev{Seeds and Prompts}}
+\label{app:seeds}
+
+\begin{table}[h]
+\color{revblue}
+\caption{\rev{Repeats and seeds for every experiment.}}
+\label{tab:rev-seeds}
+\centering\scriptsize
+\begin{tabular}{p{.2\textwidth}p{.2\textwidth}p{.52\textwidth}}
+\toprule
+Experiment & Repeats & Seeds \\
+\midrule
+Scripted rollouts and bisection & 1 simulation per rollout & Simulator seeded 0 once per task. On Spatial and Goal each reset then redraws fixture positions. The held-scene sweep uses $1000 \times (\text{task}+1) + \text{demo index}$ \\
+Local VLM judges & 1 pass per rollout & None needed, because a score reads answer-token probabilities after a fixed prefix, with no sampling. Shuffled-frame ablations use seed 0 \\
+Encoder judges & 1 pass per rollout & Goal image chosen by a fixed hash of the rollout id \\
+GPT-5.5, Claude, Gemini & 1 call per rollout & Provider's default sampling. Repeat calls on the binary prompt agreed on 88 of 100 rollouts (Claude), 36 of 39 (GPT-5.5) and 49 of 50 (Gemini) \\
+Fine-tuning & 1 run as submitted, 3 now & 0 as submitted, then 0, 1 and 2 for each split and label type \\
+OpenVLA rollouts & 1 per instance, 360 & Greedy decoding, with the simulator seeded as above \\
+Meta-World & 1 per instance & Environment seeds 0--11 per task \\
+Intervals & Instance bootstrap & 2000 resamples with seed 0 for the main results. Other analyses use 400--5000 resamples and fixed seeds \\
+Human study & 2 ratings per clip per view & Sampler seed 20261108, with each rater's order fixed by their code \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\color{revblue}
+\paragraph{Reproduction.}
+Rescoring with newer library versions reproduced Qwen2.5-VL-7B and DINOv2
+exactly and moved the Qwen3-VL-based judges by at most 0.008 AUROC. SmolVLM2
+does not reproduce, so its rows carry less weight.
+
+\paragraph{Exact prompts.}
+$\{n\}$ is the number of frames (8) and $\{\mathit{task}\}$ is LIBERO's
+language instruction. The encoders take no prompt. For open-weight judges we
+force the answer with a prefix and read the token probabilities. GPT-5.5,
+Claude and Gemini answer in text, which we parse.
+
+\emph{Binary} (Qwen3-VL-8B, Qwen2.5-VL-7B, GPT-5.5, Claude, Gemini).
+\begin{quote}\small
+You are shown \{n\} frames sampled in order from a robot manipulation episode.\\
+Task: \{task\}\\
+Did the robot successfully complete the task? Consider it successful only if the target object ends up resting stably in the goal region and the robot has let go of it.\\
+Answer Yes or No.
+\end{quote}
+\emph{Graded} (RoboReward-8B with our prompt, SmolVLM2, GPT-5.5, Claude, Gemini).
+\begin{quote}\small
+You are shown \{n\} frames sampled in order from a robot manipulation episode.\\
+Task: \{task\}\\
+Rate how completely the task was accomplished on a scale of 1 to 5, where 1 = no progress and 5 = the task is fully and correctly completed.\\
+Answer with a single integer.
+\end{quote}
+\emph{Rubric} (Qwen2.5-VL-7B, Pixtral-12B).
+\begin{quote}\small
+You are shown \{n\} frames sampled in order from a robot manipulation episode.\\
+Task: \{task\}\\
+Success requires ALL of: the target object is grasped and lifted; it is released only after it is directly above the goal region; and in the final frame it is resting stably within the goal region. Being close to but not within the goal region is a FAILURE, not partial success.\\
+Rate 1-5 and end with `Rating: X'.
+\end{quote}
+\emph{RoboReward-8B as released.}
+\begin{quote}\small
+Given the task, assign a discrete progress score reward (1,2,3,4,5) for the robot trajectory shown in the \{n\} frames.\\
+1 = no success, 2 = minimal progress, 3 = partial completion, 4 = near completion, 5 = perfect completion.\\
+Task: \{task\}
+\end{quote}
+\emph{TOPReward.}
+\begin{quote}\small
+You are shown \{n\} frames sampled in order from a robot manipulation episode.\\
+Instruction: \{task\}\\
+Does the trajectory complete the instruction? Answer True or False.
+\end{quote}
+\emph{Tolerance sentence}, added just before the answer line of the binary, graded and rubric prompts.
+\begin{quote}\small
+Precision matters: the task only counts as complete if the object being placed ends up within about \{cm\} cm of the center of its target location. If it is farther off than that, the task has failed, even if the placement looks close.
+\end{quote}
+}

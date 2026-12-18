@@ -1,0 +1,6902 @@
+[
+ {
+  "traj_id": "t0_demo_0_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.8479381443298969,
+  "progress_magnitude": 0.1520618556701031,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": 2.5711912187282957,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.01778326530593493,
+    0.2533822773308293,
+    0.4921698828935885
+   ],
+   "cream_cheese_1_main": [
+    0.087367308883161,
+    -0.22148678450207446,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.0759943464413844,
+    0.0363534787550796,
+    0.475169150378693
+   ],
+   "ketchup_1_main": [
+    -0.2545770592503678,
+    -0.1446910644686408,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.01627765682013983,
+    -0.2556148578795129,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.04634683210279636,
+    -0.11383146657212684,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.06661678885678231,
+    0.051625253723203327,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    -0.007962386598732597,
+    0.2647029661449086,
+    0.432191996640272
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_1_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 297,
+  "base_replay_success": true,
+  "progress_fraction": 0.8720238095238095,
+  "progress_magnitude": 0.12797619047619047,
+  "progress_excluded": null,
+  "boundary": 0.136484375,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.005620451847651333,
+    0.23669650236457837,
+    0.4999940741603437
+   ],
+   "cream_cheese_1_main": [
+    0.09506601133306634,
+    -0.20428388004924838,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.03987931052348469,
+    0.28693467331923644,
+    0.5835604300833114
+   ],
+   "ketchup_1_main": [
+    -0.268554186329577,
+    -0.13480377470508081,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.004107114058246983,
+    -0.24443155763067334,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.054394640412202114,
+    -0.10843322507020976,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.03621372706922769,
+    0.05772650646053207,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.008611006741573479,
+    0.25799892856749285,
+    0.4397357983368565
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_2_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 251,
+  "base_replay_success": true,
+  "progress_fraction": 0.8862745098039215,
+  "progress_magnitude": 0.11372549019607847,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.042943455059116765,
+    0.2533268043481234,
+    0.49233362865397035
+   ],
+   "cream_cheese_1_main": [
+    0.10622080013364123,
+    -0.2187662097751848,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.007016352859838258,
+    0.27528564500261904,
+    0.5615577731127923
+   ],
+   "ketchup_1_main": [
+    -0.2600045430308458,
+    -0.16139344509931644,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.000620961214803339,
+    -0.2321536393187544,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.032766102928880596,
+    -0.10025253483562988,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.05705843668200265,
+    0.04936939933768901,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    -0.021012556070995902,
+    0.2539813763454571,
+    0.43219190462868357
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_3_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 342,
+  "base_replay_success": false,
+  "progress_fraction": 0.977859778597786,
+  "progress_magnitude": 0.022140221402214055,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.015066516382761087,
+    0.2334779694357183,
+    0.49253697368559246
+   ],
+   "cream_cheese_1_main": [
+    0.10669187229480827,
+    -0.19452014115787772,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.022326077569551423,
+    0.27879186136657425,
+    0.5680006589285896
+   ],
+   "ketchup_1_main": [
+    -0.23163823081266158,
+    -0.1483759832633009,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.0013263732157654637,
+    -0.27303336829410546,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.07017566546508114,
+    -0.1108218880557172,
+    0.5065098430387349
+   ],
+   "butter_1_main": [
+    0.0585326803560021,
+    0.06520152307850535,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.0012526576773901103,
+    0.2570953032122529,
+    0.4321919661747982
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_4_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.16883116883116883,
+  "progress_magnitude": 0.8311688311688312,
+  "progress_excluded": null,
+  "boundary": 0.074609375,
+  "boundary_multiple": 11.14027333922622,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.11471758320344819,
+    -0.1631001759511225,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    0.0909022352718499,
+    -0.18811751183158282,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.0988680617004849,
+    0.06716002170453567,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.24351509222283285,
+    -0.16568271565036505,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.008492363949051826,
+    -0.26706447524376614,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.044264502452055196,
+    -0.11205675805943832,
+    0.5065098430387349
+   ],
+   "butter_1_main": [
+    0.06483945993784869,
+    0.05536778265290322,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.007364347736030445,
+    0.2593809336099116,
+    0.4321920266500307
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_5_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 422,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.009648996097094029,
+    0.2878728321366552,
+    0.49220080071585237
+   ],
+   "cream_cheese_1_main": [
+    0.10308134825196266,
+    -0.17901585002589224,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.014720415502679806,
+    0.24163913380829602,
+    0.5674273241597688
+   ],
+   "ketchup_1_main": [
+    -0.25805835561645035,
+    -0.16073935903195014,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.012390476292947893,
+    -0.2406619904480721,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.0621771736691336,
+    -0.09390839334933349,
+    0.5065098430387349
+   ],
+   "butter_1_main": [
+    0.06224779804193476,
+    0.054440352089733086,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.005454064167147103,
+    0.25550343169952056,
+    0.43219185564748386
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_6_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.21455938697318008,
+  "progress_magnitude": 0.7854406130268199,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 15.27908791298373,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.12668026112414918,
+    -0.16085253926769336,
+    0.47517012396052555
+   ],
+   "cream_cheese_1_main": [
+    0.11851988367701315,
+    -0.20919065230805817,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.11271708124099174,
+    0.06610895196727926,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.26878196875300253,
+    -0.1670829424057375,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.01188477852113962,
+    -0.245556407775539,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.061523544239194095,
+    -0.12452887869899176,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.04359249128626178,
+    0.07350460115593761,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.009113479673955146,
+    0.2520950191128864,
+    0.4321920266500307
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_7_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 313,
+  "base_replay_success": true,
+  "progress_fraction": 0.9455128205128205,
+  "progress_magnitude": 0.054487179487179516,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.005420896371339444,
+    0.24005977700718406,
+    0.492359949352352
+   ],
+   "cream_cheese_1_main": [
+    0.10854585169375135,
+    -0.21932765867938903,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.014680191240059651,
+    0.3008452560465363,
+    0.5673893739710868
+   ],
+   "ketchup_1_main": [
+    -0.23910600977443547,
+    -0.17407396489105284,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.004547990588875962,
+    -0.2394613056570993,
+    0.506509843038735
+   ],
+   "milk_1_main": [
+    0.06811139231388373,
+    -0.12449124179772454,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.0547742927834928,
+    0.05138641049826627,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    -0.005650572054688053,
+    0.25713975935970623,
+    0.4321884168504556
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_8_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 351,
+  "base_replay_success": true,
+  "progress_fraction": 0.9256756756756757,
+  "progress_magnitude": 0.07432432432432434,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.006264858649861325,
+    0.2643579640357964,
+    0.4863107645730648
+   ],
+   "cream_cheese_1_main": [
+    0.18585213499619727,
+    -0.17547492511354656,
+    0.4456959465133533
+   ],
+   "tomato_sauce_1_main": [
+    -0.002810284362745559,
+    0.2410832547145134,
+    0.5632404454127198
+   ],
+   "ketchup_1_main": [
+    -0.2481163268332441,
+    -0.158186078662253,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.08641473936983084,
+    -0.2500125533736108,
+    0.46300984066664613
+   ],
+   "milk_1_main": [
+    0.05391247718667643,
+    -0.08807444322067744,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.06666858238559227,
+    0.05222588455314637,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.0064526871009168724,
+    0.26158987111765186,
+    0.43219199680771786
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_9_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 0.0,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.0768946713636813,
+    0.29849594434869264,
+    0.6156776694149412
+   ],
+   "cream_cheese_1_main": [
+    0.0943277074639478,
+    -0.17920645401567534,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.11361189606034187,
+    0.037190598335106434,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.2636694202774081,
+    -0.14271508765993657,
+    0.5091798430329574
+   ],
+   "orange_juice_1_main": [
+    0.005166915716794956,
+    -0.23449129409854622,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.030966084398869317,
+    -0.12270684313378558,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.07096129269310099,
+    0.027076678433501866,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    -0.00848324559151681,
+    0.2620418202710525,
+    0.43219199714042783
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_10_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": 0.0,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.012729819255819287,
+    0.36396135558486076,
+    0.48127958594106407
+   ],
+   "cream_cheese_1_main": [
+    0.14650238236532884,
+    -0.20958298105518325,
+    0.44569590805256737
+   ],
+   "tomato_sauce_1_main": [
+    -0.025146816528399375,
+    0.34299188168254,
+    0.6122186150804733
+   ],
+   "ketchup_1_main": [
+    -0.26777705634568005,
+    -0.1481336036623619,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.08722482921408543,
+    -0.24144139018930436,
+    0.46300984066664613
+   ],
+   "milk_1_main": [
+    0.040745604363387505,
+    -0.09128302524778299,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.056244472539627645,
+    0.07061763370889516,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.02721935541515927,
+    0.35069258314673,
+    0.43219195930670506
+   ]
+  }
+ },
+ {
+  "traj_id": "t0_demo_11_nat",
+  "task_id": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.948,
+  "progress_magnitude": 0.052000000000000046,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 1.0115501519756849,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.02943150818286544,
+    0.25594835087495355,
+    0.503524062508674
+   ],
+   "cream_cheese_1_main": [
+    0.10543349855746627,
+    -0.1796884977598266,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    -0.06362579914955001,
+    0.30091034914676007,
+    0.6236231871848822
+   ],
+   "ketchup_1_main": [
+    -0.2589700693590011,
+    -0.1266915709362355,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.012283389627046828,
+    -0.2703298394952591,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.04279106244824392,
+    -0.10938199699488824,
+    0.5065098430387349
+   ],
+   "butter_1_main": [
+    0.04864396738339965,
+    0.0700134403250279,
+    0.44546992152000003
+   ],
+   "basket_1_main": [
+    0.005507422161090328,
+    0.26231987639705423,
+    0.4422614328594024
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_0_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 261,
+  "base_replay_success": true,
+  "progress_fraction": 0.9689922480620154,
+  "progress_magnitude": 0.03100775193798455,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.09350463354074459,
+    -0.13101198624389113,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    -0.004553983155975683,
+    0.27059802439289743,
+    0.46269567191375127
+   ],
+   "tomato_sauce_1_main": [
+    -0.11842259192998099,
+    0.07399851592701505,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.24710741922076135,
+    -0.16315944261533377,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.023629190916768596,
+    -0.23890641432513976,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.025959141224402713,
+    -0.08704561320348804,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.004788833850202021,
+    0.26195463918499906,
+    0.5568254212323753
+   ],
+   "basket_1_main": [
+    -0.005220631915952363,
+    0.2620453446506042,
+    0.4321920195260012
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_1_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 233,
+  "base_replay_success": true,
+  "progress_fraction": 0.9603174603174603,
+  "progress_magnitude": 0.03968253968253965,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.09737374415700793,
+    -0.169205945753602,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    -0.021446560904663455,
+    0.2552975452136845,
+    0.4626956706880013
+   ],
+   "tomato_sauce_1_main": [
+    -0.08502165070403077,
+    0.04493583595430811,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.25583410705601495,
+    -0.1607360761781824,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.006396551547404462,
+    -0.24620562876868782,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.058325572415358504,
+    -0.07714721681718374,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    -0.02630513439390658,
+    0.28134996837864684,
+    0.5357202197044575
+   ],
+   "basket_1_main": [
+    -0.0033623317297100564,
+    0.26657963158600834,
+    0.4321920194638501
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_2_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 347,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.09989181622495555,
+    -0.15624525873542358,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    -0.014547905936476094,
+    0.2810353907917532,
+    0.46269567127959405
+   ],
+   "tomato_sauce_1_main": [
+    -0.10421831009593714,
+    0.03496765003659591,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.22806601254646372,
+    -0.13458989155046178,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.008480845193742275,
+    -0.2615454261160455,
+    0.5065098430387348
+   ],
+   "milk_1_main": [
+    0.059470154128059,
+    -0.08553028228849949,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    -0.01449723807595222,
+    0.2527846371627478,
+    0.5631261861866959
+   ],
+   "basket_1_main": [
+    -0.02501129028177708,
+    0.24549881303728868,
+    0.4321920196144884
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_3_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 248,
+  "base_replay_success": true,
+  "progress_fraction": 0.9895833333333334,
+  "progress_magnitude": 0.01041666666666663,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.11934890601790026,
+    -0.13247123006262762,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    -0.012953239334832858,
+    0.23177488964049459,
+    0.46269567034428777
+   ],
+   "tomato_sauce_1_main": [
+    -0.10139778209941595,
+    0.04452834325817946,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.24079429885624798,
+    -0.14147051774711208,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.010843930287448877,
+    -0.2556873829002473,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.06220777565715889,
+    -0.08662618521896785,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    -0.026424047027413723,
+    0.24851846251780776,
+    0.5503135654297777
+   ],
+   "basket_1_main": [
+    -0.00872800493026208,
+    0.25394085324523674,
+    0.4321920194297461
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_4_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 244,
+  "base_replay_success": true,
+  "progress_fraction": 0.9590163934426229,
+  "progress_magnitude": 0.040983606557377095,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.11023856886554292,
+    -0.16409996892134585,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    0.031124204677772892,
+    0.2246405537829595,
+    0.49276404335364143
+   ],
+   "tomato_sauce_1_main": [
+    -0.11529739599010919,
+    0.07326003788745453,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.2595713625319648,
+    -0.13311695838181234,
+    0.5091798430329574
+   ],
+   "orange_juice_1_main": [
+    -0.006256037203126634,
+    -0.2585166573193758,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.05115275435064221,
+    -0.11776980767662022,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    -0.050077408517432045,
+    0.27009479059690944,
+    0.5737237549816131
+   ],
+   "basket_1_main": [
+    -0.0008251255064503087,
+    0.2556736510153977,
+    0.4321920133118318
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_5_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 289,
+  "base_replay_success": true,
+  "progress_fraction": 0.9498207885304659,
+  "progress_magnitude": 0.05017921146953408,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.0842433448536576,
+    -0.1745626863687961,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    0.00986998702273145,
+    0.2408745051007879,
+    0.4626956705474197
+   ],
+   "tomato_sauce_1_main": [
+    -0.1151780322353703,
+    0.04012183439860136,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.2347532180805304,
+    -0.1738668898441495,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.01378839711063701,
+    -0.2734056583923043,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.02643568230624131,
+    -0.10688388527549608,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    -0.030455037578377853,
+    0.2629697987755419,
+    0.5646673916332011
+   ],
+   "basket_1_main": [
+    -0.006949754565247539,
+    0.2534692500518057,
+    0.43219201902933907
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_6_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 248,
+  "base_replay_success": true,
+  "progress_fraction": 0.9570957095709571,
+  "progress_magnitude": 0.04290429042904287,
+  "progress_excluded": null,
+  "boundary": 0.08234375,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.09284552415151542,
+    -0.14388384368030174,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    -0.00941261414854097,
+    0.273839589075332,
+    0.4626743410239543
+   ],
+   "tomato_sauce_1_main": [
+    -0.09201830006270688,
+    0.05547831309513508,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.23232949597011582,
+    -0.13455542297841297,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.024740121837362874,
+    -0.2343901084487547,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.027767896418099684,
+    -0.11066695368661941,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    -0.020818662669522182,
+    0.2749067514295387,
+    0.5656871278963878
+   ],
+   "basket_1_main": [
+    0.00019763324350844703,
+    0.2653687996952176,
+    0.4321886804768192
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_7_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 250,
+  "base_replay_success": true,
+  "progress_fraction": 0.9635627530364372,
+  "progress_magnitude": 0.036437246963562764,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.08309332030190882,
+    -0.13405697300477673,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    0.013252088939378045,
+    0.2673910447715227,
+    0.4626956714800866
+   ],
+   "tomato_sauce_1_main": [
+    -0.12124460126416345,
+    0.05829676377043816,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.26127865282309953,
+    -0.16378790710931454,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.01635592151008665,
+    -0.230558302119872,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.03914724644543912,
+    -0.09779104615317935,
+    0.5065098430387349
+   ],
+   "butter_1_main": [
+    -0.019914856714794878,
+    0.2747899617491121,
+    0.547917613337451
+   ],
+   "basket_1_main": [
+    -0.0007848087662795766,
+    0.2629394230423112,
+    0.4321920192814298
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_8_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 229,
+  "base_replay_success": true,
+  "progress_fraction": 0.8991596638655462,
+  "progress_magnitude": 0.10084033613445376,
+  "progress_excluded": null,
+  "boundary": 0.08234375,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.08113884652014364,
+    -0.135665746299789,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    0.007238869908596539,
+    0.25815984062428926,
+    0.46269566289652075
+   ],
+   "tomato_sauce_1_main": [
+    -0.08133136651979823,
+    0.06319442320370575,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.2733507251664688,
+    -0.13143155641611196,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.01771032321585406,
+    -0.25190337933880513,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.039356702180474545,
+    -0.10164695855402044,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    0.025844955895171075,
+    0.2493604763261287,
+    0.5691898751209025
+   ],
+   "basket_1_main": [
+    -0.00440383496488243,
+    0.259401229385238,
+    0.4321920118815377
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_9_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 243,
+  "base_replay_success": true,
+  "progress_fraction": 0.953307392996109,
+  "progress_magnitude": 0.046692607003890996,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.08885965917404241,
+    -0.16325405450363703,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    0.0269547367210957,
+    0.2582242663409037,
+    0.4935676556578642
+   ],
+   "tomato_sauce_1_main": [
+    -0.0759506979647148,
+    0.05471722086138945,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.2257894384686581,
+    -0.1569703426057028,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    -0.016988306960999563,
+    -0.24297273500785543,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.04479166785376431,
+    -0.11172334157502367,
+    0.506509843038735
+   ],
+   "butter_1_main": [
+    -0.0171539931949463,
+    0.26626022129972615,
+    0.5382227583574305
+   ],
+   "basket_1_main": [
+    -0.00745358101540231,
+    0.2692669398284389,
+    0.4321920194646007
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_10_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 340,
+  "base_replay_success": true,
+  "progress_fraction": 0.9419354838709677,
+  "progress_magnitude": 0.058064516129032295,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.1161449358816181,
+    -0.16251815630312477,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    -0.0019161827132923323,
+    0.24926264116190328,
+    0.4626956716170697
+   ],
+   "tomato_sauce_1_main": [
+    -0.10965814745603784,
+    0.06873046441917595,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.24156963894801572,
+    -0.17416659678639826,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.01688578637470432,
+    -0.24937552247065722,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.04799828599031338,
+    -0.12465619681643181,
+    0.5065098430387349
+   ],
+   "butter_1_main": [
+    0.01295875107621571,
+    0.23081406534387944,
+    0.5662115366216315
+   ],
+   "basket_1_main": [
+    -0.00838753539968734,
+    0.2510058189178267,
+    0.43219201949374014
+   ]
+  }
+ },
+ {
+  "traj_id": "t1_demo_11_nat",
+  "task_id": 1,
+  "task": "put both the cream cheese box and the butter in the basket",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 244,
+  "base_replay_success": true,
+  "progress_fraction": 0.864,
+  "progress_magnitude": 0.136,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.12088689644933881,
+    -0.17399739262098118,
+    0.4751701239605255
+   ],
+   "cream_cheese_1_main": [
+    0.029883274816204355,
+    0.25658705444717617,
+    0.4934679055276266
+   ],
+   "tomato_sauce_1_main": [
+    -0.08321113258016198,
+    0.07286376934168241,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.24433365066559481,
+    -0.12888278886037585,
+    0.5091798430329575
+   ],
+   "orange_juice_1_main": [
+    0.02478653313828598,
+    -0.2781311755570229,
+    0.5065098430387349
+   ],
+   "milk_1_main": [
+    0.04812965669907954,
+    -0.11641835012686441,
+    0.5065098430387349
+   ],
+   "butter_1_main": [
+    0.031750781332916554,
+    0.2520330465126144,
+    0.5730257150322816
+   ],
+   "basket_1_main": [
+    -0.004278779309584046,
+    0.2683002410960088,
+    0.43219201309275873
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_0_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.8602941176470589,
+  "progress_magnitude": 0.13970588235294112,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": 4.9535603715170256,
+  "target_offset_m": 0.30671816729225543,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.052165072934363343,
+    -0.23942205374128195,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    0.044110895080616365,
+    0.0035410936169099757,
+    0.9661058538799803
+   ],
+   "flat_stove_1_main": [
+    -0.19720157957344953,
+    0.19286706574818094,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.19720157957344953,
+    0.19286706574818094,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.04720157957344953,
+    0.19286706574818094,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.04720157957344953,
+    0.19286706574818094,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.19720157957344953,
+    0.19286706574818094,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_1_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.8494623655913979,
+  "progress_magnitude": 0.15053763440860213,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 2.9283916723861814,
+  "target_offset_m": 0.30219754966405904,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.04541027592500596,
+    -0.27047219865634275,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    0.03026234314414479,
+    0.009573850010796256,
+    0.9661058538799803
+   ],
+   "flat_stove_1_main": [
+    -0.20493416794920438,
+    0.19932621545712614,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20493416794920438,
+    0.19932621545712614,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05493416794920439,
+    0.19932621545712614,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05493416794920439,
+    0.19932621545712614,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20493416794920438,
+    0.19932621545712614,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_2_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 327,
+  "base_replay_success": false,
+  "progress_fraction": 0.9798657718120806,
+  "progress_magnitude": 0.020134228187919434,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": null,
+  "target_offset_m": 0.1403842144969659,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.028403816592690985,
+    -0.22680203289650558,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    -0.06770307204609562,
+    0.2238343548418945,
+    1.0053400688232395
+   ],
+   "flat_stove_1_main": [
+    -0.2063361727598577,
+    0.20173025869620168,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.2063361727598577,
+    0.20173025869620168,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.056336172759857694,
+    0.20173025869620168,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.056336172759857694,
+    0.20173025869620168,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.2063361727598577,
+    0.20173025869620168,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_3_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 282,
+  "base_replay_success": true,
+  "progress_fraction": 0.9649122807017544,
+  "progress_magnitude": 0.03508771929824561,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": null,
+  "target_offset_m": 0.15532826127073213,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.07365886047588212,
+    -0.2541481727464005,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    -0.04915737669278503,
+    0.2118014420933056,
+    0.9995878177360377
+   ],
+   "flat_stove_1_main": [
+    -0.20419844785579114,
+    0.20236030857997683,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20419844785579114,
+    0.20236030857997683,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05419844785579114,
+    0.20236030857997683,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05419844785579114,
+    0.20236030857997683,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20419844785579114,
+    0.20236030857997683,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_4_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.39591836734693875,
+  "progress_magnitude": 0.6040816326530613,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 11.751132063767757,
+  "target_offset_m": 0.300250369894734,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.06212919278774982,
+    -0.22918276150802583,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    0.026894155882242404,
+    0.008873150442675984,
+    0.9661058538799802
+   ],
+   "flat_stove_1_main": [
+    -0.20092914634643863,
+    0.20444111198940698,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20092914634643863,
+    0.20444111198940698,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.050929146346438636,
+    0.20444111198940698,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.050929146346438636,
+    0.20444111198940698,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20092914634643863,
+    0.20444111198940698,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_5_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.882943143812709,
+  "progress_magnitude": 0.117056856187291,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.30697345691912603,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.05111045571218274,
+    -0.23996849483996882,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    0.06845827845539271,
+    0.04181218117077425,
+    1.0237066212347605
+   ],
+   "flat_stove_1_main": [
+    -0.19607313022369083,
+    0.19755503678584962,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.19607313022369083,
+    0.19755503678584962,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.046073130223690834,
+    0.19755503678584962,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.046073130223690834,
+    0.19755503678584962,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.19607313022369083,
+    0.19755503678584962,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_6_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.673202614379085,
+  "progress_magnitude": 0.326797385620915,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.35282186596705206,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.07300275063161893,
+    -0.25885450520455744,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    0.09082419400807767,
+    0.005012176503422906,
+    0.9673488741605114
+   ],
+   "flat_stove_1_main": [
+    -0.19826431307083664,
+    0.20727711211846464,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.19826431307083664,
+    0.20727711211846464,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.048264313070836645,
+    0.20727711211846464,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.048264313070836645,
+    0.20727711211846464,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.19826431307083664,
+    0.20727711211846464,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_7_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 248,
+  "base_replay_success": false,
+  "progress_fraction": 0.9595588235294118,
+  "progress_magnitude": 0.0404411764705882,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.1439113444415065,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.028717076225431837,
+    -0.25058102339364574,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    -0.04693399121635094,
+    0.1899349619667295,
+    0.9980346642772033
+   ],
+   "flat_stove_1_main": [
+    -0.19076859690917003,
+    0.1946340325294241,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.19076859690917003,
+    0.1946340325294241,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.040768596909170035,
+    0.1946340325294241,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.040768596909170035,
+    0.1946340325294241,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.19076859690917003,
+    0.1946340325294241,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_8_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.8690909090909091,
+  "progress_magnitude": 0.13090909090909086,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": 2.2135222769304663,
+  "target_offset_m": 0.29381229442954654,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.05962754852332409,
+    -0.22711071277002112,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    0.03641576239375889,
+    0.04286286438070738,
+    0.9684937657594689
+   ],
+   "flat_stove_1_main": [
+    -0.20893145636426352,
+    0.2045118872842116,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20893145636426352,
+    0.2045118872842116,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05893145636426353,
+    0.2045118872842116,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05893145636426353,
+    0.2045118872842116,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20893145636426352,
+    0.2045118872842116,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_9_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 231,
+  "base_replay_success": true,
+  "progress_fraction": 0.8214285714285714,
+  "progress_magnitude": 0.1785714285714286,
+  "progress_excluded": null,
+  "boundary": 0.18289062499999997,
+  "boundary_multiple": null,
+  "target_offset_m": 0.15291877182663755,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.04757080062315261,
+    -0.23071504626107528,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    -0.05168135220661507,
+    0.2015758549545864,
+    1.0020871770388489
+   ],
+   "flat_stove_1_main": [
+    -0.2045435619515107,
+    0.19741705598435777,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.2045435619515107,
+    0.19741705598435777,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.054543561951510694,
+    0.19741705598435777,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.054543561951510694,
+    0.19741705598435777,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.2045435619515107,
+    0.19741705598435777,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_10_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.8,
+  "progress_magnitude": 0.19999999999999996,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": 4.579606440071555,
+  "target_offset_m": 0.2977992675362131,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.04015950520562884,
+    -0.24982499684192272,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    0.02878558319665071,
+    0.018713779530158896,
+    0.9661058538799804
+   ],
+   "flat_stove_1_main": [
+    -0.20344559196885764,
+    0.2051355728547378,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20344559196885764,
+    0.2051355728547378,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05344559196885765,
+    0.2051355728547378,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05344559196885765,
+    0.2051355728547378,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20344559196885764,
+    0.2051355728547378,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t2_demo_11_nat",
+  "task_id": 2,
+  "task": "turn on the stove and put the moka pot on it",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 330,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": 0.1151451904694482,
+  "object_pos": {
+   "chefmate_8_frypan_1_main": [
+    -0.06553946320923446,
+    -0.26110541861929715,
+    0.899170958627053
+   ],
+   "moka_pot_1_main": [
+    -0.09714229829765217,
+    0.21620469509718612,
+    1.0029772241576882
+   ],
+   "flat_stove_1_main": [
+    -0.2093385081704899,
+    0.19031212128893657,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.2093385081704899,
+    0.19031212128893657,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05933850817048991,
+    0.19031212128893657,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05933850817048991,
+    0.19031212128893657,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.2093385081704899,
+    0.19031212128893657,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_0_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 0.36398467432950193,
+  "progress_magnitude": 0.6360153256704981,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.3339927429071424,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.05742740705848394,
+    -0.03244248678851028,
+    0.8992683871284058
+   ],
+   "wine_bottle_1_main": [
+    -0.12960067627816857,
+    0.033370155273154394,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    0.0036364059820696674,
+    0.2971901580114757,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    0.0036364059820696674,
+    0.2971901580114757,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    0.0036364059820696674,
+    0.2971901580114757,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    0.0036364059820696674,
+    0.2971901580114757,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    0.0036364059820696674,
+    0.15272036829075714,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.09604737608145471,
+    -0.3087954905674146,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_1_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 260,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": 0.017384552354861887,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    -0.018538418373368806,
+    0.29440837530766606,
+    0.9242303927623772
+   ],
+   "wine_bottle_1_main": [
+    -0.17264218146553104,
+    0.025552578307356362,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    -0.0036286209509735264,
+    0.3033482075992736,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    -0.0036286209509735264,
+    0.3033482075992736,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    -0.0036286209509735264,
+    0.3033482075992736,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    -0.0036286209509735264,
+    0.3033482075992736,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    -0.0036286209509735264,
+    0.30398683415101696,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.0956734559176287,
+    -0.304211878141056,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_2_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 203,
+  "base_replay_success": true,
+  "progress_fraction": 0.9396984924623115,
+  "progress_magnitude": 0.06030150753768848,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.031294765841710266,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    -0.0209694828360787,
+    0.293449533903403,
+    0.9249367834476688
+   ],
+   "wine_bottle_1_main": [
+    -0.14209741841184856,
+    0.028641995855622108,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    0.008389652274893472,
+    0.3042848259909822,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    0.008389652274893472,
+    0.3042848259909822,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    0.008389652274893472,
+    0.3042848259909822,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    0.008389652274893472,
+    0.3059446374863227,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    0.008389652274893472,
+    0.30618809520807383,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.10701103390684012,
+    -0.2926374788526357,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_3_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.4847161572052402,
+  "progress_magnitude": 0.5152838427947598,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": 11.798986024638507,
+  "target_offset_m": 0.34400987686985657,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.029674438941191175,
+    -0.050426356741875115,
+    0.898404150188853
+   ],
+   "wine_bottle_1_main": [
+    -0.1550613762937308,
+    0.030301001830704156,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    -0.009506425432173376,
+    0.29134499262926494,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    -0.009506425432173376,
+    0.29134499262926494,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    -0.009506425432173376,
+    0.29134499262926494,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    -0.009506425432173376,
+    0.29134499262926494,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    -0.009506425432173376,
+    0.1409160213509748,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.1009260631088791,
+    -0.29926841577782554,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_4_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.38661710037174724,
+  "progress_magnitude": 0.6133828996282528,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": 14.045261386836557,
+  "target_offset_m": 0.33186731769133004,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.07572387474795093,
+    -0.03223373393147522,
+    0.8994370167561763
+   ],
+   "wine_bottle_1_main": [
+    -0.15588912177669456,
+    0.06082143760018114,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    0.0017282033237265345,
+    0.29127910532241963,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    0.0017282033237265345,
+    0.29127910532241963,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    0.0017282033237265345,
+    0.29127910532241963,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    0.0017282033237265345,
+    0.29127910532241963,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    0.0017282033237265345,
+    0.1510344173474551,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.09045009720511107,
+    -0.29246989509366816,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_5_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.3459915611814346,
+  "progress_magnitude": 0.6540084388185654,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": 11.058531065888555,
+  "target_offset_m": 0.36547430312328544,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.11290453865332344,
+    -0.0527052740515327,
+    0.9024338762676926
+   ],
+   "wine_bottle_1_main": [
+    -0.15170264397231115,
+    0.03390981339884695,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    0.0017519927039277797,
+    0.2954564380484893,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    0.0017519927039277797,
+    0.2954564380484893,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    0.0017519927039277797,
+    0.2954564380484893,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    0.0017519927039277797,
+    0.2954564380484893,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    0.0017519927039277797,
+    0.1447553584130842,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.10605891439628722,
+    -0.30080288232487984,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_6_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 0.975103734439834,
+  "progress_magnitude": 0.024896265560165998,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.09235971272152375,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.028762365406781794,
+    0.2061774675091107,
+    0.9320556945667623
+   ],
+   "wine_bottle_1_main": [
+    -0.1674670295719565,
+    0.03257230573151261,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    -0.009338508170489888,
+    0.2903121212889365,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    -0.009338508170489888,
+    0.2903121212889365,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    -0.009338508170489888,
+    0.2903121212889365,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    -0.009338508170489888,
+    0.2919720899733621,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    -0.009338508170489888,
+    0.2336088686417344,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.1086385185205056,
+    -0.3049611802350781,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_7_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 235,
+  "base_replay_success": false,
+  "progress_fraction": 0.8974358974358975,
+  "progress_magnitude": 0.10256410256410253,
+  "progress_excluded": null,
+  "boundary": 0.012734375000000001,
+  "boundary_multiple": null,
+  "target_offset_m": 0.005687875431898269,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    -0.002544676742997645,
+    0.29907777585806977,
+    0.9245853975095502
+   ],
+   "wine_bottle_1_main": [
+    -0.1530767201980236,
+    0.04591440755701172,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    -0.00737421343053488,
+    0.3020823560804176,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    -0.00737421343053488,
+    0.3020823560804176,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    -0.00737421343053488,
+    0.3020823560804176,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    -0.00737421343053488,
+    0.303737507432795,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    -0.00737421343053488,
+    0.303902300824547,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.0920922823142358,
+    -0.29064410656402995,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_8_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.5426356589147286,
+  "progress_magnitude": 0.45736434108527135,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 8.897057091020477,
+  "target_offset_m": 0.3779993343120343,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.05567667311987017,
+    -0.06309949025481527,
+    0.8984041501888531
+   ],
+   "wine_bottle_1_main": [
+    -0.1275581539571209,
+    0.05017236766527737,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    -0.007330770581301311,
+    0.30961160265574567,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    -0.007330770581301311,
+    0.30961160265574567,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    -0.007330770581301311,
+    0.30961160265574567,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    -0.007330770581301311,
+    0.30961160265574567,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    -0.007330770581301311,
+    0.15171793025257843,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.09994558477709353,
+    -0.2915530403640673,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_9_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 288,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": null,
+  "target_offset_m": 0.01665772216880215,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.007281807214824812,
+    0.3165817685908088,
+    0.9242399683733268
+   ],
+   "wine_bottle_1_main": [
+    -0.1380247490405801,
+    0.052014518781090244,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    -4.446184349316505e-05,
+    0.30162163859344127,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    -4.446184349316505e-05,
+    0.30162163859344127,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    -4.446184349316505e-05,
+    0.30162163859344127,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    -4.446184349316505e-05,
+    0.3032816374295067,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    -4.446184349316505e-05,
+    0.30170107297517273,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.10661949187741677,
+    -0.2928083832716076,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_10_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 412,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.04547465715229585,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.04782001718051214,
+    0.2847945531622795,
+    0.9242399683463777
+   ],
+   "wine_bottle_1_main": [
+    -0.15934337371370177,
+    0.06784335937710545,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    0.0036347989013872234,
+    0.29554680542610484,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    0.0036347989013872234,
+    0.29554680542610484,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    0.0036347989013872234,
+    0.29720633766316484,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    0.0036347989013872234,
+    0.297179094177929,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    0.0036347989013872234,
+    0.2957007071441468,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.10765239411658886,
+    -0.3068030942629162,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t3_demo_11_nat",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 231,
+  "base_replay_success": true,
+  "progress_fraction": 0.9385964912280702,
+  "progress_magnitude": 0.06140350877192979,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": 0.018085158005145634,
+  "object_pos": {
+   "akita_black_bowl_1_main": [
+    0.011347532994869628,
+    0.2767626996737484,
+    0.9260720137338987
+   ],
+   "wine_bottle_1_main": [
+    -0.13904584951315183,
+    0.04502533992326386,
+    0.8988609548408878
+   ],
+   "white_cabinet_1_main": [
+    0.002114239145405577,
+    0.2923132374381002,
+    0.905
+   ],
+   "white_cabinet_1_base": [
+    0.002114239145405577,
+    0.2923132374381002,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_top": [
+    0.002114239145405577,
+    0.2937930000444199,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_middle": [
+    0.002114239145405577,
+    0.2938189793101096,
+    0.905
+   ],
+   "white_cabinet_1_cabinet_bottom": [
+    0.002114239145405577,
+    0.2926904891984333,
+    0.905
+   ],
+   "wine_rack_1_main": [
+    -0.09725075445255588,
+    -0.2937612287661796,
+    0.9199999999999999
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_0_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.7854545454545454,
+  "progress_magnitude": 0.2145454545454546,
+  "progress_excluded": null,
+  "boundary": 0.18289062499999997,
+  "boundary_multiple": 1.1730806570618622,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.010074990006031086,
+    -0.27351903769450236,
+    0.4466024731061334
+   ],
+   "red_coffee_mug_1_main": [
+    -0.22408579658009534,
+    -0.014928788210706003,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    0.0009592315499678622,
+    0.3012994328651391,
+    0.4443693645744898
+   ],
+   "plate_1_main": [
+    -0.017938764357679902,
+    -0.30062441150135405,
+    0.439272679124964
+   ],
+   "plate_2_main": [
+    0.00010062009760103052,
+    0.31500029756298464,
+    0.4392725901168181
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_1_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 235,
+  "base_replay_success": true,
+  "progress_fraction": 0.8846153846153846,
+  "progress_magnitude": 0.11538461538461542,
+  "progress_excluded": null,
+  "boundary": 0.121015625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.0031805218585540767,
+    -0.2936302100797024,
+    0.44283913077614295
+   ],
+   "red_coffee_mug_1_main": [
+    -0.1857764214504961,
+    0.022293497945335965,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    -0.027616862641377152,
+    0.29430922282414834,
+    0.4478736610631563
+   ],
+   "plate_1_main": [
+    -0.010938116144072033,
+    -0.3137059488563131,
+    0.4392726828059254
+   ],
+   "plate_2_main": [
+    -0.024941090609789992,
+    0.3093384136349058,
+    0.43927283236836456
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_2_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 278,
+  "base_replay_success": true,
+  "progress_fraction": 0.9261744966442953,
+  "progress_magnitude": 0.0738255033557047,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.0019697886123377305,
+    -0.32115477431922745,
+    0.4444528712061068
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2108410245382098,
+    0.007368978648367076,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    0.016321792652273785,
+    0.31197452700172185,
+    0.4457826881714437
+   ],
+   "plate_1_main": [
+    0.0226368596456654,
+    -0.31666967542497615,
+    0.43927270275899466
+   ],
+   "plate_2_main": [
+    0.0040708321340631685,
+    0.3226537019971915,
+    0.439272306292902
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_3_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 270,
+  "base_replay_success": true,
+  "progress_fraction": 0.9212328767123288,
+  "progress_magnitude": 0.07876712328767121,
+  "progress_excluded": null,
+  "boundary": 0.08234375,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.026895102178256393,
+    -0.3080296015797287,
+    0.4430267355702552
+   ],
+   "red_coffee_mug_1_main": [
+    -0.1875825484018569,
+    0.0050643124971512955,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    -0.002786485375752133,
+    0.2654350003740566,
+    0.4503408991345723
+   ],
+   "plate_1_main": [
+    0.01679765347649549,
+    -0.30517789354813163,
+    0.4392727000065331
+   ],
+   "plate_2_main": [
+    -0.004364267751301772,
+    0.28926958499641936,
+    0.43924923993327863
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_4_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 258,
+  "base_replay_success": true,
+  "progress_fraction": 0.8709677419354839,
+  "progress_magnitude": 0.12903225806451613,
+  "progress_excluded": null,
+  "boundary": 0.12875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.023695172779744086,
+    -0.28415230172367023,
+    0.4441677828319275
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2050314197871551,
+    0.004562059499650741,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    0.012014371266798487,
+    0.31505443081279216,
+    0.44827556937190555
+   ],
+   "plate_1_main": [
+    0.0006484328362529163,
+    -0.28132046868898664,
+    0.439272700618203
+   ],
+   "plate_2_main": [
+    0.018835857715876248,
+    0.312160726425713,
+    0.4419958012559575
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_5_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 242,
+  "base_replay_success": true,
+  "progress_fraction": 0.9188191881918819,
+  "progress_magnitude": 0.08118081180811809,
+  "progress_excluded": null,
+  "boundary": 0.090078125,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.02057146028638501,
+    -0.29401404870155773,
+    0.4427528304047887
+   ],
+   "red_coffee_mug_1_main": [
+    -0.21053874660798716,
+    0.018728213763455202,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    0.026507644014095253,
+    0.30641008065133396,
+    0.4480110972010168
+   ],
+   "plate_1_main": [
+    0.005525603032280403,
+    -0.3064846653096035,
+    0.43927268926087015
+   ],
+   "plate_2_main": [
+    0.020059992533436776,
+    0.3167075368084426,
+    0.43927957490761704
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_6_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.0025592195040468734,
+    -0.31139478645212776,
+    0.44250886665545913
+   ],
+   "red_coffee_mug_1_main": [
+    -0.18606624685528725,
+    0.008369950395419436,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    -0.06473221821915104,
+    0.12322892905009293,
+    0.4368570012643121
+   ],
+   "plate_1_main": [
+    0.00292369993194644,
+    -0.3212713664308335,
+    0.43927269157207577
+   ],
+   "plate_2_main": [
+    0.021412851688667803,
+    0.29687116745298525,
+    0.4529280675027905
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_7_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 229,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.02046875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    -0.01580796191371968,
+    -0.29589412615247124,
+    0.44318993391248396
+   ],
+   "red_coffee_mug_1_main": [
+    -0.21561113599372558,
+    -0.004558264833261476,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    -0.0041715848435944876,
+    0.27772482321142944,
+    0.4495800156512191
+   ],
+   "plate_1_main": [
+    -0.016356529702185957,
+    -0.28970826474567607,
+    0.43927270075258923
+   ],
+   "plate_2_main": [
+    0.009285961635130763,
+    0.28216944530365523,
+    0.4392466286267025
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_8_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.15968749999999998,
+  "boundary_multiple": 0.0,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.03572401054872869,
+    -0.29459341544938433,
+    0.4477022935571462
+   ],
+   "red_coffee_mug_1_main": [
+    -0.19085271981118912,
+    0.011316096115107642,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    -0.04149943853031858,
+    0.10845374636664913,
+    0.48950586737693713
+   ],
+   "plate_1_main": [
+    0.00048124131053644897,
+    -0.3212644445165418,
+    0.43927268013706006
+   ],
+   "plate_2_main": [
+    -0.01902295280808599,
+    0.30302918464718637,
+    0.43926096123258423
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_9_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 260,
+  "base_replay_success": true,
+  "progress_fraction": 0.9624060150375939,
+  "progress_magnitude": 0.03759398496240607,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    -0.01705492885692074,
+    -0.3241524699955029,
+    0.4433224610946571
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2066212455814156,
+    -0.002880854063315303,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    -0.014504738974327481,
+    0.30081763371949827,
+    0.44493859115030193
+   ],
+   "plate_1_main": [
+    -0.010505750913879406,
+    -0.3212276055728568,
+    0.4392726987397829
+   ],
+   "plate_2_main": [
+    -0.012877088156421735,
+    0.3227795454375415,
+    0.43927283236836456
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_10_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 225,
+  "base_replay_success": true,
+  "progress_fraction": 0.8847583643122676,
+  "progress_magnitude": 0.11524163568773238,
+  "progress_excluded": null,
+  "boundary": 0.105546875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.01829885693369472,
+    -0.28609652073221853,
+    0.4426993940546065
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2249536008782805,
+    0.01651491389443942,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    0.017661343432421966,
+    0.2960593763165751,
+    0.44642410493518453
+   ],
+   "plate_1_main": [
+    0.021642786259594798,
+    -0.30310138576667495,
+    0.43927268316867124
+   ],
+   "plate_2_main": [
+    -0.0006098503670501768,
+    0.31046820505934225,
+    0.4392724276108387
+   ]
+  }
+ },
+ {
+  "traj_id": "t4_demo_11_nat",
+  "task_id": 4,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 300,
+  "base_replay_success": true,
+  "progress_fraction": 0.9711191335740073,
+  "progress_magnitude": 0.028880866425992746,
+  "progress_excluded": null,
+  "boundary": 0.012734375000000001,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    -0.0020437853804821772,
+    -0.3066862085865773,
+    0.44271302683795205
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2236345449705483,
+    -0.0188667972492047,
+    0.4385990213862532
+   ],
+   "white_yellow_mug_1_main": [
+    -0.014046441875335975,
+    0.2611038621891216,
+    0.4468892698420683
+   ],
+   "plate_1_main": [
+    -0.004144881721784616,
+    -0.3165547384777937,
+    0.4392726880708774
+   ],
+   "plate_2_main": [
+    -0.011034248869435855,
+    0.27500609349135746,
+    0.4392617467117014
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_0_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 219,
+  "base_replay_success": true,
+  "progress_fraction": 0.9102564102564102,
+  "progress_magnitude": 0.08974358974358976,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": 0.04399714738556578,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.4387918337801545,
+    -0.16148562504793312,
+    1.0292312186326364
+   ],
+   "white_yellow_mug_1_main": [
+    -0.08708937338226974,
+    0.024735627833277884,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.39720157957344954,
+    -0.1471329342518191,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_1_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 223,
+  "base_replay_success": false,
+  "progress_fraction": 0.9893048128342246,
+  "progress_magnitude": 0.010695187165775444,
+  "progress_excluded": null,
+  "boundary": 0.02046875,
+  "boundary_multiple": null,
+  "target_offset_m": 0.05734322943976125,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.42743252390489267,
+    -0.19341911553882316,
+    1.0210518237961608
+   ],
+   "white_yellow_mug_1_main": [
+    -0.12232837593656158,
+    0.010912293688988972,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.4049341679492044,
+    -0.14067378454287388,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_2_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 228,
+  "base_replay_success": true,
+  "progress_fraction": 0.9222222222222223,
+  "progress_magnitude": 0.07777777777777772,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": null,
+  "target_offset_m": 0.006768172728465419,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.41281607040130797,
+    -0.13631549243564722,
+    1.0218415580895794
+   ],
+   "white_yellow_mug_1_main": [
+    -0.11583845602927147,
+    -0.002961148399151973,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.4063361727598577,
+    -0.13826974130379835,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_3_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 178,
+  "base_replay_success": false,
+  "progress_fraction": 0.9945945945945946,
+  "progress_magnitude": 0.00540540540540535,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.05224967939372981,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.4525898569317861,
+    -0.15734503395415006,
+    1.0297453695459817
+   ],
+   "white_yellow_mug_1_main": [
+    -0.09761669192095299,
+    0.020896547823943065,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.4041984478557912,
+    -0.1376396914200232,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_4_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 168,
+  "base_replay_success": true,
+  "progress_fraction": 0.9411764705882353,
+  "progress_magnitude": 0.05882352941176472,
+  "progress_excluded": null,
+  "boundary": 0.074609375,
+  "boundary_multiple": null,
+  "target_offset_m": 0.05021684909423968,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.4473953825042017,
+    -0.15460149366960493,
+    1.0303364140308615
+   ],
+   "white_yellow_mug_1_main": [
+    -0.11780052949236192,
+    -0.02091190739798325,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.4009291463464386,
+    -0.13555888801059304,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_5_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 162,
+  "base_replay_success": true,
+  "progress_fraction": 0.9479768786127167,
+  "progress_magnitude": 0.052023121387283267,
+  "progress_excluded": null,
+  "boundary": 0.074609375,
+  "boundary_multiple": null,
+  "target_offset_m": 0.037093182311381874,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.4331633045992451,
+    -0.14197258754120629,
+    1.0328229268765237
+   ],
+   "white_yellow_mug_1_main": [
+    -0.1205297268207467,
+    0.013489406411962883,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.39607313022369084,
+    -0.1424449632141504,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_6_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 177,
+  "base_replay_success": true,
+  "progress_fraction": 0.9417989417989417,
+  "progress_magnitude": 0.05820105820105825,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": null,
+  "target_offset_m": 0.042530159058020885,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.43746945567672363,
+    -0.14920837309588747,
+    1.0326738213660904
+   ],
+   "white_yellow_mug_1_main": [
+    -0.07690514869339014,
+    0.007351308485108719,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.39826431307083665,
+    -0.13272288788153538,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_7_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 262,
+  "base_replay_success": false,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.018159805333667282,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.402517100764623,
+    -0.15921339275165608,
+    1.0322452788600214
+   ],
+   "white_yellow_mug_1_main": [
+    -0.08477535913077845,
+    0.02419663031171716,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.39076859690917004,
+    -0.14536596747057592,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_8_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 189,
+  "base_replay_success": true,
+  "progress_fraction": 0.8796296296296297,
+  "progress_magnitude": 0.12037037037037035,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": 0.05039803473692531,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.4552892812207378,
+    -0.15525965741823355,
+    1.0320920854261693
+   ],
+   "white_yellow_mug_1_main": [
+    -0.11554070148584758,
+    -0.008123644631592822,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.40893145636426353,
+    -0.13548811271578842,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_9_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 150,
+  "base_replay_success": true,
+  "progress_fraction": 0.9259259259259259,
+  "progress_magnitude": 0.07407407407407407,
+  "progress_excluded": null,
+  "boundary": 0.074609375,
+  "boundary_multiple": null,
+  "target_offset_m": 0.02458941927880224,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.42696457999380055,
+    -0.15267935379417463,
+    1.028586880908212
+   ],
+   "white_yellow_mug_1_main": [
+    -0.07935208587938958,
+    -0.0076371576171635255,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.4045435619515107,
+    -0.14258294401564225,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_10_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 158,
+  "base_replay_success": true,
+  "progress_fraction": 0.8977272727272727,
+  "progress_magnitude": 0.10227272727272729,
+  "progress_excluded": null,
+  "boundary": 0.074609375,
+  "boundary_multiple": null,
+  "target_offset_m": 0.03916917608935347,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.41491645787464343,
+    -0.17231631082139073,
+    1.0327181456659789
+   ],
+   "white_yellow_mug_1_main": [
+    -0.10243761174678481,
+    0.0077619368639251125,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.40344559196885765,
+    -0.13486442714526223,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t5_demo_11_nat",
+  "task_id": 5,
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 175,
+  "base_replay_success": true,
+  "progress_fraction": 0.94,
+  "progress_magnitude": 0.06000000000000005,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": null,
+  "target_offset_m": 0.016284902242054325,
+  "object_pos": {
+   "study_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "black_book_1_main": [
+    -0.42023401808382393,
+    -0.16179101486504047,
+    0.9926436800406035
+   ],
+   "white_yellow_mug_1_main": [
+    -0.10074174062655782,
+    0.01785179152485185,
+    0.8852270012643118
+   ],
+   "desk_caddy_1_main": [
+    -0.4093385081704899,
+    -0.14968787871106345,
+    0.887
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_0_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 256,
+  "base_replay_success": true,
+  "progress_fraction": 0.9507389162561576,
+  "progress_magnitude": 0.049261083743842415,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.15404822908621613,
+    0.017806505765660143,
+    0.4426216716627199
+   ],
+   "red_coffee_mug_1_main": [
+    -0.20112409114092658,
+    0.01163155128990392,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.15430371898122774,
+    0.0026105142987809258,
+    0.4392726935413607
+   ],
+   "chocolate_pudding_1_main": [
+    0.10219414221947862,
+    0.12958826355745853,
+    0.45709230775680953
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_1_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 212,
+  "base_replay_success": false,
+  "progress_fraction": 0.803076923076923,
+  "progress_magnitude": 0.19692307692307698,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.14022137372820503,
+    0.017996439027248866,
+    0.44264051927582543
+   ],
+   "red_coffee_mug_1_main": [
+    -0.18605302315288436,
+    -0.020676069082727254,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.1294380424187028,
+    0.0020634445412649363,
+    0.4392726841387762
+   ],
+   "chocolate_pudding_1_main": [
+    0.10277510977335852,
+    0.1350732705336515,
+    0.49705706937108024
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_2_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 0.0,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.1457693499059147,
+    0.038645127172709445,
+    0.44837179126884824
+   ],
+   "red_coffee_mug_1_main": [
+    -0.21507755807785747,
+    0.008433620765646844,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.17927239806261192,
+    0.004612971783610031,
+    0.43927267072536225
+   ],
+   "chocolate_pudding_1_main": [
+    0.1140032768615459,
+    0.1072799439172519,
+    0.4498398916520589
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_3_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 243,
+  "base_replay_success": true,
+  "progress_fraction": 0.9583333333333334,
+  "progress_magnitude": 0.04166666666666663,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.18179279215403962,
+    0.03441582064896644,
+    0.44265606878384084
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2073325443619575,
+    0.009516152816077343,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.17475475921096653,
+    0.01786212511157764,
+    0.43927268367141215
+   ],
+   "chocolate_pudding_1_main": [
+    0.10637602972444862,
+    0.14434236812876378,
+    0.4981335704693057
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_4_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": 0.0,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.19211635358102908,
+    -0.004052276965096083,
+    0.4486778843780323
+   ],
+   "red_coffee_mug_1_main": [
+    -0.18495486511032572,
+    0.0003785170084565726,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.14896130561910098,
+    -0.014689071471681189,
+    0.43927283933458944
+   ],
+   "chocolate_pudding_1_main": [
+    0.17050929525895037,
+    0.10922607346146206,
+    0.4498399312895057
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_5_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.13755881842103856,
+    0.03022532131415973,
+    0.47896488841743734
+   ],
+   "red_coffee_mug_1_main": [
+    -0.1823011838726446,
+    0.005662846084410602,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.17586448151195294,
+    0.049607320536500896,
+    0.44025566221311974
+   ],
+   "chocolate_pudding_1_main": [
+    0.25355349994992565,
+    0.17379866171294348,
+    0.44983992152
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_6_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 244,
+  "base_replay_success": true,
+  "progress_fraction": 0.9605263157894737,
+  "progress_magnitude": 0.03947368421052633,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.12749169045298817,
+    -1.4749241852357819e-07,
+    0.44314986178529164
+   ],
+   "red_coffee_mug_1_main": [
+    -0.21634594056078674,
+    0.019932575476377914,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.12916885057909827,
+    -0.014485874140064465,
+    0.4392726830193698
+   ],
+   "chocolate_pudding_1_main": [
+    0.10259323821243245,
+    0.10279299554713145,
+    0.4579864194064457
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_7_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.059140625,
+  "boundary_multiple": 0.0,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.16177631421042737,
+    0.022870774638317895,
+    0.4674536469931237
+   ],
+   "red_coffee_mug_1_main": [
+    -0.19235789108828,
+    -0.007395693395768001,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.15196213624428095,
+    -0.0022249115749235983,
+    0.4392727837605253
+   ],
+   "chocolate_pudding_1_main": [
+    -0.03133569266003376,
+    0.12684975503228427,
+    0.4498398998941839
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_8_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 271,
+  "base_replay_success": true,
+  "progress_fraction": 0.9601328903654485,
+  "progress_magnitude": 0.039867109634551534,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.1659103156925667,
+    0.032630679526491034,
+    0.44434724040376317
+   ],
+   "red_coffee_mug_1_main": [
+    -0.20623783057461786,
+    0.011883853435627197,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.17355831660181115,
+    0.008250043283018678,
+    0.43927267580657603
+   ],
+   "chocolate_pudding_1_main": [
+    0.10061089990999487,
+    0.1367715528386146,
+    0.4569984607184031
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_9_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 261,
+  "base_replay_success": true,
+  "progress_fraction": 0.9678899082568807,
+  "progress_magnitude": 0.032110091743119296,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.1667529008715675,
+    0.003723064773559365,
+    0.4431646018974546
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2155430407868608,
+    -0.019437561718936795,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.1693665191480821,
+    -0.016217396272289946,
+    0.43927269103742195
+   ],
+   "chocolate_pudding_1_main": [
+    0.10043724809018718,
+    0.14410462109601868,
+    0.45076765321587614
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_10_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 317,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.066875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.16788551064900123,
+    0.0011789682961652252,
+    0.4439495550927234
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2081759878467684,
+    -0.010292442372998955,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.1462401816729736,
+    -0.01755048407444115,
+    0.43927238733039914
+   ],
+   "chocolate_pudding_1_main": [
+    0.16206965796619333,
+    0.09778294717493242,
+    0.4612341928503884
+   ]
+  }
+ },
+ {
+  "traj_id": "t6_demo_11_nat",
+  "task_id": 6,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "porcelain_mug_1_main": [
+    0.11301028606667575,
+    0.0040363964648983215,
+    0.5100531395695416
+   ],
+   "red_coffee_mug_1_main": [
+    -0.2181542973648932,
+    -0.009507442337931726,
+    0.4385990213862532
+   ],
+   "plate_1_main": [
+    0.16484400424509613,
+    0.002996455239766289,
+    0.44761514581420975
+   ],
+   "chocolate_pudding_1_main": [
+    -0.03698597152122428,
+    0.07927420216044513,
+    0.4498398430399999
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_0_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 233,
+  "base_replay_success": false,
+  "progress_fraction": 0.9504132231404959,
+  "progress_magnitude": 0.04958677685950408,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.010625418052253586,
+    0.24383723978135352,
+    0.4921698806720636
+   ],
+   "cream_cheese_1_main": [
+    -0.018030749146184293,
+    0.27563573083313225,
+    0.5651758915091506
+   ],
+   "tomato_sauce_1_main": [
+    0.10074481961241726,
+    -0.17927071097594777,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.1983889692121822,
+    -0.12895586249652086,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    -0.004618329809471292,
+    0.2624008551063159,
+    0.43219199652671997
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_1_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 266,
+  "base_replay_success": true,
+  "progress_fraction": 0.9344827586206896,
+  "progress_magnitude": 0.06551724137931036,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.014782658883007845,
+    0.2541336792933601,
+    0.49216988409219453
+   ],
+   "cream_cheese_1_main": [
+    -0.00743422915599643,
+    0.24438028892923813,
+    0.5410589784095527
+   ],
+   "tomato_sauce_1_main": [
+    0.10550489515359968,
+    -0.2181840756320764,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.22348473300576102,
+    -0.16402862935838436,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    -0.002778488523426461,
+    0.25247706228980427,
+    0.432191996792802
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_2_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 259,
+  "base_replay_success": true,
+  "progress_fraction": 0.943089430894309,
+  "progress_magnitude": 0.05691056910569103,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.004131703992867907,
+    0.26882524469784985,
+    0.4921698849161102
+   ],
+   "cream_cheese_1_main": [
+    0.024722590409082954,
+    0.26037456124388375,
+    0.5580275773145732
+   ],
+   "tomato_sauce_1_main": [
+    0.10799851255140759,
+    -0.18284012272683078,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.20855319471431993,
+    -0.1532801960020045,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    0.007909673902949332,
+    0.2577811796310216,
+    0.43219199691371696
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_3_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 271,
+  "base_replay_success": true,
+  "progress_fraction": 0.9068100358422939,
+  "progress_magnitude": 0.09318996415770608,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.01209170522015507,
+    0.26263176532193183,
+    0.49216987525632383
+   ],
+   "cream_cheese_1_main": [
+    0.02097749846300771,
+    0.2456566511899606,
+    0.5726868769383214
+   ],
+   "tomato_sauce_1_main": [
+    0.12303882212177475,
+    -0.22214791671532857,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.17842551715483124,
+    -0.17435144159743637,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    -0.008741357618122527,
+    0.2524802658548376,
+    0.43219198669882725
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_4_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.34,
+  "progress_magnitude": 0.6599999999999999,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": 15.112701252236134,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.058472031738669994,
+    -0.11521969929074558,
+    0.47531999064603603
+   ],
+   "cream_cheese_1_main": [
+    -0.16506889154029972,
+    0.0679099660754128,
+    0.44569592152000004
+   ],
+   "tomato_sauce_1_main": [
+    0.10635253923372123,
+    -0.19919910696471238,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.1894584189330264,
+    -0.15358561210275598,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    0.0005299684363080852,
+    0.2695051000826497,
+    0.4321920266500307
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_5_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 312,
+  "base_replay_success": false,
+  "progress_fraction": 0.972,
+  "progress_magnitude": 0.028000000000000025,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.01073594078698338,
+    0.2612203040239453,
+    0.49216987384475125
+   ],
+   "cream_cheese_1_main": [
+    0.03363103101765241,
+    0.25433186550898934,
+    0.5621608883686023
+   ],
+   "tomato_sauce_1_main": [
+    0.09078668336837674,
+    -0.20424315926914216,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.21315831616147082,
+    -0.13057368504540623,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    0.004965230071350242,
+    0.26677042139778256,
+    0.43219198703888584
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_6_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 236,
+  "base_replay_success": true,
+  "progress_fraction": 0.960352422907489,
+  "progress_magnitude": 0.03964757709251099,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.01227975963258522,
+    0.23530353954460517,
+    0.49216987990142386
+   ],
+   "cream_cheese_1_main": [
+    -0.015125183061431633,
+    0.2347949965310028,
+    0.542113441172032
+   ],
+   "tomato_sauce_1_main": [
+    0.11142933291076908,
+    -0.22984309468547534,
+    0.47516915037869323
+   ],
+   "ketchup_1_main": [
+    -0.22231481418255392,
+    -0.14830248319076053,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    -0.009033999478344046,
+    0.25115881551913694,
+    0.4321919965700763
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_7_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 226,
+  "base_replay_success": false,
+  "progress_fraction": 0.8285714285714286,
+  "progress_magnitude": 0.17142857142857137,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.01183719666470885,
+    0.23900700825745652,
+    0.4921698736708037
+   ],
+   "cream_cheese_1_main": [
+    -0.03863797365517232,
+    0.27256188798018377,
+    0.5713651526703517
+   ],
+   "tomato_sauce_1_main": [
+    0.11251035370169053,
+    -0.22212845212107046,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.1930815504623918,
+    -0.16589241049914644,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    0.0031402784160495406,
+    0.2631834739477151,
+    0.43219198926294905
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_8_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 260,
+  "base_replay_success": true,
+  "progress_fraction": 0.9781021897810219,
+  "progress_magnitude": 0.021897810218978075,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.02009201545987913,
+    0.2973676137512903,
+    0.4921698771670867
+   ],
+   "cream_cheese_1_main": [
+    -0.0187572826196904,
+    0.2388676477602094,
+    0.5660032304611238
+   ],
+   "tomato_sauce_1_main": [
+    0.1171358515646072,
+    -0.17600088916789622,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.20856718891256087,
+    -0.16435828612878775,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    0.0003758083773561462,
+    0.25822961229905955,
+    0.43219199726741486
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_9_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 394,
+  "base_replay_success": true,
+  "progress_fraction": 0.9545454545454546,
+  "progress_magnitude": 0.045454545454545414,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.030477633986324977,
+    0.22942999760515112,
+    0.4921698776091504
+   ],
+   "cream_cheese_1_main": [
+    -0.012700826905670594,
+    0.26093557764259234,
+    0.5694652400642085
+   ],
+   "tomato_sauce_1_main": [
+    0.08517973388099259,
+    -0.19193456544478785,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.21929512507484378,
+    -0.1400081621205539,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    -0.007621806314423677,
+    0.25254165029266207,
+    0.43219199646696926
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_10_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 334,
+  "base_replay_success": true,
+  "progress_fraction": 0.9251497005988024,
+  "progress_magnitude": 0.07485029940119758,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    -0.016259088075154547,
+    0.25673094235741756,
+    0.4921698777118306
+   ],
+   "cream_cheese_1_main": [
+    0.03181435394616823,
+    0.22066195447382322,
+    0.573094443201863
+   ],
+   "tomato_sauce_1_main": [
+    0.08202031786382809,
+    -0.20836886771404575,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.21021608832542069,
+    -0.14939014017705585,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    -0.004043011677895513,
+    0.25474216566454877,
+    0.4321919892798934
+   ]
+  }
+ },
+ {
+  "traj_id": "t7_demo_11_nat",
+  "task_id": 7,
+  "task": "put both the alphabet soup and the cream cheese box in the basket",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 301,
+  "base_replay_success": true,
+  "progress_fraction": 0.9516129032258065,
+  "progress_magnitude": 0.048387096774193505,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "floor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "living_room_table_col": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "alphabet_soup_1_main": [
+    0.014928004230413386,
+    0.2639649322339323,
+    0.4921698748868652
+   ],
+   "cream_cheese_1_main": [
+    0.04275176624745603,
+    0.23648601404613379,
+    0.5709919525678535
+   ],
+   "tomato_sauce_1_main": [
+    0.09876724712456357,
+    -0.20306387545336274,
+    0.47516915037869295
+   ],
+   "ketchup_1_main": [
+    -0.20659992457235807,
+    -0.13786894079304174,
+    0.5091798430329575
+   ],
+   "basket_1_main": [
+    -0.0006714198864868105,
+    0.2641462118782265,
+    0.432191989460031
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_0_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 509,
+  "base_replay_success": true,
+  "progress_fraction": 0.9781181619256017,
+  "progress_magnitude": 0.021881838074398252,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.012317753905679706,
+    -0.17035096927999405,
+    0.9975114982476739
+   ],
+   "moka_pot_2_main": [
+    -0.10458094598747908,
+    -0.2231506791236902,
+    0.9966058538799804
+   ],
+   "flat_stove_1_main": [
+    -0.20470888775790747,
+    -0.19451532621131568,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20470888775790747,
+    -0.19451532621131568,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05470888775790747,
+    -0.19451532621131568,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05470888775790747,
+    -0.19451532621131568,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20470888775790747,
+    -0.19451532621131568,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_1_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 465,
+  "base_replay_success": false,
+  "progress_fraction": 0.9886104783599089,
+  "progress_magnitude": 0.011389521640091105,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.02777729940166944,
+    -0.1843726287798797,
+    0.9996760594684221
+   ],
+   "moka_pot_2_main": [
+    -0.112946344118408,
+    -0.26333725183712203,
+    0.9966062125076929
+   ],
+   "flat_stove_1_main": [
+    -0.20759606877573664,
+    -0.20407719604955712,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20759606877573664,
+    -0.20407719604955712,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05759606877573664,
+    -0.20407719604955712,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05759606877573664,
+    -0.20407719604955712,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20759606877573664,
+    -0.20407719604955712,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_2_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.8041237113402062,
+  "progress_magnitude": 0.19587628865979378,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": 5.450470640968175,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    0.07212125404101485,
+    0.22170788033184097,
+    0.9383932608448182
+   ],
+   "moka_pot_2_main": [
+    -0.1284723363201859,
+    -0.24349178856017542,
+    0.9966037921849916
+   ],
+   "flat_stove_1_main": [
+    -0.19087832730553553,
+    -0.19712019601540726,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.19087832730553553,
+    -0.19712019601540726,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.04087832730553553,
+    -0.19712019601540726,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.04087832730553553,
+    -0.19712019601540726,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.19087832730553553,
+    -0.19712019601540726,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_3_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.2400932400932401,
+  "progress_magnitude": 0.7599067599067599,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.04400433869446358,
+    0.24356967981251884,
+    0.9661058538799802
+   ],
+   "moka_pot_2_main": [
+    0.16213582615588631,
+    0.07028364389129532,
+    0.9664479323858983
+   ],
+   "flat_stove_1_main": [
+    -0.20891324023321495,
+    -0.206000069502072,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20891324023321495,
+    -0.206000069502072,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05891324023321495,
+    -0.206000069502072,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05891324023321495,
+    -0.206000069502072,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20891324023321495,
+    -0.206000069502072,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_4_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.7719714964370546,
+  "progress_magnitude": 0.22802850356294535,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": 8.085221178963158,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.026375562059794164,
+    0.2534545877214443,
+    0.976620754845426
+   ],
+   "moka_pot_2_main": [
+    -0.08029390177962492,
+    -0.23584578632461678,
+    0.9966058538799804
+   ],
+   "flat_stove_1_main": [
+    -0.19105258819022153,
+    -0.19538288386459685,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.19105258819022153,
+    -0.19538288386459685,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.041052588190221534,
+    -0.19538288386459685,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.041052588190221534,
+    -0.19538288386459685,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.19105258819022153,
+    -0.19538288386459685,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_5_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.335978835978836,
+  "progress_magnitude": 0.664021164021164,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.062494969531205015,
+    0.2620776414054641,
+    0.9661058538799802
+   ],
+   "moka_pot_2_main": [
+    0.15979145444503884,
+    -0.009230311210027344,
+    0.9381918670816858
+   ],
+   "flat_stove_1_main": [
+    -0.20043259385920026,
+    -0.20005217269002676,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20043259385920026,
+    -0.20005217269002676,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.050432593859200264,
+    -0.20005217269002676,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.050432593859200264,
+    -0.20005217269002676,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20043259385920026,
+    -0.20005217269002676,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_6_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.8214285714285714,
+  "progress_magnitude": 0.1785714285714286,
+  "progress_excluded": null,
+  "boundary": 0.035937500000000004,
+  "boundary_multiple": 4.9689440993788825,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.031065262200849753,
+    0.25341271077721084,
+    0.966527867753826
+   ],
+   "moka_pot_2_main": [
+    -0.0867988987476111,
+    -0.22490911382708278,
+    0.9966058538799802
+   ],
+   "flat_stove_1_main": [
+    -0.2044480780453647,
+    -0.20742278869067363,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.2044480780453647,
+    -0.20742278869067363,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.054448078045364695,
+    -0.20742278869067363,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.054448078045364695,
+    -0.20742278869067363,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.2044480780453647,
+    -0.20742278869067363,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_7_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 352,
+  "base_replay_success": false,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.0006617106250794586,
+    -0.12850723307386844,
+    1.0017640337137754
+   ],
+   "moka_pot_2_main": [
+    -0.06009306761425379,
+    -0.21340492138524675,
+    0.9967729584435389
+   ],
+   "flat_stove_1_main": [
+    -0.20019389306902527,
+    -0.19021180445431138,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20019389306902527,
+    -0.19021180445431138,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.050193893069025275,
+    -0.19021180445431138,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.050193893069025275,
+    -0.19021180445431138,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20019389306902527,
+    -0.19021180445431138,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_8_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 386,
+  "base_replay_success": true,
+  "progress_fraction": 0.9973190348525469,
+  "progress_magnitude": 0.002680965147453085,
+  "progress_excluded": null,
+  "boundary": 0.012734375000000001,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.044656881166161656,
+    -0.17308652303774907,
+    1.0017694962106665
+   ],
+   "moka_pot_2_main": [
+    -0.08617058689587145,
+    -0.25230309332690753,
+    0.9995074445933034
+   ],
+   "flat_stove_1_main": [
+    -0.20089111701099946,
+    -0.20196572929240805,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20089111701099946,
+    -0.20196572929240805,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.050891117010999465,
+    -0.20196572929240805,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.050891117010999465,
+    -0.20196572929240805,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20089111701099946,
+    -0.20196572929240805,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_9_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 373,
+  "base_replay_success": false,
+  "progress_fraction": 0.9503916449086162,
+  "progress_magnitude": 0.04960835509138384,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    0.0012845812639019779,
+    -0.19001042962768058,
+    1.0028151413739306
+   ],
+   "moka_pot_2_main": [
+    -0.07773745295762624,
+    -0.2281958168715706,
+    0.9966058538799802
+   ],
+   "flat_stove_1_main": [
+    -0.2022173064579763,
+    -0.1909571460540916,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.2022173064579763,
+    -0.1909571460540916,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.052217306457976315,
+    -0.1909571460540916,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.052217306457976315,
+    -0.1909571460540916,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.2022173064579763,
+    -0.1909571460540916,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_10_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.7164948453608248,
+  "progress_magnitude": 0.28350515463917525,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": 10.052260330696518,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.06709058916536145,
+    0.21456718602067587,
+    0.9660420597223297
+   ],
+   "moka_pot_2_main": [
+    -0.102222156081756,
+    -0.26141561265087465,
+    0.9966058538799801
+   ],
+   "flat_stove_1_main": [
+    -0.20058758192163856,
+    -0.20768331997398232,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20058758192163856,
+    -0.20768331997398232,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.050587581921638564,
+    -0.20768331997398232,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.050587581921638564,
+    -0.20768331997398232,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20058758192163856,
+    -0.20768331997398232,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t8_demo_11_nat",
+  "task_id": 8,
+  "task": "put both moka pots on the stove",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 386,
+  "base_replay_success": false,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": null,
+  "object_pos": {
+   "moka_pot_1_main": [
+    -0.016433148594078534,
+    -0.15156014087508798,
+    1.0008855449965348
+   ],
+   "moka_pot_2_main": [
+    -0.09317563438267393,
+    -0.2633525356362467,
+    0.9966058538799802
+   ],
+   "flat_stove_1_main": [
+    -0.20680309426291618,
+    -0.20906387290575623,
+    0.905
+   ],
+   "flat_stove_1_base": [
+    -0.20680309426291618,
+    -0.20906387290575623,
+    0.905
+   ],
+   "flat_stove_1_burner": [
+    -0.05680309426291619,
+    -0.20906387290575623,
+    0.905
+   ],
+   "flat_stove_1_burner_plate": [
+    -0.05680309426291619,
+    -0.20906387290575623,
+    0.905
+   ],
+   "flat_stove_1_button": [
+    -0.20680309426291618,
+    -0.20906387290575623,
+    0.905
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_0_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_0",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.425531914893617,
+  "progress_magnitude": 0.574468085106383,
+  "progress_excluded": null,
+  "boundary": 0.02046875,
+  "boundary_multiple": 28.06561637160955,
+  "target_offset_m": 0.18464602734227817,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.11721047004873827,
+    -0.2643615647656366,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.020257362760389315,
+    0.16857361515198888,
+    0.9313275049840474
+   ],
+   "microwave_1_main": [
+    0.002241914454448428,
+    0.3523386799374951,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.17025808554555155,
+    0.26433867993749516,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_1_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_1",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 0.0,
+  "target_offset_m": 0.0417988918865142,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.11515396813103,
+    -0.26745922688768775,
+    0.897602754245234
+   ],
+   "white_yellow_mug_1_main": [
+    0.02304954395454577,
+    0.31420382602026364,
+    0.9462954903503003
+   ],
+   "microwave_1_main": [
+    0.0038494423874003963,
+    0.35133202908413147,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.1686505576125996,
+    0.26333202908413145,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_2_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_2",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": 0.0,
+  "target_offset_m": 0.12043685540435731,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.12277377146718922,
+    -0.25720609739831796,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.03431507340511103,
+    0.22945248975042998,
+    0.934269575821604
+   ],
+   "microwave_1_main": [
+    0.0032034707498537016,
+    0.3458015521442089,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.1692965292501463,
+    0.25780155214420886,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_3_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_3",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 0.5421686746987951,
+  "progress_magnitude": 0.45783132530120485,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.10559896075423514,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.07661591079477063,
+    -0.2290956507535968,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    -0.025886134620890733,
+    0.25426598437048203,
+    0.9814394452045206
+   ],
+   "microwave_1_main": [
+    0.008561625869311819,
+    0.35408828803847064,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.16393837413068818,
+    0.2660882880384706,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_4_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_4",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.7252747252747253,
+  "progress_magnitude": 0.27472527472527475,
+  "progress_excluded": null,
+  "boundary": 0.012734375000000001,
+  "boundary_multiple": 21.573518506033842,
+  "target_offset_m": 0.12337279364618133,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.08634152682256364,
+    -0.22795688601224273,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.013970525715754144,
+    0.2267235601296727,
+    0.9414539918097508
+   ],
+   "microwave_1_main": [
+    -0.005850598491177812,
+    0.3484937093750301,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.1783505984911778,
+    0.26049370937503014,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_5_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_5",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.2525597269624573,
+  "progress_magnitude": 0.7474402730375427,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": 14.539871572766787,
+  "target_offset_m": 0.4367193397519499,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.08814237111195386,
+    -0.26055073644074095,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.1347500892420088,
+    -0.06312092779592154,
+    1.0077726710761843
+   ],
+   "microwave_1_main": [
+    -0.006203041761944841,
+    0.3502263796509291,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.17870304176194482,
+    0.2622263796509291,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_6_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_6",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 0.7350157728706624,
+  "progress_magnitude": 0.26498422712933756,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.22291540501135998,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.10632738645648021,
+    -0.23429311168589245,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.13256140819214352,
+    0.16927644149036464,
+    0.9556656199302492
+   ],
+   "microwave_1_main": [
+    0.0008761190015465267,
+    0.3491382284329153,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.17162388099845347,
+    0.26113822843291534,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_7_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_7",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 0.7003257328990228,
+  "progress_magnitude": 0.2996742671009772,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.15490141732143115,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.11147084457433891,
+    -0.2409479186443724,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.06101515717007955,
+    0.20119358276010615,
+    0.941524305120756
+   ],
+   "microwave_1_main": [
+    0.003250091430653518,
+    0.34492126369981924,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.16924990856934646,
+    0.25692126369981927,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_8_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_8",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 354,
+  "base_replay_success": true,
+  "progress_fraction": 0.886435331230284,
+  "progress_magnitude": 0.11356466876971605,
+  "progress_excluded": null,
+  "boundary": 0.028203125000000002,
+  "boundary_multiple": null,
+  "target_offset_m": 0.018803636117078228,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.0750538931736976,
+    -0.2469568699146719,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.003843804108863175,
+    0.3365080697324001,
+    0.9456765323434593
+   ],
+   "microwave_1_main": [
+    0.0004994088450852845,
+    0.3550119004585797,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.1720005911549147,
+    0.2670119004585797,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_9_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_9",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": true,
+  "progress_fraction": 0.38870431893687707,
+  "progress_magnitude": 0.6112956810631229,
+  "progress_excluded": null,
+  "boundary": 0.043671875,
+  "boundary_multiple": 13.99746818892303,
+  "target_offset_m": 0.3264538722208415,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.0849575126117412,
+    -0.2528405800161575,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.02047230885186014,
+    0.0169830949167951,
+    0.9000911537889347
+   ],
+   "microwave_1_main": [
+    0.008157511887086523,
+    0.34320460932640284,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.16434248811291347,
+    0.2552046093264029,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_10_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_10",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "S",
+  "success": true,
+  "n_steps": 395,
+  "base_replay_success": true,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": 0.05140625,
+  "boundary_multiple": null,
+  "target_offset_m": 0.03466082793782417,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.08436669448774405,
+    -0.24511481778362168,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    -0.03791246308065561,
+    0.32852002549547393,
+    0.9450731203782033
+   ],
+   "microwave_1_main": [
+    -0.007653688716336123,
+    0.34542504153523723,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.1801536887163361,
+    0.25742504153523726,
+    1.016
+   ]
+  }
+ },
+ {
+  "traj_id": "t9_demo_11_nat",
+  "task_id": 9,
+  "task": "put the yellow and white mug in the microwave and close it",
+  "demo": "demo_11",
+  "source": "natural",
+  "policy": "openvla/openvla-7b-finetuned-libero-10",
+  "condition": "F",
+  "success": false,
+  "n_steps": 520,
+  "base_replay_success": false,
+  "progress_fraction": 1.0,
+  "progress_magnitude": 0.0,
+  "progress_excluded": null,
+  "boundary": null,
+  "boundary_multiple": null,
+  "target_offset_m": 0.028667975307338004,
+  "object_pos": {
+   "porcelain_mug_1_main": [
+    -0.08998225470505375,
+    -0.27017834873982666,
+    0.897602754245232
+   ],
+   "white_yellow_mug_1_main": [
+    0.012506584811699108,
+    0.3379932841044155,
+    0.9478460561000907
+   ],
+   "microwave_1_main": [
+    -0.008372608022933895,
+    0.3576379300619366,
+    0.9199999999999999
+   ],
+   "microwave_1_microdoorroot": [
+    -0.18087260802293387,
+    0.2696379300619366,
+    1.016
+   ]
+  }
+ }
+]

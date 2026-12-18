@@ -1,0 +1,2 @@
+{"suite": "libero_goal", "task_id": 3, "demo": "demo_3", "freeze_scene": true, "scene_seed": 4003, "label": "any_step", "settle_steps": 25, "baseline_success": false, "baseline_final": false, "baseline_settled": false, "bisected_boundary_final": null, "bisected_boundary_settled": null}
+{"suite": "libero_goal", "task_id": 3, "demo": "demo_4", "freeze_scene": true, "scene_seed": 4004, "label": "any_step", "settle_steps": 25, "baseline_success": false, "baseline_final": false, "baseline_settled": false, "bisected_boundary_final": null, "bisected_boundary_settled": null}

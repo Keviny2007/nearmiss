@@ -1,0 +1,20 @@
+\begin{tabular}{lcccccl}
+\toprule
+Judge & Tasks & MSE (multiple) & MSE (cm) & $D$ [95\% CI] & Permutation $p$ & Prediction \\
+\midrule
+Qwen2.5-VL-7B & 12 & 51.401 & 52.421 & -1.019 [-2.295, 0.059] & 0.285 & inconclusive \\
+Qwen2.5-VL-7B (rubric) & 12 & 1.629 & 1.655 & -0.026 [-2.875, 0.071] & 0.934 & inconclusive \\
+DINOv2 goal-distance & 12 & 0.022 & 0.054 & -0.031 [-0.107, -0.018] & 0.967 & fails \\
+Pixtral-12B (rubric) & 8 & 0.127 & 0.080 & 0.047 [-0.108, 0.163] & 0.001 & inconclusive \\
+Qwen3-VL-8B & 8 & 0.127 & 0.169 & -0.042 [-0.069, -0.030] & 0.680 & fails \\
+Repair base (binary) & 6 & 0.158 & 0.160 & -0.002 [-0.051, 0.080] & 0.216 & inconclusive \\
+Repair base (calibrated) & 6 & 0.055 & 0.065 & -0.010 [-0.042, 0.040] & 0.509 & inconclusive \\
+Repair tuned (binary) & 6 & 0.040 & 0.045 & -0.005 [-0.040, 0.036] & 0.378 & inconclusive \\
+Repair tuned (calibrated) & 6 & 0.020 & 0.031 & -0.010 [-0.032, 0.010] & 0.401 & inconclusive \\
+RoboReward-8B (as released) & 8 & 0.913 & 0.951 & -0.038 [-5.354, 0.234] & 0.808 & inconclusive \\
+RoboReward-8B (our prompt) & 8 & 10.240 & 9.676 & 0.564 [-8.724, 0.446] & 0.009 & inconclusive \\
+SigLIP goal-distance & 12 & 0.353 & 0.427 & -0.074 [-1.115, 0.001] & 0.226 & inconclusive \\
+SmolVLM2 (graded) & 8 & 570.480 & 597.126 & -26.646 [-17.314, 0.555] & 0.091 & inconclusive \\
+TOPReward & 8 & 0.115 & 0.160 & -0.045 [-0.070, -0.035] & 0.694 & fails \\
+\bottomrule
+\end{tabular}

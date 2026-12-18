@@ -1,0 +1,1348 @@
+{
+ "libero_spatial": {
+  "0": {
+   "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.3381098123395025,
+   "largest_moved_px": 6.520566168527855,
+   "frame_mean_abs_diff": 2.2359953380766373,
+   "frame_changed_frac": 0.02731595720563616
+  },
+  "1": {
+   "language": "pick up the black bowl next to the ramekin and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.3381098123395025,
+   "largest_moved_px": 6.520566168527855,
+   "frame_mean_abs_diff": 2.2357421148390997,
+   "frame_changed_frac": 0.027309417724609375
+  },
+  "2": {
+   "language": "pick up the black bowl from table center and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.3381098123395025,
+   "largest_moved_px": 6.520566168527855,
+   "frame_mean_abs_diff": 2.2341510227748325,
+   "frame_changed_frac": 0.027281624930245534
+  },
+  "3": {
+   "language": "pick up the black bowl on the cookie box and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.389160447818424,
+   "largest_moved_px": 5.640323058392006,
+   "frame_mean_abs_diff": 2.041771480015346,
+   "frame_changed_frac": 0.02505220685686384
+  },
+  "4": {
+   "language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.619897313430034,
+     "moved_px": 5.0813935237958
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.619897313430034,
+     "moved_px": 5.0813935237958
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.619897313430034,
+     "moved_px": 4.686425997099092
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.619897313430034,
+     "moved_px": 4.686425997099092
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.619897313430034,
+     "moved_px": 4.686425997099092
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.2133908150129953,
+     "moved_px": 6.4512485877130255
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.1582268455584943,
+     "moved_px": 6.133287053304671
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.1582268455584943,
+     "moved_px": 6.133287053304671
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.1582268455584943,
+     "moved_px": 6.133287053304671
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.1582268455584943,
+     "moved_px": 6.133287053304671
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.619897313430034,
+   "largest_moved_px": 5.0813935237958,
+   "frame_mean_abs_diff": 1.8275042942592077,
+   "frame_changed_frac": 0.01932471139090402
+  },
+  "5": {
+   "language": "pick up the black bowl on the ramekin and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.389160447818424,
+   "largest_moved_px": 5.640323058392006,
+   "frame_mean_abs_diff": 2.075930822463263,
+   "frame_changed_frac": 0.025356837681361606
+  },
+  "6": {
+   "language": "pick up the black bowl next to the cookie box and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.032568962403931
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.032568962403931
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.6037034707026345
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.6037034707026345
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.6037034707026345
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854702,
+     "moved_px": 4.085407327096443
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854702,
+     "moved_px": 4.085407327096443
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854702,
+     "moved_px": 4.085407327096443
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854702,
+     "moved_px": 4.085407327096443
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854702,
+     "moved_px": 4.085407327096443
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.032568962403931,
+   "frame_mean_abs_diff": 1.633948916480655,
+   "frame_changed_frac": 0.021480560302734375
+  },
+  "7": {
+   "language": "pick up the black bowl on the stove and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.389160447818424,
+   "largest_moved_px": 5.640323058392006,
+   "frame_mean_abs_diff": 1.724040258498419,
+   "frame_changed_frac": 0.022273472377232144
+  },
+  "8": {
+   "language": "pick up the black bowl next to the plate and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.3381098123395025,
+     "moved_px": 6.520566168527855
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1657545481003746,
+     "moved_px": 3.8409519568367334
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1657545481003706,
+     "moved_px": 4.1677669212219435
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.3381098123395025,
+   "largest_moved_px": 6.520566168527855,
+   "frame_mean_abs_diff": 2.2359292166573663,
+   "frame_changed_frac": 0.027324131556919644
+  },
+  "9": {
+   "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bodies_moved": [
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.389160447818424,
+     "moved_px": 5.640323058392006
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.420650010672567
+    },
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.1771198458547025,
+     "moved_px": 3.664074129739654
+    }
+   ],
+   "n_bodies_moved": 10,
+   "largest_moved_cm": 2.389160447818424,
+   "largest_moved_px": 5.640323058392006,
+   "frame_mean_abs_diff": 1.7292435055687314,
+   "frame_changed_frac": 0.022251674107142856
+  }
+ },
+ "libero_object": {
+  "0": {
+   "language": "pick up the alphabet soup and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "1": {
+   "language": "pick up the cream cheese and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "2": {
+   "language": "pick up the salad dressing and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "3": {
+   "language": "pick up the bbq sauce and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "4": {
+   "language": "pick up the ketchup and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "5": {
+   "language": "pick up the tomato sauce and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "6": {
+   "language": "pick up the butter and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "7": {
+   "language": "pick up the milk and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "8": {
+   "language": "pick up the chocolate pudding and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  },
+  "9": {
+   "language": "pick up the orange juice and place it in the basket",
+   "bodies_moved": [],
+   "n_bodies_moved": 0,
+   "largest_moved_cm": 0.0,
+   "largest_moved_px": 0.0,
+   "frame_mean_abs_diff": 0.0,
+   "frame_changed_frac": 0.0
+  }
+ },
+ "libero_goal": {
+  "0": {
+   "language": "open the middle drawer of the cabinet",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "1": {
+   "language": "put the bowl on the stove",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "2": {
+   "language": "put the wine bottle on top of the cabinet",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "3": {
+   "language": "open the top drawer and put the bowl inside",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "4": {
+   "language": "put the bowl on top of the cabinet",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "5": {
+   "language": "push the plate to the front of the stove",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "6": {
+   "language": "put the cream cheese in the bowl",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "7": {
+   "language": "turn on the stove",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "8": {
+   "language": "put the bowl on the plate",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  },
+  "9": {
+   "language": "put the wine bottle on the rack",
+   "bodies_moved": [
+    {
+     "body": "flat_stove_1_burner_plate",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_burner",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 5.01398541590683
+    },
+    {
+     "body": "flat_stove_1_base",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_button",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "flat_stove_1_main",
+     "moved_cm": 2.338109812339497,
+     "moved_px": 4.550014938364327
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_bottom",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_top",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_cabinet_middle",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_base",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wooden_cabinet_1_main",
+     "moved_cm": 2.177119845854704,
+     "moved_px": 4.109341669888145
+    },
+    {
+     "body": "wine_rack_1_main",
+     "moved_cm": 2.1657545481003826,
+     "moved_px": 4.315041728181977
+    }
+   ],
+   "n_bodies_moved": 11,
+   "largest_moved_cm": 2.338109812339497,
+   "largest_moved_px": 5.01398541590683,
+   "frame_mean_abs_diff": 3.2330787295386902,
+   "frame_changed_frac": 0.04544775826590402
+  }
+ }
+}

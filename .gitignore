@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Generated artifacts — regenerable, never committed
+data/
+logs/
+docs/
+checkpoints/
+*.hdf5
+*.npz
+
+# 
+
+# Secrets — API keys live in .env, loaded by the API scorer backend.
+.env
+
+# OS
+.DS_Store
+
+# Analysis outputs and per-clip judge scores are kept in git; every
+# number in the paper is computed from them. `results/` alone would exclude the
+# directory and git would not descend into it, so the re-includes below would
+# silently do nothing; `results/**` plus a directory re-include is what works.
+results/**
+!results/**/
+!results/**/*.json
+!results/**/*.png
+!results/**/*.jsonl
+!results/resolution/*.pdf
+!results/resolution/CAPTION.md
+
+# Local font cache
+.cache/

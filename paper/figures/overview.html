@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@page { size: 5.5in 2.0in; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: 5.5in; height: 2.0in; overflow: hidden; background: #fff;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { position: relative; font-size: 8pt; color: #111; font-family: "Times New Roman", Times, serif;
+  font-variant-numeric: tabular-nums }
+.a { position: absolute; white-space: nowrap; line-height: 1 }
+i.m { font-family: "STIX Two Text", "Times New Roman", serif; font-style: italic }
+
+/* outer frame: two halves, pale mint (simulator: success) and pale peach (simulator: failure) */
+.frame { border: 1.1pt solid #111; border-radius: 10pt; overflow: hidden; display: flex }
+.half { flex: 1 }
+.ok   { background: #ecf7f1 }
+.bad  { background: #fcefe7 }
+.seam { width: 1.1pt; transform: translateX(-50%); background: #111 }
+
+/* card: coloured tab sitting on top of the frame, one black outline around both */
+.card { border: 1.1pt solid #111; border-radius: 6pt 6pt 0 0; overflow: hidden; background: #fff }
+.tab  { height: 14pt; line-height: 14pt; text-align: center; font-size: 8.4pt;
+  background: var(--c); border-bottom: 1.1pt solid #111 }
+.card img { display: block; width: 100%; height: auto }
+.cap { transform: translateX(-50%); color: #222; font-style: italic }
+
+.track { height: 1.1pt; background: #111 }
+.track::after { content: ""; position: absolute; right: -4pt; top: -2.6pt; border-left: 5pt solid #111;
+  border-top: 3.1pt solid transparent; border-bottom: 3.1pt solid transparent }
+.node { width: 6.5pt; height: 6.5pt; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--c); border: 1.1pt solid #111 }
+.push { transform: translateX(-50%) }
+.bpill { transform: translate(-50%, -50%); background: #fff; border: 1.1pt solid #111;
+  padding: 1.8pt 6pt 2pt; border-radius: 99pt; font-weight: 700 }
+.bpill i.m { font-weight: 400 }
+</style></head><body>
+<div class="a frame" style="left:1pt;top:1pt;width:394pt;height:142pt;"><div class="half ok"></div><div class="half bad"></div></div>
+<div class="a seam" style="left:198pt;top:1pt;height:142pt;"></div>
+
+<div class="a card" style="left:6.5pt;top:7pt;width:82pt;"><div class="tab" style="--c:#cfe2f3">success</div><img src="frames/S.png"></div>
+<div class="a cap" style="left:47.5pt;top:106pt;">1.8 cm off</div>
+<div class="a card" style="left:102.5pt;top:7pt;width:82pt;"><div class="tab" style="--c:#c9ecd9">still succeeds</div><img src="frames/x0.75.png"></div>
+<div class="a cap" style="left:143.5pt;top:106pt;">2.7 cm off</div>
+<div class="a card" style="left:211.5pt;top:7pt;width:82pt;"><div class="tab" style="--c:#f6d2bb">near-miss</div><img src="frames/x1.15.png"></div>
+<div class="a cap" style="left:252.5pt;top:106pt;">6.5 cm off</div>
+<div class="a card" style="left:307.5pt;top:7pt;width:82pt;"><div class="tab" style="--c:#f2b9b9">gross failure</div><img src="frames/x4.png"></div>
+<div class="a cap" style="left:348.5pt;top:106pt;">21.0 cm off</div>
+
+<div class="a track" style="left:22pt;top:123pt;width:350pt;"></div>
+<div class="a node" style="left:47.5pt;top:123.5pt;--c:#cfe2f3"></div>
+<div class="a push" style="left:47.5pt;top:129.5pt;">no push</div>
+<div class="a node" style="left:143.5pt;top:123.5pt;--c:#c9ecd9"></div>
+<div class="a push" style="left:143.5pt;top:129.5pt;">0.75<i class="m">b</i> push</div>
+<div class="a node" style="left:252.5pt;top:123.5pt;--c:#f6d2bb"></div>
+<div class="a push" style="left:252.5pt;top:129.5pt;">1.15<i class="m">b</i> push</div>
+<div class="a node" style="left:348.5pt;top:123.5pt;--c:#f2b9b9"></div>
+<div class="a push" style="left:348.5pt;top:129.5pt;">4<i class="m">b</i> push</div>
+<div class="a bpill" style="left:198pt;top:123.5pt;">boundary <i class="m">b</i></div>
+</body></html>

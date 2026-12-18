@@ -1,0 +1,46 @@
+{
+  "commands": [
+    "python -m pytest -q",
+    "python scripts/resolution_curve.py",
+    "python scripts/paper_numbers.py"
+  ],
+  "python_executable": "/usr/local/bin/python3",
+  "tests": "329 passed in 23.25s",
+  "known_answers": [
+    "displacement reader selects centimetres for mean score and AUROC",
+    "tolerance-scaled predicate reader selects multiples for mean score and AUROC",
+    "isotonic resolution recovers planted thresholds and retains right censoring",
+    "AUROC ties, matched-success exclusions, whole-instance resampling and axis sorting",
+    "equal physical scales yield the permutation null; axis-unit rescaling is invariant"
+  ],
+  "full_analysis_runtime_seconds": 91.49911087495275,
+  "byte_identical_full_rerun": true,
+  "unchanged_existing_paper_number_keys_and_values": true,
+  "unchanged_paper_main_tex": true,
+  "branch": "claude/resolution-metric",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.9",
+    "pytest": "9.0.3"
+  },
+  "artifact_sha256": {
+    "results/resolution/resolution_curves.pdf": "c0c244662357a8043803fde0eab4b8233f53dbba4c45c5ac37d254c78eb3062a",
+    "results/resolution/resolution_curves.png": "624b33bcd941a15f7b58fe89cb45dc8754c0bfd4b8b298dd87255afedc2798f6",
+    "results/resolution/resolution.json": "061a493b8f2e8250bec068474d57bead15f226d699d5f06f69f2e53d008129f4",
+    "results/resolution/collapse_test_auroc.png": "2e57b8749842f0ac3bf4c71d29b2a0425529863fb47ff72e03b60877c673d274",
+    "results/resolution/collapse_test.pdf": "bdcd04a8a46e341e4ce3954f7e7ca7b45baf6f0e77a217bf194c9f9f07cf0c66",
+    "results/resolution/collapse_test_auroc.pdf": "08f8a665432d82bb08a84a04d606d9b1ebf51883d42524aa8de3328f26d78a70",
+    "results/resolution/collapse_test.png": "7f322d68033c602f485a87e9a1825815d1fa4ac8d2d314f35ac2d8f1b329e923",
+    "docs/resolution-metric.md": "ac4e03855c9f962c25b4a6d9a46206dfd3573ee5cd35580a8bc01f18dbc50fd3",
+    "paper/numbers.json": "6d8ae87ba6a162ec77ae2ae2834068b619e7417381ddb379342fb04122fb087c"
+  },
+  "code_sha256": {
+    "scripts/resolution_curve.py": "66ec7c92847bc037cea23878f1ba584bc188fb0e422c9107a9a99cdfccf98861",
+    "src/nearmiss/resolution.py": "5e1ee54bdb5ec88c94b7e16633e9634f4fc952fc6f76620559120ee5c88dea26",
+    "scripts/paper_numbers.py": "f21761dec56aaf93ab54ae03c92d3abbf566d11bd6695856d0e896b1b9af4bef",
+    "tests/test_resolution.py": "be3631ebc4b05d87a98dfbd64192a96c076a5b9b644a7b7e5e2d4d12c75409fa"
+  },
+  "commit_status": "Blocked: sandbox denies writes to the shared Git worktree index.lock outside the writable worktree.",
+  "prepared_commit_message": "Add resolution analysis; verify displacement/predicate collapse axes and planted r* thresholds"
+}

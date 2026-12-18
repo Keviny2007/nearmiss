@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nearmiss"
+version = "0.1.0"
+description = "Near-miss discrimination in robotic reward models"
+requires-python = ">=3.10"
+
+# Deliberately minimal. `metrics` and `ladder` depend on numpy alone so the
+# analysis half of the project runs anywhere, including a laptop with no
+# simulator installed. Everything heavier is an extra.
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Simulator + rendering. Install on the cluster, not locally.
+sim = [
+    "mujoco>=3.1",
+    "robosuite>=1.4",
+    "h5py>=3.9",
+]
+# VLM serving for the capability ladder (§4.3).
+#
+# torch is deliberately NOT pinned here: on the cluster it must be installed first
+# from the cu128 index, because the GPU nodes report driver CUDA 12.9 and the
+# default PyPI wheel is built against a newer CUDA. That failure is invisible
+# until model load on a GPU node. slurm/setup_env.sh does it in the right
+# order; if you install by hand, do torch first.
+vlm = [
+    "torch>=2.2",
+    "transformers>=4.45",
+    "accelerate",
+    "qwen-vl-utils",
+]
+# Frozen encoders for the H2 visual-distance test and the heuristic floor (§4.4).
+encoders = [
+    "torch>=2.2",
+    "timm>=1.0",
+]
+# Judge repair (LoRA fine-tuning, scripts/score/train_judge_lora.py).
+train = [
+    "peft>=0.17",
+]
+plot = [
+    "matplotlib>=3.8",
+    "scipy>=1.12",  # CPU isotonic regression for resolution analysis
+]
+# Hosted API anchors (§4.3 lineage gap). No GPU; runs on a login node.
+api = [
+    "openai>=1.40",
+    "anthropic>=1.0",
+    "google-genai>=3.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

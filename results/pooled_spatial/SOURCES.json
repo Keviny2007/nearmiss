@@ -1,0 +1,42 @@
+{
+ "roboreward8b": {
+  "results/rescore_spatial": "e91650c8d7c793ecd06d1aacbff62a934b0c8adaedc261d301563d0b87f65154",
+  "results/ladder_spatial_ext": "5d35d6ef6fc1bf5025617209491536b70bd9bdfce01114e01019c1613e7bebee"
+ },
+ "roboreward8b_ours": {
+  "results/rescore_spatial": "f560510cae3290bdf7b4248cc0be4ae092435122fd8cb3a88098b9e2c17c4aae",
+  "results/ladder_spatial_ext": "4899c0123816151d8fb00509aabb90bcb26b7a2f2305aad07e781af88feb92b7"
+ },
+ "topreward_q3vl8": {
+  "results/rescore_spatial": "1a6a86a49aadd5967c648bf20227be2d7d885be0607fed791763bc0f27a39d9d",
+  "results/ladder_spatial_ext": "c2a2f87a3d86849dd8bd460c943a9e742c4db8b494a7b1d2d399fe6c9c48cc29"
+ },
+ "q3vl8_binary": {
+  "results/rescore_spatial": "32ac6fb281e6c89f0bb00bfd45197b7221d957991301e48a15e088873001d082",
+  "results/ladder_spatial_ext": "27f202a0724dcd748f1a2768a0702659ace285a35b247f70406735c0bb116ee4"
+ },
+ "7b_binary": {
+  "results/rescore_spatial": "3ba93fed5b01fdc4abeedbae103fa787f5d7d40882be44ffefbe5d926849cac8",
+  "results/ladder_spatial_ext": "7612d884f0fcd40276c2391c442a696e5bf3b09188f6eec2c51f88e997797dc1"
+ },
+ "7b_rubric": {
+  "results/rescore_spatial": "0cd06cd095d0bf47525906092a2518b8b82624e75240567944572cc3b152f2e1",
+  "results/ladder_spatial_ext": "a3b481d4316e4df23a91529d0c5776ede57ca59d2e1ff0153a4e0db4ca13496c"
+ },
+ "dinov2_crop50": {
+  "results/rescore_spatial": "644eef5b6ea92baa6b229d651b185cebf93a5db7e752a07d2ed19e638014567d",
+  "results/ladder_spatial_ext": "1df9978f1cc8bdd66a0ff9c35b5b35bcecadd994bf8dcb48ca7a5e70574613cd"
+ },
+ "siglip_goal": {
+  "results/rescore_spatial": "24bad66568bbfeae736b0e75fd5929e0c1e1f1393b0b2af10605c6e930287bf3",
+  "results/ladder_spatial_ext": "9087a2bca13ea3014c86c2e6ec4e07ccb349738e6302f078aa0fcaa8e804c7c8"
+ },
+ "pixtral_rubric": {
+  "results/rescore_spatial": "1a54b5c434a7e1e7dcb6b16b7aea1a9102ad98b1356d05fff48c8d19de459577",
+  "results/ladder_spatial_ext": "b9731f6391e396d982559e947f11461aed54eeb934b127c1d6cc8077cd8f882e"
+ },
+ "smolvlm2_graded": {
+  "results/rescore_spatial": "957ca638dc259274d8e1a03ab12ce4a956b54f9e258c425f6ba5ee367d36c5ef",
+  "results/ladder_spatial_ext": "212789acee431231761c49b213844ff4a01de0e4d7d34b5c1800d5e74039ee68"
+ }
+}

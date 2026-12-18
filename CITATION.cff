@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation"
+type: software
+authors:
+  - family-names: Yang
+    given-names: Kevin
+  - family-names: Vesessook
+    given-names: Kanpat
+  - family-names: Zhang
+    given-names: Aaron
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation"
+  authors:
+    - family-names: Yang
+      given-names: Kevin
+    - family-names: Vesessook
+      given-names: Kanpat
+    - family-names: Zhang
+      given-names: Aaron
+  collection-title: "International Conference on Learning Representations (ICLR)"
+  year: 2027

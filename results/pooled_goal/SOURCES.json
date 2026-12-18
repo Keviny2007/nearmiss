@@ -1,0 +1,42 @@
+{
+ "roboreward8b": {
+  "results/rescore_goal": "a56ded12caec8b8777912d5b31cc9b6650127cd776e39d876aef1df56e788a07",
+  "results/ladder_goal_ext": "0c24cf6f060ef289c055720edfab09891c469181b91f08d8456bc05601bc339f"
+ },
+ "roboreward8b_ours": {
+  "results/rescore_goal": "358e6c9a060f40856062005f36431d13c33f0c70f2c867314263ebdfad3e5296",
+  "results/ladder_goal_ext": "241ee3f9aa5d0f705efcf2309372d0ddd01171a09ff5861a8c04e74286059c95"
+ },
+ "topreward_q3vl8": {
+  "results/rescore_goal": "da99179bdf9393845f7a1a68055011b9748bfaeb357dae165423472fed82231a",
+  "results/ladder_goal_ext": "53359140f4a0f7baaf3f462493f58245c1938b729e384d9097c69f32b85a8a15"
+ },
+ "q3vl8_binary": {
+  "results/rescore_goal": "49c7b1c71d859a78901137187a28f3b9ad6bb161b0351b11b0ffc9458fca675e",
+  "results/ladder_goal_ext": "a4c51c2660fff97aa404837f2343a554fce43d78c3ecdfcdb043c2c0b96dd08b"
+ },
+ "7b_binary": {
+  "results/rescore_goal": "7548e7cf577bec2566027203f68b8592c91d25c7cbf8981e32e5e68e10f2276b",
+  "results/ladder_goal_ext": "a80f70d058b70e28008694be6aa7a44160e49280b924615393c95396dc9d7907"
+ },
+ "7b_rubric": {
+  "results/rescore_goal": "0461f1f13920094a4cf2ab22cd2a0f437183490e5cb53f642f833c2be08f1df8",
+  "results/ladder_goal_ext": "9a5d21746bfda161536a8039f098aae98ff973c7900f2a8f8ed5b131fe3d05c6"
+ },
+ "dinov2_crop50": {
+  "results/rescore_goal": "366e6b0cc0a6fcd82cd2c3365adb2817d5339702731a1efe477684cff8b3fd10",
+  "results/ladder_goal_ext": "d80657e17e48e7a0d57293725864788fe9de4f77e669fc6782fb92398c3bb17b"
+ },
+ "siglip_goal": {
+  "results/rescore_goal": "9418f397a4b3578f308920595e7082d56c1cc4e1aaf7bb595af764f4fa0ae2d6",
+  "results/ladder_goal_ext": "062ccbcc84a505324b863c0f6f8a8f76fb2a96cb158c98f4f879c142b395e9db"
+ },
+ "pixtral_rubric": {
+  "results/rescore_goal": "2ef3b2a84776ce43e3a388243a397c298f04fdab9969dd6f4971cdd26c7df614",
+  "results/ladder_goal_ext": "4567360394c4dcee7ae1bff63273490b9f13a6d3e92cc080e2256db8c1f43564"
+ },
+ "smolvlm2_graded": {
+  "results/rescore_goal": "11f0bc20d6a2a53ebed7eb26815fda93f3edec20fc736746ecde4768f8decf1b",
+  "results/ladder_goal_ext": "f964dc6fa358b10051ad7a101e4f7ce84662a18da0ca074e77aa6f1e2db9e507"
+ }
+}

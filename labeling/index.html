@@ -1,0 +1,493 @@
+<title>Robot Task Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: one fixed work surface, a large frame beside the eight frames in order.
+   One deliberate neutral look in every theme, so all raters judge images against the same surround. */
+:root {
+  color-scheme: light;
+  --ground: #d9dcdc;
+  --surface: #eceeee;
+  --line: #a9afb0;
+  --ink: #1d2224;
+  --ink-soft: #4d5558;
+  --accent: #1f5f6b;
+  --focus: #0b7285;
+  --warn: #8a3b12;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+html, body { height: 100%; }
+body { background: var(--ground); color: var(--ink); font: 15px/1.45 var(--sans); }
+#app { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px; max-width: 1240px; margin: 0 auto; }
+h1 { font-size: 24px; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 18px; margin: 0 0 8px; text-wrap: balance; }
+p { margin: 0 0 10px; max-width: 68ch; }
+ul { margin: 0 0 12px; padding-left: 20px; max-width: 68ch; }
+li { margin-bottom: 5px; }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 22px 26px; max-width: 760px; margin: 24px auto; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { font: 600 15px/1.2 var(--sans); padding: 10px 16px; background: var(--surface); color: var(--ink); border: 1px solid var(--ink-soft); cursor: pointer; }
+button:hover { background: #dfe3e3; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #184d57; }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+input[type=text] { font: 500 16px var(--mono); padding: 9px 10px; width: 11ch; text-transform: uppercase; border: 1px solid var(--ink-soft); background: #fff; color: var(--ink); }
+.note { color: var(--ink-soft); font-size: 13.5px; }
+.err { color: var(--warn); font-weight: 600; min-height: 1.4em; margin-top: 8px; }
+kbd { font: 500 13px var(--mono); border: 1px solid var(--line); padding: 1px 6px; background: #fff; }
+code { font: 500 13px var(--mono); }
+
+/* Work surface */
+#bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; margin-bottom: 8px; }
+#progress { font: 500 13px var(--mono); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+#task { font-size: 19px; font-weight: 600; line-height: 1.3; margin: 0 0 10px; max-width: none; min-height: 2.6em; }
+#work { display: grid; grid-template-columns: 512px minmax(0, 1fr); gap: 16px; }
+#big { width: 512px; height: 512px; display: block; background: #000; object-fit: fill; }
+#side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.thumb { position: relative; padding: 0; border: 2px solid transparent; background: none; line-height: 0; }
+.thumb:hover { background: none; border-color: var(--line); }
+.thumb.on { border-color: var(--accent); }
+.thumb canvas { width: 100%; aspect-ratio: 1; display: block; background: #000; }
+.thumb span { position: absolute; left: 3px; top: 3px; font: 500 11px/1 var(--mono); color: #fff; background: rgba(0, 0, 0, .55); padding: 2px 4px; }
+#player { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+#scrub { flex: 1 1 200px; min-width: 0; accent-color: var(--accent); }
+#speed { display: flex; align-items: center; gap: 6px; }
+#speed button { padding: 6px 10px; font-size: 13.5px; }
+#speed button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+#question { margin: 0; max-width: none; }
+#tolerance { margin: 0; max-width: none; font-weight: 600; }
+#scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#scale button { padding: 12px 6px; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+#scale small { font: 500 12px var(--mono); color: var(--ink-soft); }
+#foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+#too-small { display: none; }
+@media (max-width: 1099px), (max-height: 519px) {
+  #work, #bar, #task { display: none !important; }
+  #too-small { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color .08s linear; } }
+</style>
+
+<div id="app"></div>
+<script src="manifest.js"></script>
+<script>
+"use strict";
+const M = window.MANIFEST;
+const app = document.getElementById("app");
+const STORE = "nm_labels_v1_";
+const BREAK_EVERY = 75;
+const FRAME_MS = 450;  // 8 frames play through in about 3 seconds
+let S = null;          // the rater's saved state
+let saveOk = true;     // whether this browser keeps progress
+const cache = new Map();
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "text") e.textContent = v;
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids) e.append(c);
+  return e;
+}
+
+// Codes given to a new rater after someone else used them. Progress saved under an earlier issue of a
+// code belongs to the earlier rater and is ignored, so the new rater starts at the beginning.
+const REISSUED = { R02: 2 };
+const issueOf = code => REISSUED[code] || 1;
+
+function read(code) {
+  try {
+    const s = localStorage.getItem(STORE + code);
+    const saved = s ? JSON.parse(s) : null;
+    return saved && (saved.issue || 1) < issueOf(code) ? null : saved;
+  }
+  catch { saveOk = false; return null; }
+}
+function write() {
+  try { localStorage.setItem(STORE + S.rater, JSON.stringify(S)); saveOk = true; }
+  catch { saveOk = false; }
+}
+
+function plan(code) {
+  const r = M.raters[code];
+  return [
+    ...r.practice.map(c => ({ clip: c, block: 0 })),
+    ...r.block1.map(c => ({ clip: c, block: 1 })),
+    ...r.block2.map(c => ({ clip: c, block: 2 })),
+  ];
+}
+
+function sheet(id) {
+  if (!cache.has(id)) {
+    const img = new Image();
+    const ready = new Promise((ok, no) => { img.onload = () => ok(img); img.onerror = no; });
+    img.src = "sheets/" + id + ".webp";
+    cache.set(id, ready);
+    ready.catch(() => cache.delete(id));
+  }
+  return cache.get(id);
+}
+
+function draw(canvas, img, clip, frame) {
+  const cssW = canvas.clientWidth || canvas.width;
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(cssW * dpr);
+  if (canvas.width !== w) { canvas.width = w; canvas.height = w; }
+  const tile = img.naturalWidth / M.n_frames;
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, frame * tile, clip.row * tile, tile, tile, 0, 0, w, w);
+}
+
+/* ---- screens ---- */
+function start() {
+  const input = el("input", { type: "text", id: "code", maxlength: "6", autocomplete: "off", spellcheck: "false", "aria-label": "Your code" });
+  const err = el("div", { class: "err", role: "alert" });
+  const go = () => {
+    const code = input.value.trim().toUpperCase();
+    if (!M.raters[code]) { err.textContent = "That code isn't on the list. Check the code you were given."; return; }
+    const saved = read(code);
+    S = saved && saved.version === M.version ? saved : {
+      version: M.version, rater: code, issue: issueOf(code), started: new Date().toISOString(), finished: null,
+      screen: { w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio || 1 },
+      agent: navigator.userAgent, undos: 0, trials: [],
+    };
+    write();
+    S.trials.length ? resume() : instructions();
+  };
+  // On key release: a button focused during the key press would otherwise fire and skip the next screen.
+  input.addEventListener("keyup", e => { if (e.key === "Enter") go(); });
+  app.replaceChildren(el("div", { class: "panel" },
+    el("h1", { text: "Robot Task Review" }),
+    el("p", { text: "You will look at short episodes of a robot arm and say whether it completed its task. Allow about an hour. You can stop and come back later on this browser and computer." }),
+    el("p", { text: "Your answers are stored under your code, not your name." }),
+    el("div", { class: "row" }, el("label", { for: "code", text: "Your code" }), input,
+      el("button", { class: "primary", onclick: go, text: "Continue" })),
+    err,
+    el("p", { class: "note", text: "This needs a laptop or desktop screen. Please keep the browser zoom at 100%." }),
+  ));
+  input.focus();
+}
+
+function leaveTrial() {
+  if (current && current.stop) current.stop();
+  current = null;
+}
+
+function instructions() {
+  leaveTrial();
+  const goBtn = el("button", { class: "primary", onclick: () => next(true), text: "Start the practice" });
+  app.replaceChildren(el("div", { class: "panel" },
+    el("h1", { text: "What to do" }),
+    el("ul", {},
+      el("li", { text: "Each episode plays as 8 frames in time order and stops on the last frame. Click any small frame to see it large, or press Space to play it again." }),
+      el("li", { text: "The task the robot was given is at the top. Decide whether the robot completed it." }),
+      el("li", { text: "Some episodes succeed and some fail. If you can't tell, pick the answer you think is more likely." }),
+      el("li", {}, "Answer with the buttons or the keys ", el("kbd", { text: "1" }), " to ", el("kbd", { text: "4" }), ". ", el("kbd", { text: "←" }), " and ", el("kbd", { text: "→" }), " move through the episode."),
+      el("li", { text: "There is no time limit. If you press the wrong key, Undo takes back your last answer." }),
+      el("li", { text: "Please work alone, and don't talk about the episodes with other reviewers until everyone has finished." }),
+    ),
+    el("p", { text: "First come a few practice episodes to get used to the screen. You won't be told whether you were right, here or later." }),
+    goBtn,
+  ));
+  goBtn.focus();
+}
+
+function intermission(title, lines, label, onGo) {
+  leaveTrial();
+  const b = el("button", { class: "primary", onclick: onGo, text: label });
+  app.replaceChildren(el("div", { class: "panel" }, el("h2", { text: title }),
+    ...lines.map(t => el("p", { text: t })), el("div", { class: "row" }, b, saveControls()), status()));
+  b.focus();
+}
+
+function resume() {
+  const total = plan(S.rater).length;
+  if (S.trials.length >= total) return finish();
+  intermission("Welcome back", [`You have finished ${S.trials.length} of ${total} episodes.`], "Carry on", () => next());
+}
+
+function status() { return el("div", { class: "note", id: "status", role: "status" }); }
+
+function saveControls() {
+  return el("div", { class: "row" },
+    el("button", { onclick: saveFile, text: "Download my labels" }),
+    el("button", { onclick: copyLabels, text: "Copy my labels" }));
+}
+function labelsText() { return JSON.stringify({ ...S, savedAt: new Date().toISOString() }); }
+function say(t) { const s = document.getElementById("status"); if (s) s.textContent = t; }
+
+async function saveFile() {
+  const name = `labels_${S.rater}.json`, text = labelsText();
+  try {
+    const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+    if (dl) { await dl.save({ filename: name, data: text }); say(`Offered ${name} for download.`); return; }
+  } catch { /* declined or unavailable: try a plain link, then fall back to copying */ }
+  try {
+    const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: name });
+    document.body.append(a); a.click(); a.remove();
+    say(`If no file appeared, use Copy my labels and paste them into a message.`);
+  } catch { say("Downloading didn't work here. Use Copy my labels and paste them into a message."); }
+}
+async function copyLabels() {
+  const text = labelsText();
+  try { await navigator.clipboard.writeText(text); say(`Copied ${S.trials.length} answers. Paste them into a message to the person who gave you the code.`); }
+  catch {
+    const box = el("textarea", { rows: "6", style: "width:100%;font:12px monospace", readonly: "readonly", "aria-label": "Your labels" });
+    box.value = text;
+    document.getElementById("status").replaceChildren(el("p", { text: "Copying was blocked. Select all the text below and copy it." }), box);
+    box.select();
+  }
+}
+
+/* ---- the trial loop ---- */
+let current = null;
+
+function next(skipPause = false) {
+  const steps = plan(S.rater);
+  const i = S.trials.length;
+  if (i >= steps.length) return finish();
+  const step = steps[i];
+  if (i > 0 && !skipPause) {
+    if (steps[i - 1].block !== step.block) {
+      if (step.block === 1) return intermission("Practice is over", [
+        "From here on your answers count. There is a short break every so often, and you can stop at any break and come back later.",
+      ], "Start part 1", () => next(true));
+      return intermission("Part 2", [
+        "You are done with part 1. In part 2 you watch a full video of each episode, and the images are sharper. They are different episodes from part 1.",
+        "Each video plays once and stops on the last frame. Press Space to play it again, or drag the slider to look closer. You can change the speed.",
+        "For most tasks the question now also says how close the object has to end up. Read it when it appears.",
+      ], "Start part 2", () => next(true));
+    }
+    const counted = S.trials.filter(t => t.block > 0).length;
+    if (step.block > 0 && counted > 0 && counted % BREAK_EVERY === 0) {
+      return intermission("Take a break if you like", [
+        `${counted} done. Your progress stays in this browser, and you can also save a copy now.`,
+      ], "Continue", () => next(true));
+    }
+  }
+  showTrial(step, i, steps);
+}
+
+/* Part 1 and the practice: the judges' 8 frames, played through once, every frame still at hand. */
+function framesMedia(clip, ready, failed) {
+  const big = el("canvas", { id: "big", width: "512", height: "512", role: "img", "aria-label": "Selected frame" });
+  const thumbs = [];
+  const grid = el("div", { id: "thumbs" });
+  for (let f = 0; f < M.n_frames; f++) {
+    const c = el("canvas", { width: "160", height: "160", "aria-hidden": "true" });
+    const b = el("button", { class: "thumb", "aria-label": `Frame ${f + 1} of ${M.n_frames}`,
+      onclick: () => { b.blur(); stopPlaying(); select(f, true); } }, c, el("span", { text: String(f + 1) }));
+    thumbs.push({ b, c }); grid.append(b);
+  }
+  let selected = M.n_frames - 1, views = 0, plays = 0, img = null, timer = null;
+  function select(f, byHand = false) {
+    if (!img) return;
+    if (byHand && f !== selected) views++;
+    selected = f;
+    draw(big, img, clip, f);
+    thumbs.forEach((t, k) => t.b.classList.toggle("on", k === f));
+  }
+  function stopPlaying() { if (timer) { clearInterval(timer); timer = null; } }
+  function play() {
+    if (!img) return;
+    stopPlaying();
+    plays++;
+    let f = 0;
+    select(0);
+    timer = setInterval(() => {
+      f++;
+      select(f);
+      if (f >= M.n_frames - 1) stopPlaying();
+    }, FRAME_MS);
+  }
+  const again = el("button", { onclick: () => { again.blur(); play(); }, text: "Play again" });
+  sheet(clip.sheet).then(loaded => {
+    if (ready.stale()) return;
+    img = loaded;
+    thumbs.forEach((t, f) => draw(t.c, img, clip, f));
+    select(selected);
+    ready();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+  }).catch(() => failed("This image didn't load. Check your connection and reload the page. Your progress is kept."));
+  return {
+    left: big, side: [grid, el("div", { id: "player" }, again)],
+    hint: "Keys: 1 to 4 to answer, ← → for frames, Space to play again",
+    counts: () => ({ views, plays }),
+    keys(e) {
+      if (e.key === "ArrowLeft") { stopPlaying(); select(Math.max(0, selected - 1), true); }
+      else if (e.key === "ArrowRight") { stopPlaying(); select(Math.min(M.n_frames - 1, selected + 1), true); }
+      else if (e.key === " ") { e.preventDefault(); play(); }
+    },
+    stop: stopPlaying,
+  };
+}
+
+/* Part 2: the whole episode, played once and held on its last frame. */
+function videoMedia(clip, ready, failed) {
+  const video = el("video", { id: "big", muted: "muted", playsinline: "playsinline", preload: "auto",
+    disablepictureinpicture: "disablepictureinpicture", "aria-label": "Video of the episode" });
+  video.muted = true;
+  let views = 0, plays = 0, dragging = false;
+  const again = el("button", { onclick: () => { again.blur(); replay(); }, text: "Play again" });
+  const scrub = el("input", { type: "range", id: "scrub", min: "0", max: "1000", value: "0", "aria-label": "Position in the episode" });
+  scrub.addEventListener("input", () => {
+    dragging = true;
+    video.pause();
+    if (video.duration) video.currentTime = video.duration * Number(scrub.value) / 1000;
+  });
+  scrub.addEventListener("change", () => { dragging = false; views++; scrub.blur(); });
+  const paint = () => {
+    if (!dragging && video.duration) scrub.value = String(Math.round(1000 * video.currentTime / video.duration));
+  };
+  video.addEventListener("timeupdate", paint);
+  video.addEventListener("ended", paint);
+  const speeds = [1, 1.5, 2].map(rate => {
+    const b = el("button", { onclick: () => { b.blur(); setSpeed(rate); }, text: rate + "×", "aria-label": `Play at ${rate} times speed` });
+    b.dataset.rate = String(rate);
+    return b;
+  });
+  function setSpeed(rate) {
+    S.speed = rate;
+    write();
+    video.defaultPlaybackRate = rate;
+    video.playbackRate = rate;
+    speeds.forEach(b => b.classList.toggle("on", Number(b.dataset.rate) === rate));
+  }
+  function replay() {
+    plays++;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }
+  function nudge(by) {
+    video.pause();
+    video.currentTime = Math.min(video.duration || 0, Math.max(0, video.currentTime + by));
+    views++;
+    paint();
+  }
+  let started = false;
+  video.addEventListener("loadeddata", () => {
+    if (started || ready.stale()) return;
+    started = true;
+    setSpeed(S.speed || 1);
+    ready();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) replay();
+  });
+  video.addEventListener("error", () => {
+    const unsupported = video.error && video.error.code === 4;
+    failed(unsupported ? "This browser can't play these videos. Please use Chrome, Safari, Firefox or Edge."
+      : "This video didn't load. Check your connection and reload the page. Your progress is kept.");
+  });
+  video.src = clip.video;
+  return {
+    left: video,
+    side: [el("div", { id: "player" }, again, scrub), el("div", { id: "speed" }, el("span", { class: "note", text: "Speed" }), ...speeds)],
+    hint: "Keys: 1 to 4 to answer, ← → to step, Space to play or pause",
+    counts: () => ({ views, plays, speed: S.speed || 1 }),
+    keys(e) {
+      if (e.key === "ArrowLeft") nudge(-0.25);
+      else if (e.key === "ArrowRight") nudge(0.25);
+      else if (e.key === " ") {
+        e.preventDefault();
+        if (video.ended) replay();
+        else if (video.paused) video.play().catch(() => {});
+        else video.pause();
+      }
+    },
+    stop() { video.pause(); video.removeAttribute("src"); video.load(); },
+  };
+}
+
+function preload(id) {
+  const clip = M.clips[id];
+  if (clip.video) { if (location.protocol !== "file:") fetch(clip.video).catch(() => {}); }
+  else sheet(clip.sheet).catch(() => {});
+}
+
+function showTrial(step, i, steps) {
+  leaveTrial();
+  const clip = M.clips[step.clip];
+  const inBlock = steps.filter(s => s.block === step.block);
+  const posInBlock = i - steps.findIndex(s => s.block === step.block) + 1;
+  const label = step.block === 0 ? "Practice" : `Part ${step.block}`;
+  const scale = el("div", { id: "scale" });
+  const buttons = M.scale.map((name, k) => {
+    const b = el("button", { onclick: () => answer(k + 1), disabled: "disabled" }, name, el("small", { text: String(k + 1) }));
+    scale.append(b); return b;
+  });
+  const undo = el("button", { onclick: undoLast, text: "Undo last answer" });
+  if (!S.trials.length) undo.disabled = true;
+  let shownAt = null;
+  const token = {};
+  const ready = () => {
+    buttons.forEach(b => b.removeAttribute("disabled"));
+    shownAt = performance.now();
+  };
+  ready.stale = () => current !== token;
+  const failed = text => {
+    if (current === token) app.append(el("div", { class: "err", role: "alert", text }));
+  };
+  current = token;
+  const media = (clip.video ? videoMedia : framesMedia)(clip, ready, failed);
+  token.keys = e => {
+    if (e.key >= "1" && e.key <= String(M.scale.length)) answer(Number(e.key));
+    else media.keys(e);
+  };
+  token.stop = media.stop;
+  function answer(rating) {
+    if (!shownAt || current !== token) return;
+    const rt = Math.round(performance.now() - shownAt);
+    S.trials.push({ clip: step.clip, block: step.block, pos: i, rating, rt_ms: rt, ...media.counts(), at: new Date().toISOString() });
+    if (S.trials.length === steps.length) S.finished = new Date().toISOString();
+    write();
+    next();
+  }
+  function undoLast() {
+    if (!S.trials.length || current !== token) return;
+    S.trials.pop(); S.undos++; S.finished = null; write(); next(true);
+  }
+  app.replaceChildren(
+    el("div", { id: "too-small", class: "panel" }, el("h2", { text: "Please make this window larger" }),
+      el("p", { text: "These images need a window at least 1100 pixels wide and 520 tall, at 100% browser zoom. On a phone, please switch to a laptop or desktop." })),
+    el("div", { id: "bar" }, el("div", { id: "progress", text: `${label} · ${posInBlock} of ${inBlock.length}` }),
+      saveOk ? "" : el("div", { class: "err", text: "This browser isn't keeping your progress. Finish in one sitting and don't close the tab." })),
+    el("p", { id: "task", text: "Task: " + clip.task }),
+    el("div", { id: "work" }, media.left, el("div", { id: "side" }, ...media.side,
+      el("p", { id: "question", text: M.question }),
+      clip.tol ? el("p", { id: "tolerance", text: clip.tol }) : "",
+      scale,
+      el("div", { id: "foot" }, undo, el("span", { class: "note", text: media.hint })),
+    )),
+  );
+  for (const s of steps.slice(i + 1, i + 3)) preload(s.clip);
+}
+
+function finish() {
+  leaveTrial();
+  if (!S.finished) { S.finished = new Date().toISOString(); write(); }
+  const counted = S.trials.filter(t => t.block > 0).length;
+  const b = el("button", { class: "primary", onclick: saveFile, text: "Download my labels" });
+  app.replaceChildren(el("div", { class: "panel" },
+    el("h1", { text: "All done. Thank you." }),
+    el("p", { text: `You rated ${counted} episodes. One last step: send your labels to the person who gave you the code. Download the file and attach it, or copy the text and paste it into a message.` }),
+    el("div", { class: "row" }, b, el("button", { onclick: copyLabels, text: "Copy my labels" })),
+    status(),
+    el("p", { class: "note", text: "Please don't discuss the episodes with other reviewers until everyone has finished." }),
+  ));
+}
+
+document.addEventListener("keydown", e => {
+  if (current && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat
+      && getComputedStyle(document.getElementById("work")).display !== "none") current.keys(e);
+});
+
+if (M) start();
+else app.textContent = "The study materials didn't load. Please reload the page.";
+</script>

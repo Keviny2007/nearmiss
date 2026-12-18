@@ -1,0 +1,49 @@
+{
+  "variant": "qwen25vl_7b_zs",
+  "n_instances": 55,
+  "n_perturbed": 486,
+  "n_still_successful": 157,
+  "test1_step": {
+    "beta_displacement": [
+      -0.007361577993039319,
+      -0.019296060766172633,
+      0.004202515583560822
+    ],
+    "beta_failed": [
+      -0.021140128554832226,
+      -0.029724787962697917,
+      -0.012548118484188856
+    ],
+    "common_support": null
+  },
+  "test2_ok_penalty": {
+    "n": 157,
+    "median_displacement_cm": 1.9766300432106108,
+    "mean_score_drop": [
+      0.026699481107098803,
+      0.011303362240503302,
+      0.042306100831490154
+    ],
+    "penalised": true
+  },
+  "test3_encoders": {
+    "dinov2": {
+      "beta_visual": 0.01990914192917089,
+      "beta_outcome": 0.01573593910680176,
+      "partial_r2_visual": 0.034502523752783065,
+      "partial_r2_outcome": 0.021554160425224178,
+      "r2_full": 0.13422034241064973,
+      "n": 486,
+      "appearance_dominates": true
+    },
+    "siglip": {
+      "beta_visual": 0.03409857221856992,
+      "beta_outcome": 0.009892724019733729,
+      "partial_r2_visual": 0.11355251699349533,
+      "partial_r2_outcome": 0.00955776093279681,
+      "r2_full": 0.213270335651362,
+      "n": 486,
+      "appearance_dominates": true
+    }
+  }
+}

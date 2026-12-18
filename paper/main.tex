@@ -1,0 +1,1309 @@
+%% Near-miss paper, story v2: rewritten from scratch following M. J. Black,
+%% 'Writing a good scientific paper' (MPI-IS, 2024). Appendix copied unchanged from story.tex.
+
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{url}
+
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+% Revision marks: text added or changed after submission. Camera-ready prints them as plain text.
+% For the blue version: \newcommand{\rev}[1]{{\color{revblue}#1}}
+\definecolor{revblue}{rgb}{0,0.15,0.75}
+\newcommand{\rev}[1]{#1}
+
+\title{Vision--Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation}
+
+\author{Kevin Yang$^{1,2}$\thanks{Equal contribution.} \quad
+Kanpat Vesessook$^{1}$\footnotemark[1] \quad
+Aaron Zhang$^{1}$ \\
+$^{1}$Brown University \quad $^{2}$ AI$^{2}$ Robotics \\
+\texttt{\{kevin\_c\_yang, kanpat\_vesessook, aaron\_zhang3\}@brown.edu}}
+
+% Camera-ready mode.
+\iclrfinalcopy
+% The style file sets this header inside \maketitle's group, and fancyhdr 5.x drops it there.
+\fancyhead[L]{Published as a conference paper at ICLR 2027}
+
+\begin{document}
+\raggedbottom
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\maketitle
+
+\begin{abstract}
+Vision--language models (VLMs) are increasingly used as reward models for robot
+manipulation, where they filter and rerank a policy's rollouts. They are
+typically evaluated on how well they separate successful rollouts from failed
+ones. Most failures in these evaluations are obvious, such as a dropped object,
+yet reward models are now often applied to policies that are already
+competent, where nearly every rollout ends close to success. To measure this setting, we find for each task
+in simulation how far the object can be moved before the task no longer counts
+as complete, and we create failures just past that limit (near-misses) and far
+beyond it (gross failures). We test \rev{thirteen} judges on four LIBERO suites. Every
+\rev{functional} judge is worse at telling successes from near-misses than
+from gross failures. This also holds for failures that a robot policy
+(OpenVLA) makes on its own, not only for the failures we create.
+\rev{In a blinded study, people shown the judges' own frames see the
+near-misses that judges miss on two of the three suites. On the third,
+near-misses are close to the limit of what the images show.}
+When a judge picks the best of three rollouts, near-misses erase on average
+\rev{30--61\%} of its advantage over picking at random, depending on the suite. We also create rollouts in
+which the object is moved but the task still succeeds. Judges score these
+lower than untouched successes, \rev{so their scores fall with displacement}. Across the judges we test, near-miss accuracy varies more from task to task
+than from judge to judge, so a benchmark's score depends heavily on which tasks
+it includes.
+Fine-tuning on our near-misses helps on new tasks from the suites it was trained
+on but \rev{does not transfer reliably to} an unseen suite. We recommend that reward-model benchmarks report
+near-miss accuracy separately and show how it varies with task difficulty.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Reward models for robot manipulation are increasingly used with policies that
+are already competent, for example to filter demonstrations or to rerank a
+pretrained policy's sampled rollouts at test time \citep{kwok2025robomonkey,
+dai2025rover}. In this setting almost every rollout leaves the object close to
+where it belongs, and the judge must tell a success from a placement a few
+centimeters outside the goal. Vision--language models are now common in this role, both as trained
+progress reward models \citep{roboreward2026, tan2025robodopamine,
+liang2026robometer} and as pretrained models that are queried with no further
+training \citep{ma2025gvl, topreward2026}.
+
+Current evaluations do not measure this setting. They report how well a judge
+separates successful rollouts from failed ones, and most failed rollouts fail
+in obvious ways, such as a dropped object or a missed grasp, so a judge that
+detects only these looks accurate. Near-misses are hard to measure for two
+reasons. We need to be certain that a near-miss really failed, and we need a
+way to say how near it is \rev{in a unit that applies to a bowl on a plate and
+to a can in a basket alike}. Concurrent work defines subtle failures by the time
+between frames, by the source of the data, or by labels assigned after
+collection \citep{sudhakar2026robotcritics, navasardyan2026failbench}, and none
+of these definitions says how close a failure is to success.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/overview.pdf}
+\caption{One \rev{LIBERO-Object} instance with the object pushed by
+multiples of its boundary $b$, the smallest push at which the simulator's
+success check fails. Each card shows the final frame and how far the \rev{butter
+ended up from the center of the basket. All four raters in our labeling study
+called this near-miss a failure.}}
+\label{fig:overview}
+\end{figure}
+
+Our key insight is that a simulator already decides exactly when a task is
+done, using a fixed rule for each task that checks object positions and
+contacts. For each demonstration, we find how far the object can be moved before
+the simulator's success check says the task failed, and we call this distance
+the boundary. We then move the object by fixed multiples of the boundary and
+let the simulator label every result (Figure~\ref{fig:overview}). A failure at roughly $1.15$ times the boundary is just past the limit on any
+task, however large that limit is in centimeters\rev{. The multiple is a common unit for how far past its own limit a
+failure is. It does not make failures equally visible or equally near in state (\S\ref{sec:task})}.
+
+Moving the object is not the only way a task can nearly succeed, and a
+benchmark built only from moved objects could reward a judge that simply
+notices movement. We therefore also create failures in which nothing is moved.
+Many long-horizon tasks have goals with two parts, such as putting a mug in the
+microwave and then closing it. We replay the demonstration and stop it after
+the first part is done, so the scene looks nearly finished but the task has
+failed. We do this only on two-part tasks, because stopping a one-step task
+early leaves the object in the robot's gripper, which is not a near-miss.
+
+We find that every judge that can at least spot gross failures is worse at
+telling successes from near-misses than from gross failures, although the size
+of the gap varies. This holds on four LIBERO suites \citep{libero2023}, for
+both kinds of failure on the long-horizon suite, and for failures that OpenVLA
+\citep{kim2024openvla} makes on its own (\S\ref{sec:h1}). \rev{People
+shown the same frames do far better than the judges on LIBERO-Object and
+LIBERO-Goal (AUROC 0.99 and 0.98 against 0.64 and 0.66). On LIBERO-Spatial
+people call most near-misses successes.} When a judge picks the best of three rollouts,
+near-misses reduce its advantage over picking at random on every suite, by
+\rev{30--61\% on average on the three single-stage suites, and the loss is
+significant for 16 of the 19 pairs of judge and suite there}
+(\S\ref{sec:selection}).
+
+To see why judges miss near-misses, we also move the object by less than the
+boundary, which gives rollouts in which the object was moved but the task still
+succeeds (\S\ref{sec:h2}). \rev{Most open-weight judges score these lower than
+untouched successes, so their scores fall with displacement.} Near-miss
+accuracy also varies more between tasks than between judges \rev{over all
+tasks, though not inside every suite} (\S\ref{sec:task}). Fine-tuning on our
+near-misses helps on new tasks from the suites it was trained on, but \rev{does
+not transfer reliably to} an unseen suite (\S\ref{sec:repair}).
+
+We make three contributions.
+{\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}\setlength{\leftmargini}{1.5em}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+  \item \textbf{Boundary bisection}, a way to create failures whose distance
+    past each task's limit is known and whose labels come from the simulator, and \emph{resolution}, the smallest multiple of the
+    boundary at which a judge still reaches an AUROC of 0.75
+    (\S\ref{sec:method}).
+  \item \textbf{A measurement of how much worse \rev{thirteen} judges are on near-misses}
+    than on gross failures, including two published reward models and
+    \rev{three frontier API models}, and of how much this costs when a judge picks the best
+    of three rollouts (\S\ref{sec:h1}, \S\ref{sec:selection}).
+  \item \textbf{Evidence that \rev{judge scores fall with} how far the object moved},
+    \rev{a human reference for which near-misses are visible,} and four recommendations for building
+    reward-model benchmarks (\S\ref{sec:h2}, \S\ref{sec:implications}).
+\end{enumerate}}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Learned rewards and success detectors.}
+Learning a reward from examples of success has a long history in robot
+learning, first as success classifiers trained on goal images
+\citep{fu2018vice, singh2019endtoend} and later as vision--language success
+detectors \citep{du2023success}. Current methods derive the reward from
+embedding similarity to a goal \citep{rocamonde2024vlmrm,
+sontakke2023roboclip, ma2023liv}, from preference queries
+\citep{wang2024rlvlmf}, from in-context progress estimates \citep{ma2025gvl},
+or from progress models trained on robot rollouts \citep{roboreward2026,
+chen2025sarm, tan2025robodopamine, liang2026robometer}. RoboReward \citep{roboreward2026} already trains on generated near-misses,
+TOPReward \citep{topreward2026} reads a pretrained VLM's probability of
+answering yes, and Demo2Reward \citep{gumbsch2026demo2reward} and GE-Sim 2.0
+\citep{qiu2026gesim2} improve the reward signal further. These models give useful rewards, but they
+are evaluated on failures of all sizes mixed together, which cannot show whether
+a judge separates a near-miss from a success. We evaluate RoboReward and
+TOPReward as released, and we score our other open VLM judges the way TOPReward
+does. \rev{VLM rewards can also be misaligned with the task
+\citep{fu2024furl}, noisy \citep{zakharov2025goalladder} and prone to false
+positives \citep{huang2024darkside}, of which a near-miss scored like a
+success is one.}
+
+\paragraph{Evaluating judges on subtle failures.}
+Concurrent work shares our premise that VLM judges miss small differences and
+differs in how it defines ``small''. \citet{sudhakar2026robotcritics} find
+off-the-shelf VLMs near chance at separating visually similar successes and
+failures and define similarity by time, comparing frames 1--5\,s apart with
+frames 7\,s or more apart. FailBench \citep{navasardyan2026failbench} collects
+2{,}197 attempts from 14 sources, and its best detector reaches 0.77 balanced
+accuracy, with errors concentrated where the visual evidence is ambiguous.
+Other benchmarks test whether a judge can follow a task's progress step by
+step \citep{ji2026prmjudge, xia2026roboprocessbench}. \citet{tian2026position}
+argue that embodied reward models over-reward shortcuts, \citet{pacaud2025failure}
+generate failure data at scale, and a recent survey lists telling near-misses
+from successes as an open problem \citep{zhang2026prmsurvey}. These works decide in advance what counts as a small difference, for example
+by time or by visual ambiguity. Boundary bisection instead measures it with
+each task's own success check, \rev{so every failure is placed relative to its
+own task's limit}, and it also gives rollouts that were moved but still succeed.
+Table~\ref{tab:related} in Appendix~\ref{app:figures} compares the designs.
+
+\paragraph{Reward model evaluation and benchmark composition.}
+In language modeling, reward models also select among samples
+\citep{cobbe2021verifiers, stiennon2020learning, nakano2021webgpt}, and the
+same weakness appears. Aggregate reward-model accuracy saturates and tracks
+deployment poorly \citep{lambert2024rewardbench, malik2025rewardbench2}, models
+above 90\% accuracy fall to chance on minimally different pairs
+\citep{liu2025rmbench, wu2025rewordbench}, accuracy weakly predicts best-of-$N$
+and RLHF outcomes \citep{wen2025rethinking, frick2025ppe,
+chen2024accuracyparadox}, and a policy optimized against the reward finds the errors that aggregate
+accuracy hides \citep{gao2023scaling, eisenstein2023helping, skalse2022defining}.
+Work on benchmark design, including item-response theory, shows that a
+leaderboard depends on which items a
+benchmark contains \citep{lalor2016building, rodriguez2021evaluation,
+dehghani2021benchmark, madaan2024quantifying, miller2024adding}, and robot
+success rates move by 30--75 points under scene perturbations
+\citep{pumacay2024colosseum, atreya2025roboarena}. These studies document the problem, but in language there is no physical
+boundary against which to check what a judge responds to. A simulator's
+success check gives one, and \S\ref{sec:task} uses it to study why scores
+depend so much on which tasks a benchmark includes.
+
+\section{Boundary Bisection}
+\label{sec:method}
+
+\paragraph{Finding each instance's boundary.}
+We work in LIBERO \citep{libero2023}. Each demonstration stores the full
+MuJoCo simulator state. A task's goal is a logical formula that LIBERO's
+success check tests on the simulator state. For example,
+$\mathrm{On}(\mathit{bowl}, \mathit{plate})$ holds when the bowl touches the
+plate, sits above it, and has its center within 3\,cm of the plate's center.
+To move the object, we push the robot's arm by adding \rev{a fixed offset
+along $+x$ to its normalized position commands, ramped linearly from zero at
+mid-episode to full size at the end}, so the object is placed slightly
+off target. Let $s_i(\delta)$ be 1 if demonstration $i$ still succeeds when
+replayed with a push of size $\delta$, and 0 if it fails. The boundary of
+demonstration $i$ is the smallest push that makes it fail,
+%
+\begin{equation}
+  b_i = \min \{\, \delta > 0 : s_i(\delta) = 0 \,\}.
+  \label{eq:boundary}
+\end{equation}
+%
+
+We find $b_i$ by binary search over the push size \rev{on the bracket
+$[0.05, 1.2]$ in those units, discarding an instance if the top of the bracket
+does not fail}, stopping after six steps \rev{(a width of 0.018)}
+and taking the smallest push that failed. We then replay each
+demonstration with pushes at fixed multiples of its own boundary,
+$\delta = m\, b_i$ for $m \in M = \{0.25, 0.5, 0.75, 1.0, 1.15, 1.35, 1.7,
+2.5, 4.0\}$, which lets us measure how close to the boundary a judge can still
+tell success from failure. We label each of these rollouts by running the
+success check again, rather than assuming that pushes below the boundary
+succeed and pushes above it fail, because a few do not. \rev{Corrected labels
+read the check on the last step and again after 25 idle steps, and keep only rollouts
+where the two agree. Results marked as submitted counted a success if the check
+held at any step (Appendix~\ref{app:revision}).} A rollout that was
+pushed but still succeeds is a \emph{perturbed success} (P\_ok). We group the
+failures by how far past the boundary they were pushed, into near-misses and
+gross failures,
+%
+\begin{equation}
+  \mathcal{F}_\text{near} = \{\text{failures with } m \le 1.35\},
+  \qquad
+  \mathcal{F}_\text{gross} = \{\text{failures with } m \ge 2.5\}.
+  \label{eq:bands}
+\end{equation}
+%
+Figure~\ref{fig:construction} shows the result on one suite.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/construction.pdf}
+\caption{Boundary bisection on LIBERO-Spatial, one panel per task. Each gray
+line joins one demonstration's rollouts. Push multiples are evenly spaced
+steps, and target offsets are on a log scale.}
+\label{fig:construction}
+\end{figure}
+
+We push by multiples of each demonstration's own boundary rather than by fixed
+distances, because how far an object can miss and still count depends on the
+scene. A basket is a larger target than a plate, so near-misses are a median
+\rev{3.7}\,cm off target on LIBERO-Spatial but \rev{10.9}\,cm on LIBERO-Object. 
+
+\paragraph{Two failure families.}
+We create failures in two ways. \emph{Geometric} failures are the pushes
+described above, which leave the object in the wrong place. If these were our
+only failures, the finding in \S\ref{sec:h2} that judges respond to how far the
+object moved could simply reflect how we built them. The perturbed successes
+guard against this, since they are moved but still succeed, and so does a
+second kind of failure that involves no movement at all. Goals on LIBERO-Long
+have two parts, such as $\mathrm{In}(\mathit{mug}, \mathit{microwave}) \wedge
+\mathrm{Close}(\mathit{microwave})$. For these \emph{structural} failures we
+stop the episode after the object is placed but before the second part is done.
+We use them only on two-part tasks, because stopping a one-step task early
+ends mid-motion with the object still in the gripper.
+
+\paragraph{Metrics.}
+A judge gives each trajectory $\tau$ a score $f(\tau)$. We measure how well it
+separates successes from failures with AUROC, the probability that an
+untouched success scores higher than a failure,
+%
+\begin{equation}
+  A_\text{band} = \Pr\big[f(\tau_S) > f(\tau_F)\big], \quad
+  \tau_F \in \mathcal{F}_\text{band},
+  \label{eq:auroc}
+\end{equation}
+%
+with ties counted as one half. Near AUROC uses failures from the near band and
+gross AUROC uses failures from the gross band, so 0.5 is chance and 1 is
+perfect. To see how close to the boundary a judge still works, we also compute
+$A(m)$ using only the failures at a single multiple $m$, smoothed with isotonic
+regression so that it does not decrease as $m$ grows. We define the \emph{resolution} of a judge as the smallest multiple at which
+$A(m)$ reaches 0.75,
+%
+\begin{equation}
+  r^\ast = \min \{\, m \in M : A(m) \ge 0.75 \,\},
+  \label{eq:resolution}
+\end{equation}
+%
+reported as NR when no $m \le 4$ qualifies. A judge with $r^\ast \le 1.35$
+works inside the near band, and one with $r^\ast = 4$ detects only gross
+failures. We
+also compute $A(m)$ with perturbed successes in place of failures, which we
+call the \emph{still-successful branch}. A judge that checks whether the task
+is done should score these like untouched successes and keep this curve at
+0.5, whereas a judge that responds to movement pushes it above 0.5 as $m$
+grows.
+
+\paragraph{Judges and readout.}
+We test \rev{thirteen} judges. The first three are published reward models,
+RoboReward-8B as released and with our prompt \citep{roboreward2026}, and
+TOPReward on its main backbone \citep{topreward2026}. Two are general
+open-weight VLMs, Qwen3-VL-8B and Qwen2.5-VL-7B. We also test GPT-5.5, a frontier API model from a different model
+family, with a graded prompt and a binary prompt on \rev{the three single-stage suites,
+together with Claude
+Opus~5.5 and Gemini~4 Argon on the same two prompts}. The last two are pretrained image encoders with no further
+training, DINOv2 \citep{oquab2024dinov2} and SigLIP \citep{zhai2023siglip}.
+They score a rollout by how close its final frame is to a goal image in
+embedding space, and the goal image comes from a \emph{different} successful
+demonstration of the same task, so the encoder cannot simply match the scene.
+For the open-weight VLMs, we force an answer and read the probabilities the
+model gives to the allowed answer tokens. If these add up to less than 20\% on
+the first clip, the model is not answering in the expected format and we stop
+the run (Appendix~\ref{app:failures}). GPT-5.5's score is read from its text
+answer, since its API returns no token probabilities. The appendix also reports
+further prompt, frame and resolution variants of these judges and a
+rubric-prompted Pixtral-12B, and we call each such variant a
+\emph{configuration}.
+
+\paragraph{Functionality screen.}
+A judge that cannot tell successes from gross failures cannot tell them from
+near-misses either, so we call a judge \emph{functional} on a suite only if its
+gross AUROC is at least 0.55, and we leave judges that fail out of the main
+results (Table~\ref{tab:app-screen}). Three of the four \rev{open-weight} base model families we
+tried from outside the Qwen lineage fail this screen.
+
+\paragraph{Data.}
+We use 6{,}637 rollouts in total, each labeled by the simulator. On LIBERO
+these are LIBERO-Spatial (541 rollouts from 55 demonstrations), LIBERO-Object
+(510 from 51), LIBERO-Goal (321 from 51), and LIBERO-Long with geometric and
+with structural failures (930 each, from 93). The rest are 1{,}940 further
+structural failures on LIBERO-Long, 620 rollouts from an earlier, smaller
+LIBERO-Long run, 360 rollouts in which OpenVLA controls the robot itself, and
+a Meta-World set (485 from 53) whose successes come from scripted expert
+policies. \rev{The task subsets on LIBERO-Spatial (tasks 0, 2 and 4) and
+LIBERO-Object (tasks 0--4) were a compute choice. In revision we ran all ten tasks of both suites and
+doubled the demonstrations per LIBERO-Goal task, which gives 171, 109 and 101
+instances under corrected labels. Analyses added in revision were run after the reviews and were not fixed in advance (Appendix~\ref{app:revision}).}
+
+\section{Judges Separate Near-Misses Worse Than Gross Failures}
+\label{sec:h1}
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/h1_gap.pdf}
+\end{center}
+\caption{Near-miss and gross-failure AUROC for each judge on each suite.
+Long-geo and Long-str are LIBERO-Long under geometric and structural failures,
+OpenVLA is OpenVLA-7B's own failures on LIBERO-Long, and Meta-World repeats the
+construction in a second simulator. Gray points fail the functionality screen, and the dotted line is chance. Exact
+values are in Table~\ref{tab:h1}. \rev{Points show the submitted tasks and labels.
+Table~\ref{tab:rev-h1} gives all tasks and corrected labels.}}
+\label{fig:h1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/resolution_curves_main.pdf}
+\caption{AUROC by failure distance in boundary multiples. Shading marks the near
+and gross bands and the dash-dot line the 0.75 threshold. LIBERO-Long uses the
+six-task pilot pools, and the right panel is the judge of \S\ref{sec:repair}. \rev{Curves show the submitted tasks and labels.}}
+\label{fig:resolution}
+\end{figure}
+
+Figure~\ref{fig:h1} shows that on every suite, every functional judge separates
+successes from near-misses less well than from gross failures. Moving from gross
+failures to near-misses costs a judge between 0.02 and 0.39 in AUROC. The loss
+is largest on LIBERO-Object, where the median judge drops by 0.24 and
+Qwen2.5-VL-7B falls from 0.865 to 0.477, below chance, so an evaluation on gross
+failures alone can badly overstate how well a judge detects near-misses. The
+same judge's gap also varies by suite, as with Qwen3-VL-8B at 0.819 on
+LIBERO-Spatial near-misses but 0.613 on LIBERO-Object, a task effect we return
+to in \S\ref{sec:task}. \rev{With all tasks and
+corrected labels, every functional judge's gap estimate stays positive on the
+three single-stage suites (median 0.17, 0.19 and 0.06 on LIBERO-Spatial,
+LIBERO-Object and LIBERO-Goal), with an interval above zero for 6 of 6, 8 of 8
+and 6 of 8 judges. GPT-5.5, Claude and Gemini show the gap in all 18
+judge--prompt--suite cells (Table~\ref{tab:rev-h1}).}
+
+\paragraph{\rev{What people see.}}
+\rev{To check that near-misses are visible failures, four independent raters labeled 71 instances in a blinded study run after the reviews
+(Appendix~\ref{app:human}). Shown the judges' eight frames at 256\,px, people
+reach a near-miss AUROC of 0.85, 0.99 and 0.98 on LIBERO-Spatial,
+LIBERO-Object and LIBERO-Goal, against 0.66, 0.64 and 0.66 for the functional
+local judges on the same clips. On LIBERO-Object and LIBERO-Goal people beat
+every judge. On LIBERO-Spatial they rank near-misses below successes, but both
+raters call only 16\% of them failures, so most Spatial near-misses are
+threshold cases rather than visible failures.}
+
+\paragraph{How close to the boundary judges work.}
+\label{sec:resolution}
+The two bands group the failures coarsely, so Figure~\ref{fig:resolution}
+follows each judge's AUROC across the whole range of pushes and
+Table~\ref{tab:rstar_all} in Appendix~\ref{app:resolution} summarizes each
+curve by its resolution. On the three single-stage LIBERO
+suites the pretrained encoders reach 0.75 at $1.0$ to $1.7$ times the boundary,
+while the VLM judges range from $1.0\times$, reached by Qwen3-VL-8B on
+LIBERO-Spatial, to $2.5\times$ or never, even though the encoders only measure
+how far the final frame is from a goal image. The goal image alone does not
+explain their edge, because giving it to Qwen2.5-VL-7B makes it worse on
+near-misses (Appendix~\ref{app:ladder}).
+
+\paragraph{Long-horizon goals.}
+\label{sec:long}
+LIBERO-Long is the one setting where the VLM judges fail outright rather than
+only on near-misses. Its goals have two parts, and on its ten tasks every VLM
+judge is near chance on both bands, including RoboReward-8B, a progress model
+built for multi-stage tasks. The encoders reach up to 0.929 on the same
+rollouts, and no VLM judge reaches an AUROC of 0.75 at any multiple while both
+encoders do. More frames do not help, since doubling the frame budget from 8 to
+16 changes AUROC by at most $+0.097$ on the six-task pilot pools and leaves
+every VLM judge near chance (Appendix~\ref{app:frames}). This collapse is partly specific to the failures we build. On the same tasks
+the VLM judges reach a gross AUROC of 0.79 to 0.91 on OpenVLA-7B's own
+failures, against at most 0.66 on ours, so they can tell when a long task has
+gone badly wrong but not when the robot does one part correctly and then stops
+or is pushed off course.
+
+\paragraph{Failures from a real policy and a second simulator.}
+We check in two ways whether the gap itself comes from how we build failures.
+First, we ran OpenVLA-7B \citep{kim2024openvla}
+360 times on LIBERO-Long. It succeeded 226 times, and we sorted 88 of its 134
+failures into the near and gross bands by how far along the task it got,
+measured by aligning each rollout with a demonstration. The other 46 fall
+between the bands or could not be placed. Every functional judge still
+separates OpenVLA's near-misses less well than its gross failures
+(Figure~\ref{fig:h1}). For six of the seven
+judges scored on these rollouts, including both published reward models and both
+encoders, near-miss AUROC on OpenVLA's failures is statistically
+indistinguishable from that on ours. The exception is Qwen2.5-VL-7B, which finds
+OpenVLA's near-misses easier than ours by 0.21, so its results on our structural
+failures do not carry over to a real policy. Second, we repeat
+the whole construction on five Meta-World placement tasks, in a different
+simulator with a different arm and its own success check, which gives 485
+trajectories with 146 near-misses. Both encoders show the same gap
+there, losing 0.13 to 0.18 in AUROC with 95\% intervals that exclude zero. The
+VLM judges barely work on Meta-World at all, with gross AUROC between 0.51 and
+0.57 for Qwen2.5-VL-7B and both GPT-5.5 prompts, so whether a
+VLM judge works depends on what the scenes look like.
+
+\section{The Cost in Best-of-$N$ Selection}
+\label{sec:selection}
+
+An AUROC difference is hard to interpret on its own, so we convert it into the
+decision a reward model faces when it reranks rollouts. Each pool holds one
+verified success and two verified failures, and the judge picks the
+highest-scoring trajectory. The same judge sees two kinds of pool that differ
+only in whether the failures come from the gross or the near band, so random
+choice succeeds with probability $1/3$ in both. The share of the judge's advantage over random choice that survives on
+near-misses is
+%
+\begin{equation}
+  \text{kept} = \frac{\text{acc}_\text{near} - 1/3}{\text{acc}_\text{gross} - 1/3},
+  \label{eq:kept}
+\end{equation}
+%
+where $\text{acc}$ is best-of-3 selection accuracy, computed exactly over all
+distractor subsets.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{minipage}[t]{.43\textwidth}
+\centering
+\caption{Mean best-of-3 accuracy. \rev{Single-stage rows use all tasks and
+corrected labels. Sub.\ is Kept as submitted.}}
+\label{tab:bon}\vspace{2pt}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Suite & Gross & Near & Kept & \rev{Sub.} \\
+\midrule
+Spatial  & \rev{0.823} & \rev{0.598} & \rev{54\%} & \rev{76\%} \\
+Object   & \rev{0.854} & \rev{0.538} & \rev{39\%} & \rev{38\%} \\
+Goal     & \rev{0.837} & \rev{0.686} & \rev{70\%} & \rev{74\%} \\
+Long-geo & 0.770 & 0.529 & 45\% & \rev{45\%} \\
+Long-str & 0.662 & 0.464 & 40\% & \rev{40\%} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.54\textwidth}
+\centering
+\caption{Best-of-3 accuracy on LIBERO-Object\rev{, all ten tasks and corrected labels}.}
+\label{tab:selection}\vspace{2pt}
+\begin{tabular}{lccc}
+\toprule
+Judge & Gross & Near & Kept \\
+\midrule
+DINOv2 goal-distance        & \rev{0.935} & \rev{0.760} & \rev{71\%} \\
+SigLIP goal-distance        & \rev{0.882} & \rev{0.735} & \rev{73\%} \\
+RoboReward-8B (our prompt)  & \rev{0.828} & \rev{0.584} & \rev{51\%} \\
+TOPReward                   & \rev{0.839} & \rev{0.403} & \rev{14\%} \\
+Qwen3-VL-8B                 & \rev{0.833} & \rev{0.452} & \rev{24\%} \\
+RoboReward-8B (as released) & \rev{0.817} & \rev{0.495} & \rev{33\%} \\
+Qwen2.5-VL-7B               & \rev{0.844} & \rev{0.336} & \rev{1\%} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:bon} averages over the judges of Figure~\ref{fig:h1} that pass
+the functionality screen on each suite, apart from \rev{the API judges, which
+Appendix~\ref{app:revision} reports separately}. Kept is computed from these means, and the LIBERO-Long rows use
+the earlier six-task pools \rev{and the submission's labels}. Figure~\ref{fig:bon} in Appendix~\ref{app:figures} shows each
+judge \rev{as submitted}. On average, near-misses cost judges part of their advantage on every suite, \rev{about
+half on LIBERO-Spatial, three fifths on LIBERO-Object, a third on LIBERO-Goal} and more than half on
+LIBERO-Long. \rev{The loss also depends on the push. Across other directions and
+timings it spans 23--89\%, against 30--73\% at baseline on the same instances,
+and for GPT-5.5, Claude and Gemini it is 36--93\%.} Table~\ref{tab:selection}
+shows that how well a judge selects against gross failures does not carry over
+to near-misses. Both published reward models lose most of their advantage on
+LIBERO-Object, and Qwen2.5-VL-7B picks the success about \rev{84\%} of the time
+against gross failures but no more often than random choice against
+near-misses. A control judge with equal skill in both bands shows no
+significant loss (Appendix~\ref{app:figures}). The encoders also hold up in
+selection. On ten LIBERO-Long tasks with geometric failures, SigLIP goal-distance picks the success from near-miss pools more
+often than every VLM judge, significantly more often than Qwen3-VL-8B and
+Qwen2.5-VL-7B, and no VLM judge selects significantly better than it
+(Appendix~\ref{app:figures}).
+
+\section{\rev{Judge Scores Fall with Displacement}}
+\label{sec:h2}
+
+A judge can do badly on near-misses for two reasons. It may check the success
+condition but miss small violations, or it may score something that only tends
+to go with success, such as how far the object moved. Successes and failures
+alone cannot tell these apart, because every failure also shows the larger
+visual change, but the perturbed rollouts that still succeed can. On
+LIBERO-Spatial, 157 such rollouts leave the object a median of 1.98\,cm from
+its goal and still satisfy the success condition. We call the drop from an unperturbed rollout's score to the
+score of its perturbed but successful version the penalty. \rev{A penalty shows that a judge's score falls with displacement. It does not
+show that the judge ignores completion, because a judge that does not know where the
+threshold lies should also lower its score as the object nears it.}
+
+\paragraph{The same control across judges and suites.}
+Across the five VLM judges on the suites where each passes the screen, the
+penalty is positive for 19 of 23 judge--suite pairs, significant for 9 and never
+significantly negative. Penalties are largest on LIBERO-Spatial and LIBERO-Goal, reaching
+$+0.103$ for TOPReward on LIBERO-Spatial, because their goal regions are small
+enough that a centimeter of displacement is easy to see. On LIBERO-Object, where
+the displaced object still sits visibly inside its basket, only one judge shows
+a significant penalty. The resolution curves show the same split. At $0.75$
+times the boundary, where rollouts still succeed, every functional judge on
+LIBERO-Spatial tells these rollouts from unperturbed successes with AUROC
+between 0.60 and 0.69, while the VLM judges on LIBERO-Object stay between 0.45
+and 0.59. \rev{Under corrected labels the penalty is significant in 8 of 13
+judge--suite pairs for these judges, all on LIBERO-Spatial and LIBERO-Goal, and
+in only 1 of 18 cells for GPT-5.5, Claude and Gemini.} Judges also prefer some successes to others. When choosing among
+verified successes, all five VLM judges pick placements 0.21 to 0.31\,cm closer
+to the goal center than random choice, significantly so for all five\rev{,
+which is also what a judge unsure of the threshold would do. People give no
+clearer reference. On the same frames they separate untouched from pushed
+successes at AUROC 0.53, 0.55 and 0.61, with intervals that include 0.5,
+against 0.56, 0.53 and 0.57 for the judges}.
+
+\paragraph{\rev{A step at the threshold.}}
+\rev{Comparing failures with successes equally far from the goal
+(Appendix~\ref{app:h2}) is not possible under corrected labels, because ending
+within 3\,cm decides the LIBERO-Spatial label in 98.6--100\% of rollouts per
+task.
+Instead we ask whether a judge's score steps down at the threshold, as it
+should if the judge knows where it is. On LIBERO-Spatial we fit each judge's
+score within instance, with a separate distance slope on each side of 3\,cm.
+One of 10 functional judges has a significant step (Qwen3-VL-8B, $+0.024$).
+Steps larger than about 25--40\% of a judge's success-to-gross drop are
+ruled out, and smaller ones remain possible. On LIBERO-Object distance and
+completion change together, so the 6 of 12 judges that step at the boundary
+there cannot be credited with reading completion. Stating each task's
+tolerance in the prompt barely changes near-miss AUROC ($-0.11$ to $+0.04$
+over 23 judge--suite cells).
+Part of the gap is visibility. When near and gross failures are matched within
+task on how far the object moves in the image, the mean gap falls from 0.19,
+0.20 and 0.11 to 0.08, 0.14 and 0.03 (Appendix~\ref{app:revision}).}
+
+\subsection{The Task Dominates Benchmark Scores}
+\label{sec:task}
+
+If judges respond to how much the image changes, then how hard a task's
+near-misses are should depend more on the task than on the judge. We scored all
+14 single-stage tasks with every judge in Figure~\ref{fig:h1} except GPT-5.5
+and split the variance in near-miss AUROC between tasks and judges. The task
+accounts for 41\% of it and the judge for only 6\%
+(Figure~\ref{fig:taskvar}). \rev{With all 27 single-stage tasks that have
+enough near-misses and corrected labels, the shares are 43\% and 4\%, or 40\%
+and 5\% with the API judges added.} The same object can be easy or hard depending on
+where it goes. The judges struggle to tell whether the cream cheese reached the
+basket, with a mean AUROC of 0.456, but not whether it reached the bowl, at
+0.893. \rev{This dominance does not hold inside every suite. The ratio of task
+to judge variance is 0.9 on LIBERO-Spatial, 1.2 on LIBERO-Object and 4.3 on
+LIBERO-Goal, because judges' advantages reverse across suites and largely
+cancel over all tasks.} A benchmark's score \rev{still} depends
+heavily on which tasks it includes.
+
+We also tried to predict which tasks are hard from seven simple measurements of each task, such as how large the object and goal appear in the image and how far
+a near-miss leaves the object from its goal. None of them predicts a task's mean
+near-miss AUROC across the 14 tasks after Holm correction. The closest is how
+much the image changes on a near-miss, the measurement the displacement account
+points to, and tasks where it changes more are easier ($\rho = 0.446$), but
+with 14 tasks this is far from significant, so for now difficulty has to be
+measured on each task.
+
+\subsection{\rev{Fine-Tuning Does Not Transfer Reliably}}
+\label{sec:repair}
+
+Because boundary bisection produces labeled near-misses, it can also test
+whether judges miss near-misses simply because they never see any in training.
+We fine-tune Qwen2.5-VL-7B with LoRA on generated failures, following the
+augmentation recipe of RoboReward \citep{roboreward2026} but with our labels. It
+trains on some tasks of LIBERO-Spatial, LIBERO-Goal and LIBERO-Long and is tested
+on the remaining tasks of those suites and on LIBERO-Object, which it never sees.
+We train one version on binary success labels and one on labels calibrated to
+each rollout's boundary multiple, and fixed the split, the hyperparameters and
+the criteria for success before training.
+
+Fine-tuning raises near AUROC on the held-out tasks from 0.563 to
+0.736 with binary labels ($+0.173$, 95\% CI $[+0.10, +0.25]$) and from 0.589 to
+0.745 with calibrated labels ($+0.155$, $[+0.10, +0.20]$; Table~\ref{tab:repair} and
+Figure~\ref{fig:repairfig}). Near-band best-of-3
+accuracy rises from 0.512 to 0.726 and from 0.558 to 0.755, roughly doubling the
+advantage over random choice, and the binary judge's resolution improves from
+$4.0\times$ to $1.35\times$ the boundary (Figure~\ref{fig:resolution}).
+
+\rev{The tuned judge's scores still fall with displacement.} A criterion fixed before training
+required near AUROC to improve more than gross AUROC, but gross AUROC improves as
+much with binary labels and more with calibrated ones, and the tuned judge
+penalizes perturbed successes more than the base judge does, even on training
+tasks where the labels called them successes (Appendix~\ref{app:resolution}). On
+LIBERO-Object, which it never saw, gross AUROC rises by 0.09 to 0.17 while the
+near-miss gain is $+0.052$ ($[-0.01, +0.12]$) with binary labels and $+0.013$
+($[-0.05, +0.08]$) with calibrated ones, and the untrained DINOv2 goal-distance
+judge still beats both tuned judges there. \rev{One unseen suite and one seed
+cannot support a transfer claim, so we added a second split with
+LIBERO-Goal unseen and trained three seeds per condition. Gains on held-out
+tasks of the trained suites are stable ($+0.17$ to $+0.29$, with every seed's
+interval above zero). Transfer is not stable, with $+0.11$ and $+0.08$ on unseen
+LIBERO-Object (3 and 2 of 3 seeds above zero) but $-0.05$ on unseen
+LIBERO-Goal (0 of 3). Fine-tuning therefore does not transfer reliably}, so a practitioner should bisect and fine-tune on the
+tasks they deploy on and keep the encoder baseline elsewhere.
+
+\section{Recommendations for Benchmark Design}
+\label{sec:implications}
+
+We make four recommendations for reward-model benchmarks.
+{\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}\setlength{\leftmargini}{1.5em}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+  \item \textbf{Report near-miss accuracy separately}, since an aggregate hides
+    the setting where reward models are used. Qwen2.5-VL-7B keeps \rev{almost} none of its
+    selection advantage on LIBERO-Object near-misses but still picks correctly
+    \rev{84\%} of the time against gross failures (\S\ref{sec:selection}).
+  \item \textbf{Report accuracy by measured task difficulty}, using one
+    bisection per instance, since a score over a fixed set of tasks depends
+    mostly on which tasks are in it (\S\ref{sec:task}).
+  \item \textbf{Screen judges on gross failures} and report their score
+    ranges, since a judge at chance on gross failures is not judging and its
+    near-miss AUROC is noise.
+  \item \textbf{Include a pretrained-encoder baseline}. Goal-image distance
+    under a frozen encoder matches or beats a purpose-trained 8B reward model
+    on the harder suites and is the only kind of judge to reach an AUROC of 0.75
+    on long-horizon tasks, so without it a benchmark cannot show that the
+    language model helps.
+\end{enumerate}}
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\paragraph{Judge lineage.}
+Most open-weight judges are Qwen-related, because only one of four non-Qwen
+\rev{open-weight} families, Pixtral-12B, passes the screen, and only on some suites. \rev{GPT-5.5, Claude
+Opus~5.5 and Gemini~4 Argon are functional in all 18 judge--prompt--suite
+cells and show the gap in each. Among these three models the task explains 72\% of
+the variance in near-miss AUROC and the judge 5\%}, so the weakness is not
+specific to Qwen or to open weights. \rev{The penalty on pushed successes
+is different. It is significant in 8 of 13 judge--suite pairs for the
+Qwen-based judges and in 1 of 18 cells for these three models, so that
+result is shown mainly for the Qwen family.}
+
+\paragraph{Mechanism across tasks.}
+Our evidence that \rev{judge scores fall with displacement} comes from comparing rollouts of
+the same instance. If a judge simply read how many centimeters the object
+moved, its scores would line up across tasks when plotted against centimeters.
+An exploratory test finds this for no judge, and each task follows its own
+curve (Appendix~\ref{app:resolution}). This fits the task dominance of
+\S\ref{sec:task}, and suggests that judges respond to how visible a
+displacement is, which differs from task to task, rather than to its size.
+
+\paragraph{Simulation and scope.}
+Both simulators are built on MuJoCo, so every image the judges see is rendered
+rather than real. This matters most for judges trained on real robots. RoboReward-8B is near chance on LIBERO-Spatial, which suggests that part of
+what we measure for such judges is the difference between simulated and real
+images. Our Meta-World replication rests on the pretrained encoders alone,
+because the VLM judges barely work there even on gross failures. \rev{Every
+finding here is for simulated scenes, including the OpenVLA rollouts, and a
+real-robot test is the main open question. The human study has four raters.} Finally, best-of-$N$
+selection draws from a fixed pool of rollouts rather than from a policy that
+learns from the judge's choices. Finding the success boundaries on a real robot
+and closing the loop with a policy trained on judge scores are the natural next
+steps.
+
+\paragraph{\rev{Labels and replays.}}
+\rev{Replays are not exact. On LIBERO-Spatial and LIBERO-Goal each reset
+re-samples fixture positions by up to 2.6\,cm (Appendix~\ref{app:revision}), so corrected labels
+rest on stored final distance where a replay does not reproduce. With the scene held fixed, success is monotone in the push for 79\%
+of swept instances, and LIBERO-Goal is the weakest suite. LIBERO-Long keeps the submission's labels.
+On the 31 instances that can still be replayed, the structural gap is not
+confirmed (Appendix~\ref{app:checks}).}
+
+\section{Conclusion}
+
+Reward models for robot manipulation are usually tested on failures that are 
+easy to spot, but a competent policy mostly only fails by small margins. We construct 
+these failures directly for each task by finding how far the object can be moved before 
+the task stops counting as complete. The failures are placed just past that boundary 
+and far beyond it. Every functional judge we test finds the near-misses harder\rev{, and on two of
+three suites people see near-misses that the judges miss. Judges' scores fall as the object moves away
+from where it should be, even for rollouts that still succeed, but we could not separate this from
+uncertainty about where the threshold lies. Near-miss accuracy depends strongly on the task, partially completed
+two-part goals fool every VLM judge, and fine-tuning on near-misses does not transfer reliably
+to an unseen suite.} The effects are seen downstream, since
+when a judge picks the best of several rollouts, near-misses erase on average \rev{30--61\%}
+of its advantage over random choice, depending on the suite. Benchmarks can catch this by 
+reporting near-miss accuracy separately and by measured difficulty, which our released 
+construction makes cheap.
+
+\subsubsection*{Acknowledgments}
+
+\pending{funding and thanks}
+
+\subsubsection*{Reproducibility Statement}
+
+All experiments are reproducible from the released repository
+(\url{https://github.com/Keviny2007/nearmiss}). Judge scores are
+cached per trajectory and judge, analyses are deterministic given a seed, and
+every number in this paper is generated into a machine-readable file rather
+than transcribed. Each estimator has known-answer tests that plant a known
+effect, including the null, and require the estimator to recover it. The
+primary metric, thresholds and exclusions were fixed and committed before the
+relevant experiments ran, with one amendment recorded before any affected
+result existed and one gate, also fixed in advance, that failed and is reported
+as failed. \rev{Analyses added in revision were run after the reviews. The exclusions fixed in advance included non-deterministic replays,
+and we did not apply that one at submission. Appendix~\ref{app:revision} reports this
+deviation and both label corrections.}
+
+\subsubsection*{\rev{Ethics Statement}}
+
+\rev{In the labeling study (Appendix~\ref{app:human}), four independent
+raters watched simulated robot episodes and said
+whether the robot completed its task. Raters were not paid. The labeling page
+told them what the task involved and how long it takes, and that they could
+stop and resume at any time. It recorded an anonymous code, the ratings,
+response times, the time of each answer, how often each clip was played, the
+browser window size and pixel ratio, and the browser's version string. It
+collected no names, contact details or other personal information, and the
+released files identify raters by code only. The task showed only simulated
+scenes and posed no foreseeable risk. Because the task posed minimal risk and
+collected no personal information, we did not seek review by an institutional
+review board.}
+
+\subsubsection*{AI Use Statement}
+
+Large language model assistants were used to draft and refactor analysis code,
+generate tables and figures from committed result files, and edit prose. Every
+reported number is produced by scripts in the repository from committed data,
+and the authors verified all claims, citations and numbers.
+
+\bibliographystyle{iclr2027_conference}
+\bibliography{refs,refs_extra}
+
+
+\clearpage
+\appendix
+% Appendix pages hold floats without text: pack them at the top instead of
+% stretching the gaps, and let short pages end early.
+\raggedbottom
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\input{tables/appendix_macros}
+
+\section{The Constructed Judge Ladder}
+\label{app:ladder}
+
+This appendix collects the \AppRungCount{} judge configurations we built on
+LIBERO-Spatial, which we call the ladder. We built it to test whether a judge's
+near-miss accuracy predicts how well it selects rollouts beyond what its
+gross-failure accuracy already predicts, a test that needs judges whose near and
+gross AUROC vary independently. Table~\ref{tab:app-ladder} lists every
+configuration, including deliberately degraded ones and ones at chance. The
+published reward models and the later judges from other model families are
+separate experiments and are not part of the ladder.
+
+\paragraph{Construction and estimator.}
+The baseline configuration samples eight frames uniformly, uses a graded prompt
+and keeps the native resolution. The other configurations change the model
+size, the prompt, the number or order of frames, the resolution, whether a goal
+image is given, or a crop around the goal region, and one sees only the final
+frame. The encoders compare the final frame with a goal image taken from another
+successful instance of the same task, and the goal-conditioned VLMs receive the
+same image. The goal image never comes from the instance being scored, which
+fixes an earlier leak described in Appendix~\ref{app:failures}. As in the main
+text, failures at most $\AppNearMax\times$ the boundary form the near band and
+those at least $\AppGrossMin\times$ form the gross band, and each failure is
+compared with the unperturbed success of its own instance. A success can
+therefore enter the AUROC several times, so $n$ counts distinct instances rather
+than independent rollouts, and the estimates are descriptive. The table also
+gives each configuration's score range and standard deviation.
+
+\input{tables/appendix_ladder}
+
+\paragraph{The goal-region crop.}
+A crop is a square window around the goal whose side is a fraction of the
+frame's shorter side. We find the goal once per instance by comparing the
+successful rollout with the other rollouts of the same instance. The changes
+they all share mark where the object was picked up, and removing those from the
+success's changes leaves the goal region, or, if too little is left, the window
+falls back to all of the success's changes. The window is the same for every
+rollout of an instance and is applied to both the rollout and the goal image, so
+it tells the judge where the goal is, and we report it as such. We expected a
+tight crop to make a judge better at near-misses than at gross failures, since a
+synthetic test showed that a pixel distance saturates once the object leaves a
+tight window. The encoders did not behave this way. A moderate DINOv2 crop
+improves both bands and tighter crops lower both (Table~\ref{tab:app-crop}).
+The synthetic test checks the estimator, not how an encoder represents an
+enlarged crop from a new visual domain, so this is a failed prediction about the
+encoders rather than a failed test.
+
+\input{tables/appendix_crop}
+
+\paragraph{What the ladder allows.}
+Across all \AppRungCount{} configurations, near and gross AUROC correlate at
+$\rho = \AppRhoAll$, above the cutoff of \AppGate{} fixed in advance, so the
+ladder cannot support the planned test (Table~\ref{tab:app-gate}). The
+\AppUnaidedCount{} configurations with neither a goal image nor a crop correlate
+even more strongly, at $\rho = \AppRhoUnaided$, and an earlier subset chosen by
+configuration name, which also kept the VLM crops without a goal image, gives
+$\rho = \AppHistoricalRho$ over \AppHistoricalUnaided{}. None of the
+configurations we built is better at near-misses than its gross accuracy
+predicts, although such a judge might exist outside this construction.
+
+\input{tables/appendix_gate}
+
+\section{Per-Task Discrimination Across Suites}
+\label{app:tasks}
+
+The tables below break the results of \S\ref{sec:h1} down by task for
+LIBERO-Spatial, LIBERO-Object, LIBERO-Goal and the geometric and structural
+LIBERO-Long failures, the last two on the full ten-task replication.
+
+\paragraph{Coverage and functionality.}
+The judges are those of the main text, the rubric-prompted configurations,
+SmolVLM2, and GPT-5.5 on the suites where it was run. Table~\ref{tab:app-screen}
+applies the main text's screen within each suite, which requires a gross AUROC
+of at least \AppFunctionalMin{} pooled over the suite's tasks. A judge that fails
+the screen is limited by transfer or by how its score is read out, which says
+nothing about its near-miss ability, and because the screen is applied per suite
+rather than per task, no task is dropped for its AUROC. AUROC depends only on the
+order of the scores, so a judge whose scores barely vary can still reach an
+ordinary-looking AUROC, and the tables therefore give each judge's score range
+next to its AUROC.
+
+\paragraph{Estimators.}
+Per-task near AUROC uses the estimator of \S\ref{sec:task} and needs at least
+\AppMinTaskNear{} near-miss failures, and gross AUROC pairs each failure with the
+success of its own instance, as in Appendix~\ref{app:ladder}. A dash marks a
+task with too few near-misses or no gross failures, and every task in the pool is
+kept. The per-task values are descriptive, with no claim of significance for any
+single task, and the score ranges cover all scored rollouts of the task. GPT-5.5
+scores are parsed from its text answers, and rollouts whose answer could not be
+parsed are dropped. Its AUROCs compare all distinct successes with the failures
+in each band, as in its original analysis, rather than pairing each failure with
+its own success, so they share the band definitions but weight successes
+differently.
+
+\paragraph{Sensitivity of the task decomposition (\S\ref{sec:task}).}
+Over the 14 single-stage tasks and the seven judges of \S\ref{sec:task}, task
+variance is $7.1$ times judge variance, and adding the long-horizon suites
+raises this to $14$ to $19$ times. The grid needs a score from every judge on
+every task, so it keeps RoboReward-8B on LIBERO-Spatial, where both of its
+prompts fail the screen. Leaving it out gives 48\% task and 7\% judge variance.
+Adding the rubric-prompted Qwen2.5-VL-7B and Pixtral-12B spreads the judges
+further apart and lowers the ratio to $2.0$ times, or $1.1$ times when a judge
+that fails the screen is also included. Most of the VLM judges descend from
+Qwen, which may understate judge variance. GPT-5.5, from a different family, is
+scored only on LIBERO-Spatial and LIBERO-Object, so it cannot enter the grid,
+but its near-miss AUROC falls below every functional judge on LIBERO-Spatial
+and within their range on LIBERO-Object.
+
+\input{tables/appendix_screen}
+\input{tables/appendix_tasks_libero_spatial}
+\input{tables/appendix_tasks_libero_object}
+\input{tables/appendix_tasks_libero_goal}
+\input{tables/appendix_tasks_libero_10}
+\input{tables/appendix_tasks_libero_10_trunc}
+
+\section{The Frame-Budget Control}
+\label{app:frames}
+
+Table~\ref{tab:app-frames} compares \AppFrameBase{} and \AppFrameExpanded{}
+frames for four VLM judges on both LIBERO-Long failure families. Each pair
+scores the same rollouts with the same model and prompt and changes only the
+number of frames. These are the six-task pilot pools behind the control in
+\S\ref{sec:long}, not the ten-task replication of Appendix~\ref{app:tasks}. The
+changes go both ways, from $-0.051$ to \AppMaxFrameGain{}, depending on the judge
+and the failure family, and no judge moves far from chance. The largest gain is
+on gross failures for Qwen2.5-VL-7B with the binary prompt on structural
+failures. The differences are descriptive rather than significance tests.
+Sixteen frames is the most we stored for each rollout, so a larger budget would
+need new rollouts, and we cannot rule out that one would help.
+
+\input{tables/appendix_frames}
+
+\section{Measurement Failures and Their Detection}
+\label{app:failures}
+
+The answer-mass guard of \S\ref{sec:method} matters. Two earlier versions of our
+pipeline produced plausible curves while putting under 1\% of the probability on
+the answer tokens, and two models we tried answer a yes-or-no question with
+digits, so a pipeline that computes $P(\text{Yes})/(P(\text{Yes})+P(\text{No}))$
+would have reported a confident score read from about 11\% of the probability.
+Table~\ref{tab:app-failures} lists the \AppFailureCount{} failures of our
+measurement or estimators that we found during the project and how each was
+detected. Digit answers from different model families count as one failure, and
+changes to our conclusions after adding models or tasks are not counted. Not
+every failure was caught by a known-answer test. Some were found by checking the
+probability on the answer tokens, by auditing task identity or by looking at the
+frames, and for the early failures the tests now in the repository were written
+afterwards.
+
+\input{tables/appendix_failures}
+
+The goal-image leak is the one failure whose scores we kept from before and
+after the fix. Table~\ref{tab:app-leakage} shows that fixing it lowered the
+encoders' near AUROC by 0.03 to 0.04 and barely changed their gross AUROC, and
+every ladder table uses the fixed scores. Two other results are not failures in
+this sense. The crop prediction of Appendix~\ref{app:ladder} failed although its
+synthetic test passed, and fluctuations in the selection null are expected as
+long as their intervals cover the planted null.
+
+\input{tables/appendix_leakage}
+
+\section{Controls and Regressions for Section~\ref{sec:h2}}
+\label{app:h2}
+
+These tables expand \S\ref{sec:h2}. They cover every judge we ran the control
+on, seven VLM judges including the rubric-prompted Qwen2.5-VL-7B and
+Pixtral-12B, on all five suites, with the long-horizon suites taken from the
+six-task pilot pools. At the time we admitted a judge by its mean AUROC for
+successes against all failures over the single-stage suites, not by the
+per-suite gross-failure screen of the main text, so a cell here does not mean
+that its judge passes the screen on that suite. Over these 35 cells the penalty
+is positive in \AppHtwoPositive{} and significantly positive in
+\AppHtwoSignificant{} (Table~\ref{tab:app-h2-counts}). The main text counts
+only the five core VLM judges on the suites where each passes the screen, which
+gives 19 positive and 9 significant out of 23.
+
+\paragraph{Still-successful control.}
+For each perturbed rollout that still succeeds, the penalty is the score of its
+unperturbed rollout minus its own score, and each cell averages these
+penalties. A positive value means the judge marks down a perturbation that
+leaves the task solved. The bootstrap resamples whole instances rather than
+single rollouts, since the controls from one instance are not independent.
+Table~\ref{tab:app-h2-controls} lists every cell, including the negative
+estimates and those whose intervals cross zero.
+
+\paragraph{Regression at matched distance from the goal.}
+This regression asks whether a failure costs more than a success that left the
+object equally far from its goal. Successes and failures mostly occupy
+different distance ranges, so a fit over all rollouts would show a drop at the
+boundary for any judge that only tracks distance. We therefore keep the range
+where both occur and fit the score drop jointly to distance from the goal and a
+failure indicator, with an intercept. The failure indicator is not
+standardized, so its coefficient is in score units. Simply comparing mean drops
+within the range is not enough, because on a simulated judge that reads only
+appearance it still produces an apparent failure effect of $+0.026$. The range
+is fixed from the full sample during the bootstrap. The distance can be
+measured only for tasks that place an object at a target. This covers every
+rollout on LIBERO-Spatial and LIBERO-Object but only some on LIBERO-Goal and
+the long-horizon suites, and on LIBERO-Goal no range contains both successes
+and failures. Table~\ref{tab:app-h2-matched} gives the coverage, the range
+and the number of successes and failures inside it. An interval covering zero
+does not show that a judge ignores the outcome, especially where few successes
+fall inside the range.
+
+All intervals use \AppBootstrap{} bootstrap resamples and the
+\AppCILower{}th and \AppCIUpper{}th percentiles. Cells share instances across
+judges, and the two long-horizon suites share instances with each other, so the
+intervals are not simultaneous and their signs are not independent tests.
+
+\input{tables/appendix_h2_counts}
+\input{tables/appendix_h2_controls}
+\input{tables/appendix_h2_matched}
+
+\paragraph{First analysis of Qwen2.5-VL-7B on LIBERO-Spatial.}
+Our first version of this analysis used Qwen2.5-VL-7B with a graded and a
+binary prompt on LIBERO-Spatial. It fitted each rollout's score to distance and
+failure over the whole range, with both predictors standardized
+(Table~\ref{tab:app-h2-original}). This fit is confounded in the way described
+above, and its coefficients are not on the same scale as the matched fit, so
+we report it only for completeness. Table~\ref{tab:app-h2-original-matched}
+reruns the matched fit on the same scores. The same analysis also regressed
+the score drop on the visual change measured by DINOv2 and SigLIP embeddings
+and on the outcome (Table~\ref{tab:app-h2-encoders}). Visual change explains
+more of the variance than the outcome in three of the four fits, the exception
+being the binary prompt with DINOv2. These encoder fits exist only for
+LIBERO-Spatial.
+
+\input{tables/appendix_h2_original}
+\input{tables/appendix_h2_original_matched}
+\input{tables/appendix_h2_encoders}
+
+
+\section{Resolution Curves and the Cross-Task Collapse Test}
+\label{app:resolution}
+
+\paragraph{Estimator.}
+For each judge on each suite, the failures at a given boundary multiple are
+compared with the unperturbed successes of the same instances. A multiple with
+fewer than 8 such instances is drawn in the curves but not used for the
+threshold. The AUROC is smoothed across multiples by isotonic regression, and
+$r^\ast_\theta$ is the smallest multiple at which the smoothed curve reaches
+$\theta$, or NR if it does not by $4\times$. Intervals are the 2.5th and 97.5th
+percentiles over 1{,}000 bootstraps of whole instances. The still-successful
+branch is built the same way from perturbed rollouts that still succeed and is
+read at $0.75\times$. VLM judges appear only on the suites where they pass the
+screen, while the two encoders are always shown. The long-horizon suites use
+the six-task pilot pools.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/resolution_curves.pdf}
+\end{center}
+\caption{Resolution curves on every suite and for the repaired judge on held-out
+tasks, drawn as in Figure~\ref{fig:resolution}. Dashed curves compare each
+success with its perturbed version that still succeeds.}
+\label{fig:resolution_all}
+\end{figure}
+
+\begin{table}[h]
+\caption{Resolution at two thresholds and the still-successful AUROC at
+$0.75\times$ for every judge that passes the screen on each suite.}
+\label{tab:rstar_all}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{tables/appendix_resolution}
+\end{center}
+\end{table}
+
+\paragraph{Repair on held-out tasks.}
+The fine-tuned judge of \S\ref{sec:repair} was trained on LIBERO-Spatial tasks
+0 and 2 and on tasks 0, 2, 3, 5, 6, 8 and 9 of LIBERO-Goal and LIBERO-Long.
+Table~\ref{tab:repair_res} compares the base and tuned judges on the remaining
+tasks of those suites, pooled and per suite, and on LIBERO-Object, which was
+never used in training. The last rows give the still-successful AUROC on the
+training tasks themselves. There the binary labels marked perturbed successes
+as successes, so a penalty on them means the judge learned to read how far the
+object moved rather than the label. On the held-out LIBERO-Goal tasks each
+failure multiple has at most six instances, too few for a threshold, and the
+control has five.
+
+\begin{table}[h]
+\caption{Resolution and still-successful AUROC of the repaired judge before and
+after fine-tuning.}
+\label{tab:repair_res}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{tables/appendix_resolution_repair}
+\end{center}
+\end{table}
+
+\paragraph{Cross-task collapse test.}
+A judge that reads only how far the object moved should score every task the
+same way at the same distance in centimeters, so its per-task curves should
+line up when plotted against centimeters and spread out when plotted against
+boundary multiples. A judge that checks the success condition should do the
+reverse. Within LIBERO-Spatial the two axes are nearly proportional, because
+objects at the boundary end 3.2 to 3.6\,cm from their goal on every task. We
+therefore pool the placement suites LIBERO-Spatial, LIBERO-Object and
+Meta-World, where that distance ranges from 3.2 to 7.9\,cm. Each task's curve
+of mean score is rescaled to 0 at its successes and 1 at $4\times$. On each
+axis we fit a monotone curve to all tasks but one and use it to predict the
+held-out task. The statistic $D$ is the prediction error on the multiple axis
+minus that on the centimeter axis, so $D > 0$ favors the distance reader. We
+bootstrap instances 1{,}000 times and compare against 999 random reassignments
+of tasks to their centimeter scales. Synthetic judges that read only distance
+or only the success condition, on tasks with boundaries of 4, 7 and 9\,cm,
+give the expected answers. On the real judges (Table~\ref{tab:loto}) the
+distance prediction holds for none, fails for three and is inconclusive for
+the rest, including all four repaired judges.
+
+The test has two limits, so we treat it as exploratory. Rescaling uses the
+held-out task's own endpoints and can remove its physical scale even for a
+judge that reads distance linearly. When a judge scores successes and
+$4\times$ failures almost the same, the rescaling also inflates the errors,
+which is why some judges have very large errors in Table~\ref{tab:loto}.
+Without rescaling, each task keeps its own baseline and the curves do not line
+up on either axis. The result agrees with \S\ref{sec:task}, where judges do not
+share one response to distance across tasks. The claim of \S\ref{sec:h2} rests
+on the within-instance controls, not on this test.
+
+\begin{table}[h]
+\caption{Leave-one-task-out collapse test on the pooled placement suites, with
+$D = \mathrm{MSE}_\text{multiple} - \mathrm{MSE}_\text{cm}$. The prediction fails
+when the bootstrap interval lies below zero and holds when it lies above. All
+judges with scores on these suites are included, whether or not they pass the
+screen.}
+\label{tab:loto}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{tables/appendix_resolution_loto}
+\end{center}
+\end{table}
+
+\section{Additional Figures and Tables}
+\label{app:figures}
+
+\begin{table}[h]
+\caption{The AUROC values of Figure~\ref{fig:h1} for successes against near-miss
+and gross failures. Long-geo and Long-str are LIBERO-Long with geometric and
+structural failures, on the ten-task replication. $^\dagger$At chance on both
+bands, which we attribute to its real-robot training data.
+$^\ddagger$Parsed from text, because the API returns no log probabilities.}
+\label{tab:h1}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{2}{c}{Spatial} & \multicolumn{2}{c}{Object} & \multicolumn{2}{c}{Goal} & \multicolumn{2}{c}{Long-geo} & \multicolumn{2}{c}{Long-str} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Judge & Near & Gross & Near & Gross & Near & Gross & Near & Gross & Near & Gross \\
+\midrule
+RoboReward-8B (as released) & 0.539$^\dagger$ & 0.515$^\dagger$ & 0.655 & 0.873 & 0.677 & 0.725 & 0.539 & 0.616 & 0.531 & 0.585 \\
+RoboReward-8B (our prompt)  & 0.570$^\dagger$ & 0.534$^\dagger$ & 0.744 & 0.954 & 0.690 & 0.738 & 0.549 & 0.632 & 0.537 & 0.587 \\
+TOPReward                   & 0.814 & 0.878 & 0.585 & 0.878 & 0.686 & 0.783 & 0.555 & 0.663 & 0.548 & 0.639 \\
+Qwen3-VL-8B                 & 0.819 & 0.901 & 0.613 & 0.894 & 0.733 & 0.821 & 0.556 & 0.659 & 0.528 & 0.607 \\
+Qwen2.5-VL-7B               & 0.753 & 0.852 & \textbf{0.477} & 0.865 & 0.665 & 0.699 & 0.569 & 0.637 & 0.513 & 0.569 \\
+GPT-5.5 (graded)$^\ddagger$ & 0.598 & 0.880 & 0.620 & 0.889 & --- & --- & --- & --- & --- & --- \\
+GPT-5.5 (binary)$^\ddagger$ & 0.492 & 0.634 & 0.702 & 0.945 & --- & --- & --- & --- & --- & --- \\
+\midrule
+DINOv2 goal-distance        & 0.719 & 0.944 & 0.771 & 0.964 & 0.715 & 0.923 & \textbf{0.723} & \textbf{0.929} & 0.602 & 0.823 \\
+SigLIP goal-distance        & 0.691 & 0.852 & 0.741 & 0.929 & 0.693 & 0.864 & 0.683 & 0.915 & 0.577 & 0.802 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/task_variance.pdf}
+\end{center}
+\caption{Near-miss AUROC of the seven judges of \S\ref{sec:task} on the 14
+single-stage tasks with at least eight near-miss failures, ordered by task
+mean. Gray bars span the judges on each task, and the right column names the
+suite. The dashed line is the single number an aggregate benchmark reports.}
+\label{fig:taskvar}
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/task_scatter.pdf}
+\end{center}
+\caption{The grid of Figure~\ref{fig:taskvar} as gross against near-miss AUROC,
+one point per task and judge. Points below the diagonal are tasks where
+near-misses are harder than gross failures. Tasks with fewer than eight
+failures in either band are left out.}
+\label{fig:taskscatter}
+\end{figure}
+
+\begin{table}[h]
+\caption{Where each benchmark's negatives come from and what it can measure.
+\emph{Sim.\ label} means a simulator predicate assigns the label, and
+\emph{Per-inst.\ boundary} means failures are placed relative to each
+instance's own boundary. \emph{Still-succ.\ control} means perturbed rollouts
+that still succeed are kept as controls, \emph{Pretrained encoder} means a
+goal-distance baseline is reported, \emph{BoN cost} means selection is
+measured separately for near and gross failures, and \emph{Task var.} means
+task variance is compared with judge variance. A question mark marks a
+property the paper does not state.}
+\label{tab:related}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccccc}
+\toprule
+& & Sim. & Per-inst. & Still-succ. & Pretrained & BoN & Task \\
+Work & Negatives from & label & boundary & control & encoder & cost & var. \\
+\midrule
+RoboReward \citeyearpar{roboreward2026} & relabel + clip      & n            & n & n & n & n & n \\
+Robo-Dopamine \citeyearpar{tan2025robodopamine} & not stated          & ?            & n & n & n & n & n \\
+Sudhakar et al.\ \citeyearpar{sudhakar2026robotcritics} & policy rollouts & part.$^\dagger$ & n & n & n & n & n \\
+FailBench \citeyearpar{navasardyan2026failbench} & public corpora      & ?            & n & n & n & n & n$^\ddagger$ \\
+GE-Sim 2.0 \citeyearpar{qiu2026gesim2} & generated video     & y$^{*}$      & n & n & n & n & n \\
+\midrule
+This paper                                 & predicate bisection & y            & y & y & y & y & y \\
+\bottomrule
+\end{tabular}
+\end{center}
+$^{*}$ A learned judge on generated video, not a physics predicate.
+\quad $^\dagger$ RoboCasa rollouts are scored by the simulator, but the LBM and
+real-arm evaluations are not. \quad $^\ddagger$ Groups tasks by the visual
+evidence they need, but does not separate task from judge variance.
+\end{table}
+
+\paragraph{Selection estimator (\S\ref{sec:selection}).}
+The probability of picking the success is computed exactly over every pair of
+distractors, with ties split so that a constant judge scores $1/3$. The
+bootstrap resamples instances and uses the same resample for both bands. A
+simulated judge with the same skill on both bands still shows a difference of
+$-0.103$ at 40 instances, although its interval covers zero, so point
+estimates alone would overstate the loss.
+
+\paragraph{Encoder against VLM judges in selection (\S\ref{sec:selection}).}
+On ten LIBERO-Long tasks with geometric failures, we compare near-band best-of-3
+accuracy of SigLIP goal-distance with that of each of the five VLM judges over
+88 instances. SigLIP picks the success 68\% of the time and RoboReward-8B, the
+best VLM judge, 58\%, a difference of $+0.098$ with 95\% interval
+$[-0.030, +0.235]$. After Holm correction for the five comparisons, SigLIP
+beats Qwen3-VL-8B by $+0.184$ (adjusted $p = 0.030$) and Qwen2.5-VL-7B by
+$+0.179$ ($p = 0.022$), and the other contrasts are not significant. Correcting over
+seven comparisons instead, adding the rubric-prompted Qwen2.5-VL-7B and
+Pixtral-12B as we originally planned, gives the same two significant contrasts
+($p = 0.046$ and $0.031$).
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/bon_retention.pdf}
+\end{center}
+\caption{Best-of-3 selection with one verified success and two verified
+failures on every suite (\S\ref{sec:selection}). Gross distractors are
+failures at least $2.5\times$ the instance boundary and near-miss distractors
+are failures at most $1.35\times$; random selection is $0.333$ with either.
+The middle column shows the gross-minus-near difference with paired bootstrap
+intervals, and the right column the fraction of the advantage over random
+that is kept. Squares mark pretrained encoders. Every configuration that
+passes the screen is shown, and the long-horizon panels use the six-task pilot
+pools.}
+\label{fig:bon}
+\end{figure}
+
+\begin{table}[h]
+\caption{The repair and its comparisons. All rows train on some tasks of
+LIBERO-Spatial, LIBERO-Goal and LIBERO-Long and are tested on the remaining
+tasks and on LIBERO-Object, which is never used in training. Calibrated labels
+give each rollout's position relative to its instance's boundary, which only
+our construction can supply.}
+\label{tab:repair}
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+Judge & Held-out near & Held-out gross & LIBERO-Object near \\
+\midrule
+Qwen2.5-VL-7B (base)             & 0.563 & 0.699 & 0.472 \\
+DINOv2 probe (trained head)      & 0.561 & 0.769 & 0.653 \\
+DINOv2 goal-distance (untrained) & 0.700 & 0.945 & \textbf{0.784} \\
+Hybrid ($\lambda$ fit on train)  & 0.702 & 0.945 & 0.749 \\
+LoRA, binary labels              & 0.736 & 0.905 & 0.524 \\
+LoRA, calibrated labels          & \textbf{0.745} & \textbf{0.958} & 0.573 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/repair_transfer.pdf}
+\end{center}
+\caption{The repair (\S\ref{sec:repair}) under binary and calibrated labels.
+Held-out tasks pool LIBERO-Spatial, LIBERO-Goal and LIBERO-Long, and the
+transfer suite is LIBERO-Object. Intervals are paired bootstrap intervals on
+the change from base to tuned. The DINOv2 goal-distance reference is computed
+on the full suite with different AUROC weighting, so it is not a matched
+held-out baseline.}
+\label{fig:repairfig}
+\end{figure}
+
+\input{revision_appendix}
+
+\end{document}
+

@@ -1,0 +1,54 @@
+\begin{tabular}{llccc}
+\toprule
+Suite & Judge & $r^\ast_{0.75}$ [95\% CI] & $r^\ast_{0.80}$ [95\% CI] & Still-successful AUROC [95\% CI] \\
+\midrule
+LIBERO-Spatial & TOPReward & 1.00 [1.00, 1.35] & 1.35 [1.00, 2.50] & 0.69 [0.62, 0.77] \\
+ & Qwen3-VL-8B & 1.00 [1.00, 1.35] & 1.35 [1.00, 1.70] & 0.68 [0.62, 0.76] \\
+ & Qwen2.5-VL-7B & 1.70 [1.00, 1.70] & 1.70 [1.35, 4.00] & 0.69 [0.62, 0.76] \\
+ & Qwen2.5-VL-7B (rubric) & 1.35 [1.00, 1.70] & 1.70 [1.35, 4.00] & 0.68 [0.59, 0.76] \\
+ & Pixtral-12B (rubric) & NR [NR, NR] & NR [NR, NR] & 0.49 [0.45, 0.54] \\
+ & DINOv2 goal-distance & 1.35 [1.00, 1.70] & 1.70 [1.35, 2.50] & 0.66 [0.54, 0.77] \\
+ & SigLIP goal-distance & 1.70 [1.00, 4.00] & 1.70 [1.70, 4.00] & 0.60 [0.48, 0.71] \\
+\midrule
+LIBERO-Object & RoboReward-8B (as released) & 2.50 [1.35, 2.50] & 2.50 [2.50, 4.00] & 0.54 [0.48, 0.60] \\
+ & RoboReward-8B (our prompt) & 1.35 [1.00, 1.70] & 1.35 [1.15, 2.50] & 0.59 [0.53, 0.64] \\
+ & TOPReward & 2.50 [1.70, 2.50] & 2.50 [2.50, 4.00] & 0.53 [0.47, 0.59] \\
+ & Qwen3-VL-8B & 1.70 [1.35, 2.50] & 2.50 [1.70, 2.50] & 0.55 [0.49, 0.62] \\
+ & Qwen2.5-VL-7B & 2.50 [2.50, 4.00] & 2.50 [2.50, 4.00] & 0.45 [0.38, 0.53] \\
+ & Qwen2.5-VL-7B (rubric) & 4.00 [2.50, 4.00] & 4.00 [4.00, 4.00] & 0.49 [0.44, 0.53] \\
+ & Pixtral-12B (rubric) & 4.00 [1.70, NR] & NR [4.00, NR] & 0.46 [0.40, 0.52] \\
+ & DINOv2 goal-distance & 1.00 [1.00, 1.70] & 1.35 [1.00, 1.70] & 0.67 [0.59, 0.75] \\
+ & SigLIP goal-distance & 1.35 [1.00, 1.70] & 1.70 [1.00, 2.50] & 0.61 [0.52, 0.70] \\
+\midrule
+LIBERO-Goal & RoboReward-8B (as released) & NR [1.15, NR] & NR [4.00, NR] & 0.55 [0.47, 0.63] \\
+ & RoboReward-8B (our prompt) & NR [1.00, NR] & NR [2.50, NR] & 0.57 [0.49, 0.66] \\
+ & TOPReward & 2.50 [1.15, NR] & 4.00 [1.35, NR] & 0.55 [0.48, 0.63] \\
+ & Qwen3-VL-8B & 1.70 [1.00, 4.00] & 4.00 [1.00, NR] & 0.60 [0.52, 0.69] \\
+ & Qwen2.5-VL-7B & NR [1.35, NR] & NR [4.00, NR] & 0.61 [0.51, 0.70] \\
+ & Qwen2.5-VL-7B (rubric) & 4.00 [1.15, NR] & NR [1.70, NR] & 0.59 [0.49, 0.69] \\
+ & DINOv2 goal-distance & 1.35 [1.00, 2.50] & 1.70 [1.00, 2.50] & 0.66 [0.56, 0.77] \\
+ & SigLIP goal-distance & 1.70 [1.00, 2.50] & 2.50 [1.00, 4.00] & 0.60 [0.48, 0.74] \\
+\midrule
+LIBERO-Long, geometric & RoboReward-8B (as released) & NR [4.00, NR] & NR [NR, NR] & 0.56 [0.49, 0.65] \\
+ & RoboReward-8B (our prompt) & NR [NR, NR] & NR [NR, NR] & 0.51 [0.41, 0.61] \\
+ & TOPReward & NR [NR, NR] & NR [NR, NR] & 0.51 [0.43, 0.60] \\
+ & Qwen3-VL-8B & NR [NR, NR] & NR [NR, NR] & 0.49 [0.41, 0.57] \\
+ & Qwen2.5-VL-7B & NR [4.00, NR] & NR [NR, NR] & 0.49 [0.42, 0.56] \\
+ & Qwen2.5-VL-7B (rubric) & NR [NR, NR] & NR [NR, NR] & 0.50 [0.43, 0.58] \\
+ & Pixtral-12B (rubric) & NR [NR, NR] & NR [NR, NR] & 0.62 [0.51, 0.73] \\
+ & DINOv2 goal-distance & 2.50 [1.35, 4.00] & 2.50 [1.70, 4.00] & 0.58 [0.47, 0.69] \\
+ & SigLIP goal-distance & 1.70 [1.00, 2.50] & 2.50 [1.00, 4.00] & 0.66 [0.53, 0.77] \\
+\midrule
+LIBERO-Long, structural & RoboReward-8B (as released) & NR [NR, NR] & NR [NR, NR] & 0.58 [0.52, 0.65] \\
+ & RoboReward-8B (our prompt) & NR [NR, NR] & NR [NR, NR] & 0.51 [0.45, 0.56] \\
+ & TOPReward & NR [NR, NR] & NR [NR, NR] & 0.57 [0.51, 0.64] \\
+ & Qwen3-VL-8B & NR [NR, NR] & NR [NR, NR] & 0.55 [0.48, 0.64] \\
+ & Qwen2.5-VL-7B & NR [NR, NR] & NR [NR, NR] & 0.53 [0.48, 0.58] \\
+ & DINOv2 goal-distance & 2.50 [1.70, 4.00] & 4.00 [1.70, NR] & 0.51 [0.40, 0.61] \\
+ & SigLIP goal-distance & 2.50 [1.70, 4.00] & 2.50 [1.70, 4.00] & 0.55 [0.43, 0.67] \\
+\midrule
+Meta-World & Qwen2.5-VL-7B & NR [NR, NR] & NR [NR, NR] & 0.52 [0.47, 0.57] \\
+ & DINOv2 goal-distance & 4.00 [2.50, NR] & NR [4.00, NR] & 0.49 [0.41, 0.57] \\
+ & SigLIP goal-distance & NR [2.50, NR] & NR [4.00, NR] & 0.53 [0.42, 0.65] \\
+\bottomrule
+\end{tabular}

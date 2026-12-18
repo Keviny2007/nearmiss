@@ -1,0 +1,275 @@
+{
+ "libero_spatial": {
+  "0": {
+   "goal_area_frac": 0.0290985107421875,
+   "object_area_frac": 0.0298919677734375,
+   "pixel_delta_near": 14.353324890136719,
+   "near_offset_cm": 3.782593652078203,
+   "pixel_delta_gross": 17.780461629231773,
+   "offset_over_goal": 0.019298947204480627,
+   "delta_ratio_near_gross": 0.8072526568454945,
+   "task": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+  },
+  "2": {
+   "goal_area_frac": 0.0267486572265625,
+   "object_area_frac": 0.0298309326171875,
+   "pixel_delta_near": 13.654101053873699,
+   "near_offset_cm": 3.6328070567599475,
+   "pixel_delta_gross": 17.435462951660156,
+   "offset_over_goal": 0.018534729881428305,
+   "delta_ratio_near_gross": 0.7831223691467047,
+   "task": "pick up the black bowl from table center and place it on the plate"
+  },
+  "4": {
+   "goal_area_frac": 0.0256195068359375,
+   "object_area_frac": 0.02977752685546875,
+   "pixel_delta_near": 12.365575154622396,
+   "near_offset_cm": 5.574339722774747,
+   "pixel_delta_gross": 17.960095723470054,
+   "offset_over_goal": 0.02692917740470892,
+   "delta_ratio_near_gross": 0.6885027421353439,
+   "task": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate"
+  }
+ },
+ "libero_object": {
+  "0": {
+   "goal_area_frac": 0.027191162109375,
+   "object_area_frac": 0.0298004150390625,
+   "pixel_delta_near": 8.474970499674479,
+   "near_offset_cm": 14.956040929969506,
+   "pixel_delta_gross": 13.512168884277344,
+   "offset_over_goal": 0.07789604651025785,
+   "delta_ratio_near_gross": 0.6272102260012372,
+   "task": "pick up the alphabet soup and place it in the basket"
+  },
+  "1": {
+   "goal_area_frac": 0.0232086181640625,
+   "object_area_frac": 0.029876708984375,
+   "pixel_delta_near": 5.448997497558594,
+   "near_offset_cm": 6.67145957782294,
+   "pixel_delta_gross": 10.420745849609375,
+   "offset_over_goal": 0.0406796315720911,
+   "delta_ratio_near_gross": 0.5228989917034442,
+   "task": "pick up the cream cheese and place it in the basket"
+  },
+  "2": {
+   "goal_area_frac": 0.0255584716796875,
+   "object_area_frac": 0.02984619140625,
+   "pixel_delta_near": 7.7361907958984375,
+   "near_offset_cm": 13.654552254484376,
+   "pixel_delta_gross": 14.598625183105469,
+   "offset_over_goal": 0.08481088356822594,
+   "delta_ratio_near_gross": 0.529925982677553,
+   "task": "pick up the salad dressing and place it in the basket"
+  },
+  "3": {
+   "goal_area_frac": 0.022674560546875,
+   "object_area_frac": 0.0299530029296875,
+   "pixel_delta_near": 6.467783610026042,
+   "near_offset_cm": 12.136890213024676,
+   "pixel_delta_gross": 12.441780090332031,
+   "offset_over_goal": 0.07491907538904122,
+   "delta_ratio_near_gross": 0.5198439100408049,
+   "task": "pick up the bbq sauce and place it in the basket"
+  },
+  "4": {
+   "goal_area_frac": 0.0228271484375,
+   "object_area_frac": 0.02984619140625,
+   "pixel_delta_near": 6.7519378662109375,
+   "near_offset_cm": 8.907552963304092,
+   "pixel_delta_gross": 12.023760477701824,
+   "offset_over_goal": 0.04750694913762182,
+   "delta_ratio_near_gross": 0.5615495982918546,
+   "task": "pick up the ketchup and place it in the basket"
+  }
+ },
+ "libero_goal": {
+  "0": {
+   "goal_area_frac": 0.02959442138671875,
+   "object_area_frac": 0.02967071533203125,
+   "pixel_delta_near": 21.154996236165363,
+   "pixel_delta_gross": 21.100967407226562,
+   "delta_ratio_near_gross": 1.002560490611454,
+   "task": "open the middle drawer of the cabinet"
+  },
+  "1": {
+   "goal_area_frac": 0.02555084228515625,
+   "object_area_frac": 0.0298919677734375,
+   "pixel_delta_near": 9.65618896484375,
+   "pixel_delta_gross": 14.009773254394531,
+   "delta_ratio_near_gross": 0.6892466273010404,
+   "task": "put the bowl on the stove"
+  },
+  "2": {
+   "goal_area_frac": 0.029876708984375,
+   "object_area_frac": 0.029876708984375,
+   "task": "put the wine bottle on top of the cabinet"
+  },
+  "3": {
+   "goal_area_frac": 0.0296478271484375,
+   "object_area_frac": 0.0296783447265625,
+   "pixel_delta_near": 18.566495259602863,
+   "pixel_delta_gross": 21.78929646809896,
+   "delta_ratio_near_gross": 0.8520924613966081,
+   "task": "open the top drawer and put the bowl inside"
+  },
+  "4": {
+   "goal_area_frac": 0.0299530029296875,
+   "object_area_frac": 0.0299530029296875,
+   "task": "put the bowl on top of the cabinet"
+  },
+  "5": {
+   "goal_area_frac": 0.025665283203125,
+   "object_area_frac": 0.0296783447265625,
+   "pixel_delta_near": 9.354469299316406,
+   "pixel_delta_gross": 15.848625183105469,
+   "delta_ratio_near_gross": 0.5902385343359757,
+   "task": "push the plate to the front of the stove"
+  },
+  "6": {
+   "goal_area_frac": 0.0271759033203125,
+   "object_area_frac": 0.02973175048828125,
+   "pixel_delta_near": 11.453781127929688,
+   "near_offset_cm": 6.982661921543157,
+   "pixel_delta_gross": 13.874397277832031,
+   "offset_over_goal": 0.040954028865355756,
+   "delta_ratio_near_gross": 0.8255335996634672,
+   "task": "put the cream cheese in the bowl"
+  },
+  "7": {
+   "goal_area_frac": 0.0298919677734375,
+   "object_area_frac": 0.0298919677734375,
+   "task": "turn on the stove"
+  },
+  "8": {
+   "goal_area_frac": 0.029022216796875,
+   "object_area_frac": 0.0299224853515625,
+   "pixel_delta_near": 15.096628824869791,
+   "near_offset_cm": 3.7936856922043334,
+   "pixel_delta_gross": 16.748174031575523,
+   "offset_over_goal": 0.01986222875499651,
+   "delta_ratio_near_gross": 0.9013895363403762,
+   "task": "put the bowl on the plate"
+  },
+  "9": {
+   "goal_area_frac": 0.02318572998046875,
+   "object_area_frac": 0.029815673828125,
+   "pixel_delta_gross": 10.477495829264324,
+   "pixel_delta_near": 8.388743082682291,
+   "delta_ratio_near_gross": 0.8006438961542689,
+   "task": "put the wine bottle on the rack"
+  }
+ },
+ "libero_10": {
+  "0": {
+   "goal_area_frac": 0.0202789306640625,
+   "object_area_frac": 0.0299530029296875,
+   "pixel_delta_near": 7.157285054524739,
+   "pixel_delta_gross": 16.532023111979168,
+   "delta_ratio_near_gross": 0.4329346145988958,
+   "task": "put both the alphabet soup and the tomato sauce in the basket"
+  },
+  "1": {
+   "goal_area_frac": 0.0221710205078125,
+   "object_area_frac": 0.02980804443359375,
+   "pixel_delta_near": 6.605753580729167,
+   "pixel_delta_gross": 18.673985799153645,
+   "delta_ratio_near_gross": 0.3537409555612149,
+   "task": "put both the cream cheese box and the butter in the basket"
+  },
+  "2": {
+   "goal_area_frac": 0.027130126953125,
+   "object_area_frac": 0.0299835205078125,
+   "pixel_delta_near": 16.504786173502605,
+   "near_offset_cm": 30.06643403723026,
+   "pixel_delta_gross": 20.907203674316406,
+   "offset_over_goal": 0.17279559791511642,
+   "delta_ratio_near_gross": 0.7894305919915068,
+   "task": "turn on the stove and put the moka pot on it"
+  },
+  "3": {
+   "goal_area_frac": 0.0261077880859375,
+   "object_area_frac": 0.02984619140625,
+   "pixel_delta_near": 18.19268290201823,
+   "near_offset_cm": 2.0472458123081383,
+   "pixel_delta_gross": 21.98072052001953,
+   "offset_over_goal": 0.010635043180821497,
+   "delta_ratio_near_gross": 0.8276654482481025,
+   "task": "put the black bowl in the bottom drawer of the cabinet and close it"
+  },
+  "4": {
+   "goal_area_frac": 0.01818084716796875,
+   "object_area_frac": 0.0299072265625,
+   "pixel_delta_near": 2.5887654622395835,
+   "pixel_delta_gross": 11.022013346354166,
+   "delta_ratio_near_gross": 0.23487228520693898,
+   "task": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+  },
+  "5": {
+   "goal_area_frac": 0.022552490234375,
+   "object_area_frac": 0.029815673828125,
+   "pixel_delta_near": 4.2155812581380205,
+   "near_offset_cm": 2.9822761043126538,
+   "pixel_delta_gross": 7.535914103190104,
+   "offset_over_goal": 0.01603374249630459,
+   "delta_ratio_near_gross": 0.559398793618611,
+   "task": "pick up the book and place it in the back compartment of the caddy"
+  }
+ },
+ "libero_10_trunc": {
+  "0": {
+   "goal_area_frac": 0.02545166015625,
+   "object_area_frac": 0.0299530029296875,
+   "pixel_delta_near": 7.7246246337890625,
+   "pixel_delta_gross": 15.014231363932291,
+   "delta_ratio_near_gross": 0.5144868522770619,
+   "task": "put both the alphabet soup and the tomato sauce in the basket"
+  },
+  "1": {
+   "goal_area_frac": 0.0164642333984375,
+   "object_area_frac": 0.02980804443359375,
+   "pixel_delta_near": 3.3976033528645835,
+   "pixel_delta_gross": 12.25091044108073,
+   "delta_ratio_near_gross": 0.2773347637471472,
+   "task": "put both the cream cheese box and the butter in the basket"
+  },
+  "2": {
+   "goal_area_frac": 0.023834228515625,
+   "object_area_frac": 0.0299835205078125,
+   "pixel_delta_near": 10.275624593098959,
+   "near_offset_cm": 17.50123291167946,
+   "pixel_delta_gross": 16.816912333170574,
+   "offset_over_goal": 0.10116319602126855,
+   "delta_ratio_near_gross": 0.6110292061659125,
+   "task": "turn on the stove and put the moka pot on it"
+  },
+  "3": {
+   "goal_area_frac": 0.02436065673828125,
+   "object_area_frac": 0.02984619140625,
+   "pixel_delta_near": 12.546346028645834,
+   "near_offset_cm": 2.1292072549211927,
+   "pixel_delta_gross": 22.593447367350258,
+   "offset_over_goal": 0.01106081690868152,
+   "delta_ratio_near_gross": 0.5553090603949414,
+   "task": "put the black bowl in the bottom drawer of the cabinet and close it"
+  },
+  "4": {
+   "goal_area_frac": 0.01900482177734375,
+   "object_area_frac": 0.0299072265625,
+   "pixel_delta_near": 2.3219935099283857,
+   "pixel_delta_gross": 12.631144205729168,
+   "delta_ratio_near_gross": 0.18383081311629615,
+   "task": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+  },
+  "5": {
+   "goal_area_frac": 0.0181427001953125,
+   "object_area_frac": 0.029815673828125,
+   "pixel_delta_near": 3.632532755533854,
+   "near_offset_cm": 2.6483874920675823,
+   "pixel_delta_gross": 4.611157735188803,
+   "offset_over_goal": 0.014238642430470872,
+   "delta_ratio_near_gross": 0.7877702226087742,
+   "task": "pick up the book and place it in the back compartment of the caddy"
+  }
+ }
+}

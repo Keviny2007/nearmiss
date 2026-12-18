@@ -1,0 +1,110 @@
+{
+ "policy": "openvla/openvla-7b-finetuned-libero-10",
+ "attempts": 120,
+ "successes": 76,
+ "failures": 44,
+ "near": 10,
+ "gross": 20,
+ "per_task": {
+  "0": {
+   "attempts": 12,
+   "successes": 6,
+   "failures": 6,
+   "excluded": {},
+   "near": 3,
+   "gross": 3
+  },
+  "1": {
+   "attempts": 12,
+   "successes": 12,
+   "failures": 0,
+   "excluded": {},
+   "near": 0,
+   "gross": 0
+  },
+  "2": {
+   "attempts": 12,
+   "successes": 5,
+   "failures": 7,
+   "excluded": {
+    "no_boundary": 2,
+    "mid_band": 1
+   },
+   "near": 0,
+   "gross": 4
+  },
+  "3": {
+   "attempts": 12,
+   "successes": 6,
+   "failures": 6,
+   "excluded": {
+    "no_boundary": 2
+   },
+   "near": 0,
+   "gross": 4
+  },
+  "4": {
+   "attempts": 12,
+   "successes": 9,
+   "failures": 3,
+   "excluded": {
+    "no_boundary": 1
+   },
+   "near": 2,
+   "gross": 0
+  },
+  "5": {
+   "attempts": 12,
+   "successes": 12,
+   "failures": 0,
+   "excluded": {},
+   "near": 0,
+   "gross": 0
+  },
+  "6": {
+   "attempts": 12,
+   "successes": 7,
+   "failures": 5,
+   "excluded": {
+    "no_boundary": 2
+   },
+   "near": 3,
+   "gross": 0
+  },
+  "7": {
+   "attempts": 12,
+   "successes": 11,
+   "failures": 1,
+   "excluded": {},
+   "near": 0,
+   "gross": 1
+  },
+  "8": {
+   "attempts": 12,
+   "successes": 6,
+   "failures": 6,
+   "excluded": {
+    "no_boundary": 2
+   },
+   "near": 0,
+   "gross": 4
+  },
+  "9": {
+   "attempts": 12,
+   "successes": 2,
+   "failures": 10,
+   "excluded": {
+    "no_boundary": 4
+   },
+   "near": 2,
+   "gross": 4
+  }
+ },
+ "gates": {
+  "min_successes": 15,
+  "min_near": 20,
+  "successes_ok": true,
+  "near_ok": false
+ },
+ "verdict": "UNDERPOWERED"
+}
