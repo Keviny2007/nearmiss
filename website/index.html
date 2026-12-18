@@ -3,41 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Near-Miss Reward Models</title>
+<meta name="title" content="Vision–Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation">
+<meta name="description" content="VLM reward models for robot manipulation are worse at telling successes from near-misses than from gross failures, which erases 30–61% of their best-of-3 advantage.">
+<meta name="keywords" content="reward models, vision-language models, robot manipulation, near-miss, LIBERO, evaluation, benchmark">
+<meta name="author" content="Kevin Yang, Kanpat Vesessook, Aaron Zhang">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vision–Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation">
+<meta property="og:description" content="VLM reward models for robot manipulation are worse at telling successes from near-misses than from gross failures, which erases 30–61% of their best-of-3 advantage.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vision–Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation">
+<meta name="twitter:description" content="VLM reward models for robot manipulation are worse at telling successes from near-misses than from gross failures, which erases 30–61% of their best-of-3 advantage.">
+<meta name="citation_title" content="Vision–Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation">
+<meta name="citation_author" content="Yang, Kevin">
+<meta name="citation_author" content="Vesessook, Kanpat">
+<meta name="citation_author" content="Zhang, Aaron">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="International Conference on Learning Representations">
+<title>Vision–Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link rel="stylesheet" href="static/css/bulma.min.css">
+<link rel="stylesheet" href="static/css/index.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script defer src="static/js/fontawesome.all.min.js"></script>
+<script defer src="static/js/index.js"></script>
 <style>
 :root{
-  --bg:#ffffff; --alt:#f5f5f5; --panel:#ffffff; --ink:#363636; --text:#4a4a4a; --muted:#6b6b6b; --line:#e2e2e2;
+  --bg:#ffffff; --alt:#f8fafc; --panel:#ffffff; --ink:#1e293b; --text:#4a4a4a; --muted:#6b6b6b; --line:#e2e2e2;
   --ok:#1d6fb8; --ok-soft:#e3eef8; --miss:#c2410c; --miss-soft:#fbe9df; --neutral:#9a9a9a;
   --link:#1d6fb8; --foot:#ffffff;
-  --display:"Lexend","Noto Sans",Arial,sans-serif;
-  --body:"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --display:"Inter","Segoe UI",sans-serif;
+  --body:"Inter","Segoe UI",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.7}
 img,video{max-width:100%;display:block}
-a{color:var(--link);text-decoration:none}
-a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .mono{font-variant-numeric:tabular-nums;font-weight:600}
 
 
-h1,h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance;margin:0}
-h1{font-stretch:108%;font-weight:800;font-size:clamp(30px,4.6vw,50px);line-height:1.1;letter-spacing:-.01em}
-h2{font-stretch:108%;font-weight:750;font-size:clamp(24px,2.9vw,32px);line-height:1.2;letter-spacing:-.005em}
+h3{font-family:var(--display);color:var(--ink);text-wrap:balance;margin:0}
 h3{font-weight:700;font-size:18px;line-height:1.3}
 p{margin:0;max-width:none}
 .lede{font-size:17px}
-.tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--miss);font-weight:600}
+.nm-tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--miss);font-weight:600}
 
 
-section{padding:36px 0}
+
 .stack{display:flex;flex-direction:column;gap:14px}
 .stack-lg{display:flex;flex-direction:column;gap:28px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
@@ -45,18 +60,19 @@ section{padding:36px 0}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.nm-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
 .plate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
 .plate img{width:100%;height:auto}
 figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
 .scroll{overflow-x:auto}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-radius:12px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
-.stat{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
-.stat b{display:block;color:var(--ink);font-family:var(--display);font-stretch:110%;font-weight:750;font-size:27px;line-height:1.2;text-wrap:balance}
-.stat span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
-.stat b span{display:inline;margin:0}
-.stat b.m{color:var(--miss)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 0}
+.stat{padding:2px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-left:0}}
+.stat b{display:block;color:var(--ink);font-weight:700;font-size:26px;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+.stat b span{display:inline;margin:0;font-size:14px;font-weight:500;color:var(--muted)}
 
 .explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 @media(max-width:760px){.explorer{grid-template-columns:minmax(0,1fr)}}
@@ -128,50 +144,81 @@ svg .hit{fill:transparent} svg .hit:hover{fill:var(--line);opacity:.45}
 .bis.play .row{animation:pop .45s both}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.bis.play .row{animation:none}html{scroll-behavior:auto}.chip:hover,.btn:hover{transform:none}}
-ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:16px}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
-ol.steps li::before{content:counter(s);font-weight:700;width:30px;height:30px;background:var(--ink);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:14px}
-ol.steps p{font-size:15.5px}
-pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto;margin:0;color:var(--ink)}
-footer{margin-top:40px;padding:26px 0 34px;background:var(--foot);font-size:13px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:18px}
+ol.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:12px}
+ol.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+ol.steps p{font-size:15.5px;margin-top:4px}
+ol.steps h3{font-size:17px}
 
 /* plain project-page layout: centered title block, alternating white and grey bands */
-h1{font-family:var(--display);font-stretch:normal;font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.15;letter-spacing:0;color:var(--ink)}
-h2{font-family:var(--body);font-stretch:normal;font-weight:600;font-size:clamp(25px,3vw,32px);text-align:center;letter-spacing:0}
 h3{font-family:var(--body);font-weight:600;font-size:20px}
-.panel h3,.steps h3,.vhead h3{font-size:17px}
-header.pub{text-align:center;padding:56px 0 8px}
-header.pub .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-header.pub .subtitle{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.8vw,30px);line-height:1.25;color:#696969;max-width:24em;text-wrap:balance}
-header.pub .authors{font-size:18px;color:var(--link);margin-top:8px}
-header.pub .venue{font-size:15px;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
-.links a{background:var(--ink);color:#fff;border-radius:999px;padding:8px 20px;font-size:16px;display:inline-flex;align-items:center;gap:8px}
-.links a .ai{font-size:18px}
-.links a:hover{background:#222;text-decoration:none}
-section{padding:44px 0}
-section.alt{background:var(--alt)}
+.nm-panel h3,.steps h3,.vhead h3{font-size:17px}
+section.nm{padding:48px 0}
+section.nm.alt{background:var(--alt);border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
 .summary{text-align:justify;max-width:none}
-.tag{color:var(--muted)}
-.panel,.plate,.stats{border-radius:8px}
+.nm-tag{color:var(--muted)}
+.nm-panel,.plate{border-radius:8px}
 figure.plain{margin:0}
 .cap{font-size:13.5px;color:var(--muted);text-align:center;line-height:1.5}
 .cap b{color:var(--text)}
 ol.steps.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px}
-footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+
+/* fit the page's own sections into the project-page template */
+section.nm{color:var(--text);line-height:1.7}
+section.nm a{color:var(--link)}
+section.nm .title.is-3{margin-bottom:.25rem!important}
+section.nm h3{margin:0}
+.abstract-stats{margin-top:1.75rem;text-align:left}
 </style>
 </head>
 <body>
-<header class="pub"><div class="wrap">
-  <h1>Vision–Language Reward Models Confuse Near-Misses with Successes</h1>
-  <p class="subtitle">Measuring robot reward models at the edge of success with boundary bisection</p>
-  <p class="authors">Anonymous authors</p>
-  <p class="venue">Under review at ICLR 2027</p>
-  <div class="links"><a href="#" onclick="return false" title="Link will be added after review"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a><a href="#" onclick="return false" title="Link will be added after review"><svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a></div>
-</div></header>
 
-<section id="demo"><div class="wrap stack-lg">
-  <div class="panel stack" id="explorer">
+<button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+<main id="main-content">
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Vision–Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Kevin Yang<sup>1,2,*</sup>,</span>
+            <span class="author-block">Kanpat Vesessook<sup>1,*</sup>,</span>
+            <span class="author-block">Aaron Zhang<sup>1</sup></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Brown University &nbsp; <sup>2</sup>AI<sup>2</sup> Robotics<br>ICLR 2027</span>
+            <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://github.com/Keviny2007/nearmiss/blob/main/paper/main.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/Keviny2007/nearmiss" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/Keviny2007/nearmiss/tree/main/results" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-database"></i></span><span>Data</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="nm" id="demo"><div class="wrap stack-lg">
+  <div class="nm-panel stack" id="explorer">
     <div class="chips" id="epChips" role="group" aria-label="Episode"></div>
     <div class="explorer">
       <div>
@@ -182,7 +229,7 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
         </div>
       </div>
       <div class="stack">
-        <div><span class="tag">Task</span><h3 id="exTask"></h3></div>
+        <div><span class="nm-tag">Task</span><h3 id="exTask"></h3></div>
         <div class="verdicts" id="exVerdicts"></div>
         <p class="note" id="exNote"></p>
       </div>
@@ -191,20 +238,31 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
   <p class="cap">Pick a point along the ruler to watch the same demonstration pushed further from its goal, with each judge's verdict.</p>
 </div></section>
 
-<section class="alt" id="summary"><div class="wrap stack-lg">
-  <h2>Summary</h2>
-  <p class="summary">Vision–language models are now used to judge whether a robot finished its task, but they are tested mostly on obvious failures. We introduce <b>boundary bisection</b>, which finds the smallest push that makes a demonstration fail, and use it to build 6,637 simulator-labeled rollouts at fixed multiples of that boundary. Of the 13 judges we test, every one that passes a basic screen is worse on near-misses than on gross failures. The gap <b>erases 30–61% of a judge's best-of-3 advantage</b>. People largely do not share it, and fine-tuning helps on held-out tasks from the training suite but transfers unevenly to other suites.</p>
+<section class="section hero is-light" id="summary">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Vision–language models (VLMs) are increasingly used as reward models for robot manipulation, where they filter and rerank a policy's rollouts. They are typically evaluated on how well they separate successful rollouts from failed ones. Most failures in these evaluations are obvious, such as a dropped object, yet reward models are now often applied to policies that are already competent, where nearly every rollout ends close to success. To measure this setting, we find for each task in simulation how far the object can be moved before the task no longer counts as complete, and we create failures just past that limit (near-misses) and far beyond it (gross failures). We test thirteen judges on four LIBERO suites. Every functional judge is worse at telling successes from near-misses than from gross failures. This also holds for failures that a robot policy (OpenVLA) makes on its own, not only for the failures we create. In a blinded study, people shown the judges' own frames see the near-misses that judges miss on two of the three suites. On the third, near-misses are close to the limit of what the images show. When a judge picks the best of three rollouts, near-misses erase on average 30–61% of its advantage over picking at random, depending on the suite. We also create rollouts in which the object is moved but the task still succeeds. Judges score these lower than untouched successes, so their scores fall with displacement. Across the judges we test, near-miss accuracy varies more from task to task than from judge to judge, so a benchmark's score depends heavily on which tasks it includes. Fine-tuning on our near-misses helps on new tasks from the suites it was trained on but does not transfer reliably to an unseen suite. We recommend that reward-model benchmarks report near-miss accuracy separately and show how it varies with task difficulty.</p>
+        </div>
+        <div class="abstract-stats">
   <div class="stats">
     <div class="stat"><b>13</b><span>judges tested</span></div>
     <div class="stat"><b>6,637</b><span>simulator-labeled rollouts</span></div>
     <div class="stat"><b class="m">30–61%</b><span>of best-of-3 advantage erased</span></div>
-    <div class="stat"><b>0.99 <span style="font-size:15px">vs</span> 0.64</b><span>people vs judges, near-miss AUROC</span></div>
+    <div class="stat"><b>0.99 <span>vs</span> 0.64</b><span>people vs judges, near-miss AUROC</span></div>
   </div>
-</div></section>
 
-<section id="method"><div class="wrap stack-lg">
-  <h2>Methodology</h2>
-  <div class="panel stack">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nm" id="method"><div class="wrap stack-lg">
+  <h2 class="title is-3 has-text-centered">Methodology</h2>
+  <div class="nm-panel stack">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="legend"><span><i class="lb"></i>success check passes</span><span><i class="la"></i>success check fails</span></div><button class="btn ghost" id="bisReplay" type="button">Replay search</button></div>
     <div class="scroll"><svg id="bis" class="bis" viewBox="0 0 640 262" style="min-width:520px;width:100%;max-width:760px;margin:0 auto;display:block" role="img" aria-label="Binary search over push size converging on the boundary"></svg></div>
     <div class="scroll"><svg id="ladder" viewBox="0 0 640 112" style="min-width:520px;width:100%;max-width:760px;margin:0 auto;display:block" role="img" aria-label="Rollouts placed at fixed multiples of the boundary"></svg></div>
@@ -219,12 +277,12 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
   <p class="cap"><b>Figure 2.</b> Every rollout on three LIBERO-Spatial tasks. Failures begin at the boundary.</p>
 </div></section>
 
-<section class="alt" id="results"><div class="wrap stack-lg">
-  <h2>Experimental Results</h2>
+<section class="nm alt" id="results"><div class="wrap stack-lg">
+  <h2 class="title is-3 has-text-centered">Experimental Results</h2>
 
   <div class="stack" id="gap">
     <h3>1. Every working judge is worse on near-misses</h3>
-    <div class="panel stack">
+    <div class="nm-panel stack">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
         <div class="chips" id="gapTabs" role="group" aria-label="Suite"></div>
         <div class="legend"><span><i class="la"></i>near-miss</span><span><i class="lb"></i>gross failure</span><span><i class="lg"></i>fails the screen</span></div>
@@ -237,7 +295,7 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
     <h3>2. People see what the judges miss</h3>
     <div class="split" style="align-items:center">
       <p>Four raters, same eight frames. They beat every judge on Object and Goal. On Spatial, most near-misses are too close to call.</p>
-      <div class="panel stack">
+      <div class="nm-panel stack">
         <div class="legend"><span><i class="la"></i>judges</span><span><i class="lb"></i>people</span></div>
         <div class="scroll"><svg id="humanChart" style="min-width:420px;width:100%"></svg></div>
       </div>
@@ -248,12 +306,12 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
     <h3>3. Near-misses erase much of a judge's best-of-3 advantage</h3>
     <p>One success, two failures, judge picks its top score. Random is 1 in 3.</p>
     <div class="split">
-      <div class="panel stack">
+      <div class="nm-panel stack">
         <h3>Advantage kept, by suite</h3>
         <div class="stack" id="keptBars" style="gap:10px"></div>
         <div class="legend"><span><i class="lb" style="border-radius:2px"></i>kept</span><span><i style="border-radius:2px;background:repeating-linear-gradient(135deg,var(--miss) 0 3px,var(--miss-soft) 3px 7px)"></i>erased</span></div>
       </div>
-      <div class="panel stack">
+      <div class="nm-panel stack">
         <h3>LIBERO-Object, judge by judge</h3>
         <div class="legend"><span><i class="la"></i>near-miss pool</span><span><i class="lb"></i>gross-failure pool</span></div>
         <div class="scroll"><svg id="bonChart" style="min-width:480px;width:100%"></svg></div>
@@ -262,9 +320,9 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
   </div>
 </div></section>
 
-<section id="spot"><div class="wrap stack-lg">
-  <h2>Which one failed?</h2>
-  <div class="panel stack">
+<section class="nm" id="spot"><div class="wrap stack-lg">
+  <h2 class="title is-3 has-text-centered">Which one failed?</h2>
+  <div class="nm-panel stack">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3 id="qTask"></h3><span class="mono" id="qScore"></span></div>
     <div class="quiz" id="qPair"></div>
     <p id="qReveal" style="min-height:1.7em"></p>
@@ -272,8 +330,8 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
   </div>
 </div></section>
 
-<section class="alt" id="why"><div class="wrap stack-lg">
-  <h2>Analysis</h2>
+<section class="nm alt" id="why"><div class="wrap stack-lg">
+  <h2 class="title is-3 has-text-centered">Analysis</h2>
 
   <div class="stack">
     <h3>1. Scores fall with displacement</h3>
@@ -300,8 +358,8 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
   </div>
 </div></section>
 
-<section id="recs"><div class="wrap stack-lg">
-  <h2>Recommendations for Benchmark Builders</h2>
+<section class="nm" id="recs"><div class="wrap stack-lg">
+  <h2 class="title is-3 has-text-centered">Recommendations for Benchmark Builders</h2>
   <ol class="steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 28px">
     <li><h3>Report near-miss accuracy separately</h3></li>
     <li><h3>Report accuracy by measured task difficulty</h3></li>
@@ -310,19 +368,34 @@ footer{margin:0;text-align:center;color:var(--muted);border-top:1px solid var(--
   </ol>
 </div></section>
 
-<section class="alt" id="cite"><div class="wrap stack-lg">
-  <h2>BibTeX</h2>
-  <pre id="bib">@unpublished{nearmiss2026,
-  title  = {Vision--Language Reward Models Confuse Near-Misses
-            with Successes in Robot Manipulation},
-  author = {Anonymous},
-  note   = {Under review},
-  year   = {2026}
-}</pre>
-  <div style="text-align:center"><button class="btn ghost" id="copyBib" type="button">Copy BibTeX</button></div>
-</div></section>
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard"><i class="fas fa-copy"></i><span class="copy-text">Copy</span></button>
+    </div>
+    <pre id="bibtex-code"><code>@inproceedings{yang2027nearmiss,
+  title     = {Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation},
+  author    = {Yang, Kevin and Vesessook, Kanpat and Zhang, Aaron},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+</main>
 
-<footer><div class="wrap">All scenes are simulated (LIBERO, Meta-World). Paper and code links will be added after review.<br>Page layout adapted from the <a href="https://microsoft.github.io/BiomedParse/">BiomedParse</a> project page.</div></footer>
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>All scenes are simulated (LIBERO, Meta-World).</p>
+          <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
 <div id="tip" role="status"></div>
 
 <script>
@@ -488,7 +561,6 @@ dumbbell($("#bonChart"),{W:540,lab:196,min:.2,max:1,ticks:[.2,.4,.6,.8,1],ref:{v
   L.innerHTML=g;
 })();
 
-$("#copyBib").onclick=async e=>{try{await navigator.clipboard.writeText($("#bib").textContent);e.target.textContent="Copied"}catch{e.target.textContent="Select the text above to copy"}};
 </script>
 </body>
 </html>
